@@ -1,0 +1,126 @@
+{
+ "title": "아픈 곳과 증상 말하기",
+ "words": [
+  {
+   "en": "headache",
+   "ko": "두통",
+   "ex": "I have a bad headache.",
+   "exKo": "머리가 많이 아파요."
+  },
+  {
+   "en": "fever",
+   "ko": "열",
+   "ex": "I think I have a fever.",
+   "exKo": "열이 있는 것 같아요."
+  },
+  {
+   "en": "back",
+   "ko": "등, 허리",
+   "ex": "My back is killing me.",
+   "exKo": "허리가 너무 아파요."
+  },
+  {
+   "en": "medicine",
+   "ko": "약",
+   "ex": "Take this medicine.",
+   "exKo": "이 약 드세요."
+  },
+  {
+   "en": "hurt",
+   "ko": "아프다",
+   "ex": "Where does it hurt?",
+   "exKo": "어디가 아파요?"
+  }
+ ],
+ "grammar": {
+  "title": "I have a ~ / My ~ hurts",
+  "explainKo": "증상을 말할 때는 아이 해브 어 뒤에 증상을 붙여요. 아이 해브 어 헤데이크처럼요. 몸의 한 부분이 아플 때는 마이 다음에 그 부위를 말하고 허츠를 붙여요.",
+  "examples": [
+   {
+    "en": "I have a headache.",
+    "ko": "머리가 아파요."
+   },
+   {
+    "en": "I have a cold.",
+    "ko": "감기에 걸렸어요."
+   },
+   {
+    "en": "My stomach hurts.",
+    "ko": "배가 아파요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "열이 있어요.",
+    "answer": "I have a fever."
+   },
+   {
+    "ko": "목이 아파요.",
+    "answer": "I have a sore throat."
+   },
+   {
+    "ko": "다리가 아파요.",
+    "answer": "My leg hurts."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I have a headache. My back hurts.",
+   "ko": "머리가 아파요. 허리도 아파요."
+  },
+  {
+   "en": "I don't feel well.",
+   "ko": "몸이 안 좋아요."
+  },
+  {
+   "en": "Since yesterday.",
+   "ko": "어제부터요."
+  },
+  {
+   "en": "How many times a day?",
+   "ko": "하루에 몇 번이요?"
+  },
+  {
+   "en": "Get well soon.",
+   "ko": "빨리 나으세요."
+  }
+ ],
+ "scene": {
+  "title": "약국에서 증상 말하기",
+  "setupKo": "몸이 안 좋아서 약국에 왔어요. 저는 약사예요.",
+  "role": "pharmacist",
+  "missionKo": "약사에게 어디가 아픈지 말하고 약을 받아 보세요.",
+  "questions": [
+   {
+    "q": "Hi. What's wrong?",
+    "qKo": "안녕하세요. 어디가 안 좋으세요?",
+    "model": "I have a headache.",
+    "hintKo": "아이 해브 어 헤데이크라고 해요."
+   },
+   {
+    "q": "Do you have a fever?",
+    "qKo": "열도 있어요?",
+    "model": "Yes, a little.",
+    "hintKo": "조금 있으면 예스, 어 리틀이에요."
+   },
+   {
+    "q": "Anything else?",
+    "qKo": "다른 증상도 있어요?",
+    "model": "My back hurts, too.",
+    "hintKo": "마이 백 허츠, 투라고 해요."
+   },
+   {
+    "q": "Take this twice a day. Any questions?",
+    "qKo": "이 약을 하루에 두 번 드세요. 궁금한 거 있어요?",
+    "model": "Before or after meals?",
+    "hintKo": "식전인지 식후인지 비포 오어 애프터 밀즈로 물어봐요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "건강",
+  "opener": "How do you stay healthy?",
+  "openerKo": "건강 관리 어떻게 해요?"
+ }
+}

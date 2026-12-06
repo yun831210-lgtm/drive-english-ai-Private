@@ -1,0 +1,126 @@
+{
+ "title": "미팅 일정 조율하기",
+ "words": [
+  {
+   "en": "reschedule",
+   "ko": "일정을 다시 잡다",
+   "ex": "Could we reschedule our meeting?",
+   "exKo": "미팅 일정을 다시 잡을 수 있을까요?"
+  },
+  {
+   "en": "availability",
+   "ko": "가능한 시간",
+   "ex": "Could you send me your availability?",
+   "exKo": "가능한 시간을 보내 주실래요?"
+  },
+  {
+   "en": "postpone",
+   "ko": "미루다, 연기하다",
+   "ex": "We have to postpone the launch.",
+   "exKo": "출시를 미뤄야 해요."
+  },
+  {
+   "en": "calendar invite",
+   "ko": "일정 초대",
+   "ex": "I'll send you a calendar invite.",
+   "exKo": "일정 초대 보내 드릴게요."
+  },
+  {
+   "en": "time zone",
+   "ko": "시간대",
+   "ex": "What time is it in your time zone?",
+   "exKo": "그쪽 시간대로는 몇 시예요?"
+  }
+ ],
+ "grammar": {
+  "title": "Would ~ work for you? / reschedule",
+  "explainKo": "우드 워크 포 유는 이때 괜찮으세요라고 상대 일정을 배려하며 제안하는 말이에요. 이미 잡은 일정을 바꿀 땐 리스케줄을 쓰면 돼요.",
+  "examples": [
+   {
+    "en": "Would Tuesday afternoon work for you?",
+    "ko": "화요일 오후 괜찮으세요?"
+   },
+   {
+    "en": "Would ten o'clock work better?",
+    "ko": "10시가 더 나으세요?"
+   },
+   {
+    "en": "Could we reschedule to Thursday?",
+    "ko": "목요일로 일정을 바꿀 수 있을까요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "화요일 오후 괜찮으세요?",
+    "answer": "Would Tuesday afternoon work for you?"
+   },
+   {
+    "ko": "목요일로 일정을 바꿀 수 있을까요?",
+    "answer": "Could we reschedule to Thursday?"
+   },
+   {
+    "ko": "오전이 더 나으세요?",
+    "answer": "Would the morning work better for you?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Would Tuesday afternoon work for you?",
+   "ko": "화요일 오후 괜찮으세요?"
+  },
+  {
+   "en": "Let me check my schedule.",
+   "ko": "제 일정 확인해 볼게요."
+  },
+  {
+   "en": "I'm afraid I'm tied up on Monday.",
+   "ko": "죄송하지만 월요일은 일정이 꽉 찼어요."
+  },
+  {
+   "en": "Something came up, so I need to reschedule.",
+   "ko": "일이 생겨서 일정을 바꿔야 해요."
+  },
+  {
+   "en": "Let's pencil it in for Friday.",
+   "ko": "일단 금요일로 잡아 두죠."
+  }
+ ],
+ "scene": {
+  "title": "미팅 일정 잡기",
+  "setupKo": "거래처와 전화로 미팅 날짜를 정해요. 저는 거래처 매니저예요.",
+  "role": "client manager",
+  "missionKo": "가능한 시간을 제안하고 일정 변경까지 해 보세요.",
+  "questions": [
+   {
+    "q": "We'd love to meet next week. When are you free?",
+    "qKo": "다음 주에 뵙고 싶어요. 언제 시간 되세요?",
+    "model": "Would Tuesday afternoon work for you?",
+    "hintKo": "우드 다음에 요일을 넣고 워크 포 유를 붙여요."
+   },
+   {
+    "q": "Tuesday is tough for me. How about Wednesday?",
+    "qKo": "화요일은 어려워요. 수요일은요?",
+    "model": "Wednesday works. Would two o'clock be okay?",
+    "hintKo": "좋다고 하고 시간을 제안해요."
+   },
+   {
+    "q": "Perfect. Should we meet at your office?",
+    "qKo": "좋아요. 그쪽 사무실에서 볼까요?",
+    "model": "Yes, that would be great. I'll send you a calendar invite.",
+    "hintKo": "좋다고 하고 일정 초대를 보내겠다고 해요."
+   },
+   {
+    "q": "Oh, wait. I just remembered I have another meeting then.",
+    "qKo": "아, 잠깐만요. 그때 다른 미팅이 있는 게 생각났어요.",
+    "model": "No problem. Would you like to reschedule to Thursday?",
+    "hintKo": "괜찮다고 하고 리스케줄을 제안해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "바쁜 한 주",
+  "opener": "What does your schedule look like this week?",
+  "openerKo": "이번 주 일정은 어때요?"
+ }
+}

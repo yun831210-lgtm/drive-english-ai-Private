@@ -1,0 +1,126 @@
+{
+ "title": "매장에서 교환과 환불하기",
+ "words": [
+  {
+   "en": "refund",
+   "ko": "환불",
+   "ex": "Can I get a refund?",
+   "exKo": "환불받을 수 있을까요?"
+  },
+  {
+   "en": "exchange",
+   "ko": "교환하다",
+   "ex": "Could I exchange this for a medium?",
+   "exKo": "이거 미디엄으로 교환할 수 있을까요?"
+  },
+  {
+   "en": "receipt",
+   "ko": "영수증",
+   "ex": "I still have the receipt.",
+   "exKo": "영수증 아직 있어요."
+  },
+  {
+   "en": "faulty",
+   "ko": "결함이 있는",
+   "ex": "This zip is faulty.",
+   "exKo": "이 지퍼가 불량이에요."
+  },
+  {
+   "en": "store credit",
+   "ko": "매장 적립금",
+   "ex": "We can give you store credit.",
+   "exKo": "매장 적립금으로 드릴 수 있어요."
+  }
+ ],
+ "grammar": {
+  "title": "because / It's too ~",
+  "explainKo": "이유를 말할 땐 비코즈 다음에 문장을 붙여요. 투는 정도가 지나쳐서 안 맞는다는 느낌이라서, 잇츠 투 스몰은 너무 작아서 못 쓴다는 뜻이에요.",
+  "examples": [
+   {
+    "en": "It's too small for me.",
+    "ko": "저한테 너무 작아요."
+   },
+   {
+    "en": "I'd like to return this because it's damaged.",
+    "ko": "손상돼서 반품하고 싶어요."
+   },
+   {
+    "en": "It's too expensive, so I'll leave it.",
+    "ko": "너무 비싸서 안 살게요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "이거 너무 커요.",
+    "answer": "It's too big."
+   },
+   {
+    "ko": "너무 작아서 교환하고 싶어요.",
+    "answer": "I'd like to exchange this because it's too small."
+   },
+   {
+    "ko": "이거 반품하고 싶어요. 너무 꽉 껴요.",
+    "answer": "I'd like to return this. It's too tight."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'd like to return this. It's too small.",
+   "ko": "이거 반품하고 싶어요. 너무 작아요."
+  },
+  {
+   "en": "Can I exchange this for a bigger size?",
+   "ko": "더 큰 사이즈로 교환할 수 있어요?"
+  },
+  {
+   "en": "Here's my receipt.",
+   "ko": "영수증 여기 있어요."
+  },
+  {
+   "en": "It doesn't fit me.",
+   "ko": "저한테 안 맞아요."
+  },
+  {
+   "en": "Can I get my money back?",
+   "ko": "돈으로 돌려받을 수 있어요?"
+  }
+ ],
+ "scene": {
+  "title": "매장에서 환불 요청",
+  "setupKo": "옷 가게 계산대에 왔어요. 저는 매장 직원이에요.",
+  "role": "shop assistant",
+  "missionKo": "이유를 말하고 교환이나 환불을 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Hi there! How can I help you today?",
+    "qKo": "안녕하세요! 뭘 도와드릴까요?",
+    "model": "I'd like to return this jacket.",
+    "hintKo": "아이드 라이크 투 리턴 다음에 물건을 말해요."
+   },
+   {
+    "q": "No worries. What's wrong with it?",
+    "qKo": "괜찮아요. 뭐가 문제예요?",
+    "model": "It's too small for me.",
+    "hintKo": "잇츠 투 다음에 문제를 말해요."
+   },
+   {
+    "q": "Do you have the receipt?",
+    "qKo": "영수증 있으세요?",
+    "model": "Yes, here it is.",
+    "hintKo": "있으면 예스, 히어 잇 이즈예요."
+   },
+   {
+    "q": "Would you like an exchange or a refund?",
+    "qKo": "교환하실래요, 환불하실래요?",
+    "model": "A refund, please, because I don't need it anymore.",
+    "hintKo": "비코즈로 이유까지 붙여 보세요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "쇼핑 습관",
+  "opener": "Do you prefer shopping online or in stores?",
+  "openerKo": "온라인 쇼핑이 좋아요, 매장 쇼핑이 좋아요?"
+ }
+}

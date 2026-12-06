@@ -1,0 +1,126 @@
+{
+ "title": "어제 한 일 말하기",
+ "words": [
+  {
+   "en": "yesterday",
+   "ko": "어제",
+   "ex": "I worked from home yesterday.",
+   "exKo": "어제 재택근무했어요."
+  },
+  {
+   "en": "last night",
+   "ko": "어젯밤",
+   "ex": "I stayed home last night.",
+   "exKo": "어젯밤엔 집에 있었어요."
+  },
+  {
+   "en": "watch",
+   "ko": "보다",
+   "ex": "I watched the game.",
+   "exKo": "경기를 봤어요."
+  },
+  {
+   "en": "finish",
+   "ko": "끝내다",
+   "ex": "I finished work at nine.",
+   "exKo": "아홉 시에 일을 끝냈어요."
+  },
+  {
+   "en": "clean",
+   "ko": "청소하다",
+   "ex": "I cleaned my room.",
+   "exKo": "제 방을 청소했어요."
+  }
+ ],
+ "grammar": {
+  "title": "과거형 규칙 worked, watched",
+  "explainKo": "지난 일을 말할 때는 동사 끝에 이디를 붙여요. 워크는 워크트, 워치는 워치트가 돼요. 어제는 예스터데이, 어젯밤은 래스트 나잇이라고 해요.",
+  "examples": [
+   {
+    "en": "I worked late yesterday.",
+    "ko": "어제 늦게까지 일했어요."
+   },
+   {
+    "en": "I watched TV at home.",
+    "ko": "집에서 텔레비전을 봤어요."
+   },
+   {
+    "en": "I called my mom.",
+    "ko": "엄마에게 전화했어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 어제 집을 청소했어요.",
+    "answer": "I cleaned the house yesterday."
+   },
+   {
+    "ko": "저는 어젯밤에 축구를 봤어요.",
+    "answer": "I watched soccer last night."
+   },
+   {
+    "ko": "저는 여섯 시에 일을 끝냈어요.",
+    "answer": "I finished work at six."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I worked late and watched TV yesterday.",
+   "ko": "어제 늦게까지 일하고 텔레비전을 봤어요."
+  },
+  {
+   "en": "How was your day?",
+   "ko": "하루 어땠어요?"
+  },
+  {
+   "en": "Nothing special.",
+   "ko": "별일 없었어요."
+  },
+  {
+   "en": "I just relaxed.",
+   "ko": "그냥 쉬었어요."
+  },
+  {
+   "en": "Oh, I see.",
+   "ko": "아, 그렇군요."
+  }
+ ],
+ "scene": {
+  "title": "동료와 어제 이야기",
+  "setupKo": "아침에 회사 탕비실에서 동료를 만났어요. 저는 그 동료예요.",
+  "role": "coworker",
+  "missionKo": "동료에게 어제 한 일을 과거형으로 말해 보세요.",
+  "questions": [
+   {
+    "q": "Morning! You look tired.",
+    "qKo": "좋은 아침이에요! 피곤해 보여요.",
+    "model": "Yes, I worked late yesterday.",
+    "hintKo": "아이 워크트 레이트 예스터데이라고 해요."
+   },
+   {
+    "q": "Oh no. What time did you finish?",
+    "qKo": "이런. 몇 시에 끝났어요?",
+    "model": "I finished at ten.",
+    "hintKo": "피니시에 이디를 붙여서 피니시트라고 해요."
+   },
+   {
+    "q": "Wow. And after work?",
+    "qKo": "와. 퇴근하고는요?",
+    "model": "I watched TV at home.",
+    "hintKo": "아이 워치트 티비 앳 홈이라고 해요."
+   },
+   {
+    "q": "What did you watch?",
+    "qKo": "뭐 봤어요?",
+    "model": "I watched a soccer game.",
+    "hintKo": "본 것을 아이 워치트 뒤에 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "어제 하루",
+  "opener": "What did you do last night?",
+  "openerKo": "어젯밤에 뭐 했어요?"
+ }
+}

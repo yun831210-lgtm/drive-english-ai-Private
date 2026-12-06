@@ -1,0 +1,126 @@
+{
+ "title": "입국 심사 통과하기",
+ "words": [
+  {
+   "en": "purpose",
+   "ko": "목적",
+   "ex": "What's the purpose of your visit?",
+   "exKo": "방문 목적이 뭔가요?"
+  },
+  {
+   "en": "sightseeing",
+   "ko": "관광",
+   "ex": "I'm here for sightseeing.",
+   "exKo": "관광하러 왔어요."
+  },
+  {
+   "en": "return flight",
+   "ko": "돌아가는 비행기",
+   "ex": "My return flight is on Sunday.",
+   "exKo": "돌아가는 비행기는 일요일이에요."
+  },
+  {
+   "en": "occupation",
+   "ko": "직업",
+   "ex": "What's your occupation?",
+   "exKo": "직업이 뭔가요?"
+  },
+  {
+   "en": "declare",
+   "ko": "신고하다",
+   "ex": "I have nothing to declare.",
+   "exKo": "신고할 물건이 없어요."
+  }
+ ],
+ "grammar": {
+  "title": "to + 동사 / for + 기간",
+  "explainKo": "왜 왔는지 말할 땐 투 다음에 동사를 붙여요. 얼마나 머무는지는 포 다음에 기간을 말하면 돼요.",
+  "examples": [
+   {
+    "en": "I'm here to see my friend.",
+    "ko": "친구를 만나러 왔어요."
+   },
+   {
+    "en": "I'm here to attend a wedding.",
+    "ko": "결혼식에 참석하러 왔어요."
+   },
+   {
+    "en": "I'll be staying for ten days.",
+    "ko": "열흘 동안 머물 거예요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "친구를 만나러 왔어요.",
+    "answer": "I'm here to visit a friend."
+   },
+   {
+    "ko": "일주일 동안 머물 거예요.",
+    "answer": "I'll be staying for a week."
+   },
+   {
+    "ko": "휴가로 5일 동안 왔어요.",
+    "answer": "I'm here on vacation for five days."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm here on vacation for a week.",
+   "ko": "일주일 동안 휴가로 왔어요."
+  },
+  {
+   "en": "I'm staying at a hotel downtown.",
+   "ko": "시내 호텔에 묵어요."
+  },
+  {
+   "en": "This is my first time here.",
+   "ko": "여기는 처음이에요."
+  },
+  {
+   "en": "Here's my return ticket.",
+   "ko": "돌아가는 항공권 여기 있어요."
+  },
+  {
+   "en": "I'm traveling alone.",
+   "ko": "혼자 여행 중이에요."
+  }
+ ],
+ "scene": {
+  "title": "입국 심사대",
+  "setupKo": "공항 입국 심사대에 섰어요. 저는 입국 심사관이에요.",
+  "role": "immigration officer",
+  "missionKo": "방문 목적과 기간, 숙소를 또박또박 말해 보세요.",
+  "questions": [
+   {
+    "q": "What's the purpose of your visit?",
+    "qKo": "방문 목적이 뭔가요?",
+    "model": "I'm here on vacation.",
+    "hintKo": "휴가면 아임 히어 온 베이케이션이에요."
+   },
+   {
+    "q": "How long will you be staying?",
+    "qKo": "얼마나 머무르실 건가요?",
+    "model": "For a week.",
+    "hintKo": "포 다음에 기간을 말해요."
+   },
+   {
+    "q": "Where are you staying?",
+    "qKo": "어디에 묵으세요?",
+    "model": "At the Grand Hotel downtown.",
+    "hintKo": "앳 다음에 숙소 이름을 말해요."
+   },
+   {
+    "q": "Are you traveling alone?",
+    "qKo": "혼자 여행하세요?",
+    "model": "No, I'm traveling with my wife.",
+    "hintKo": "같이 온 사람이 있으면 위드 다음에 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "입국 심사 경험",
+  "opener": "Have you ever felt nervous at immigration?",
+  "openerKo": "입국 심사 때 긴장해 본 적 있어요?"
+ }
+}

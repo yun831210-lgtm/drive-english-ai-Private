@@ -1,0 +1,126 @@
+{
+ "title": "짧은 발표와 질의응답",
+ "words": [
+  {
+   "en": "overview",
+   "ko": "개요",
+   "ex": "Let me give you a quick overview.",
+   "exKo": "간단히 개요를 말씀드릴게요."
+  },
+  {
+   "en": "quarter",
+   "ko": "분기",
+   "ex": "Sales grew in the third quarter.",
+   "exKo": "3분기에 매출이 늘었어요."
+  },
+  {
+   "en": "revenue",
+   "ko": "매출, 수익",
+   "ex": "Our revenue rose by twelve percent.",
+   "exKo": "매출이 12퍼센트 올랐어요."
+  },
+  {
+   "en": "figures",
+   "ko": "수치",
+   "ex": "These figures are from last year.",
+   "exKo": "이 수치는 작년 거예요."
+  },
+  {
+   "en": "summarize",
+   "ko": "요약하다",
+   "ex": "To summarize, we're on track.",
+   "exKo": "요약하면 계획대로 가고 있어요."
+  }
+ ],
+ "grammar": {
+  "title": "First, next, finally / Let me walk you through ~",
+  "explainKo": "발표는 퍼스트, 넥스트, 파이널리로 순서를 잡으면 듣는 사람이 따라오기 쉬워요. 렛 미 워크 유 쓰루는 하나씩 차근차근 설명해 드릴게요라는 뜻이에요.",
+  "examples": [
+   {
+    "en": "Let me walk you through our plan.",
+    "ko": "저희 계획을 차근차근 설명해 드릴게요."
+   },
+   {
+    "en": "First, I'll look at last year's results.",
+    "ko": "먼저 작년 실적을 볼게요."
+   },
+   {
+    "en": "Finally, I'll share our next steps.",
+    "ko": "마지막으로 다음 단계를 공유할게요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저희 계획을 차근차근 설명해 드릴게요.",
+    "answer": "Let me walk you through our plan."
+   },
+   {
+    "ko": "먼저 작년 실적을 보겠습니다.",
+    "answer": "First, let's look at last year's results."
+   },
+   {
+    "ko": "마지막으로 질문 받겠습니다.",
+    "answer": "Finally, I'll take your questions."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Let me walk you through our plan.",
+   "ko": "저희 계획을 차근차근 설명해 드릴게요."
+  },
+  {
+   "en": "Thank you all for being here today.",
+   "ko": "오늘 와 주셔서 모두 감사합니다."
+  },
+  {
+   "en": "As you can see on this slide, sales are up.",
+   "ko": "이 슬라이드에서 보시다시피 매출이 올랐어요."
+  },
+  {
+   "en": "That's a great question.",
+   "ko": "좋은 질문이에요."
+  },
+  {
+   "en": "Does anyone have any questions?",
+   "ko": "질문 있으신 분 계세요?"
+  }
+ ],
+ "scene": {
+  "title": "짧은 발표와 질의응답",
+  "setupKo": "고객사 앞에서 짧은 발표를 해요. 저는 발표를 듣고 질문하는 고객이에요.",
+  "role": "client",
+  "missionKo": "발표 순서를 소개하고 질문에 차분히 답해 보세요.",
+  "questions": [
+   {
+    "q": "Thanks for having us. What will you cover today?",
+    "qKo": "불러 주셔서 감사해요. 오늘 어떤 내용을 다루나요?",
+    "model": "First, I'll share our results. Next, our plan. Finally, I'll take questions.",
+    "hintKo": "퍼스트, 넥스트, 파이널리로 순서를 말해요."
+   },
+   {
+    "q": "How were your sales last quarter?",
+    "qKo": "지난 분기 매출은 어땠어요?",
+    "model": "Our revenue rose by twelve percent last quarter.",
+    "hintKo": "라우즈 바이 다음에 숫자를 말해요."
+   },
+   {
+    "q": "That's impressive. What's driving the growth?",
+    "qKo": "인상적이네요. 성장 이유가 뭐예요?",
+    "model": "Mainly new clients in Southeast Asia.",
+    "hintKo": "메인리로 핵심 이유를 짧게 말해요."
+   },
+   {
+    "q": "What are your goals for next year?",
+    "qKo": "내년 목표는 뭐예요?",
+    "model": "That's a great question. We plan to enter two new markets.",
+    "hintKo": "좋은 질문이라고 하고 위 플랜 투로 답해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "발표 경험",
+  "opener": "Do you get nervous when you speak in front of people?",
+  "openerKo": "사람들 앞에서 말할 때 긴장돼요?"
+ }
+}

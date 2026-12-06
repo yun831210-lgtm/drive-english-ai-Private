@@ -1,0 +1,126 @@
+{
+ "title": "회사와 제품 소개하기",
+ "words": [
+  {
+   "en": "manufacture",
+   "ko": "제조하다",
+   "ex": "We manufacture brake systems for cars.",
+   "exKo": "저희는 자동차 브레이크 시스템을 만들어요."
+  },
+  {
+   "en": "founded",
+   "ko": "설립된",
+   "ex": "The company was founded in 1998.",
+   "exKo": "회사는 1998년에 설립됐어요."
+  },
+  {
+   "en": "facility",
+   "ko": "시설, 공장",
+   "ex": "Our main facility is in Ulsan.",
+   "exKo": "저희 주요 공장은 울산에 있어요."
+  },
+  {
+   "en": "export",
+   "ko": "수출하다",
+   "ex": "We export to over thirty countries.",
+   "exKo": "저희는 30개국 넘게 수출해요."
+  },
+  {
+   "en": "supplier",
+   "ko": "공급업체",
+   "ex": "We're a key supplier to major carmakers.",
+   "exKo": "저희는 주요 자동차 회사의 핵심 공급업체예요."
+  }
+ ],
+ "grammar": {
+  "title": "수동태 is made / specialize in",
+  "explainKo": "물건이 어디서 어떻게 만들어지는지 말할 땐 이즈 메이드처럼 수동태를 써요. 스페셜라이즈 인은 어떤 분야를 전문으로 한다는 뜻으로 회사 소개에 정말 자주 나와요.",
+  "examples": [
+   {
+    "en": "Our products are made in Korea.",
+    "ko": "저희 제품은 한국에서 만들어져요."
+   },
+   {
+    "en": "These parts are used in electric cars.",
+    "ko": "이 부품들은 전기차에 쓰여요."
+   },
+   {
+    "en": "We specialize in auto parts.",
+    "ko": "저희는 자동차 부품 전문이에요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저희 회사는 자동차 부품을 전문으로 해요.",
+    "answer": "Our company specializes in auto parts."
+   },
+   {
+    "ko": "저희 제품은 한국에서 만들어져요.",
+    "answer": "Our products are made in Korea."
+   },
+   {
+    "ko": "이 부품은 전기차에 쓰여요.",
+    "answer": "This part is used in electric vehicles."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Our company specializes in auto parts.",
+   "ko": "저희 회사는 자동차 부품 전문이에요."
+  },
+  {
+   "en": "Let me tell you a bit about our company.",
+   "ko": "저희 회사를 간단히 소개해 드릴게요."
+  },
+  {
+   "en": "We have about five hundred employees.",
+   "ko": "직원은 약 오백 명이에요."
+  },
+  {
+   "en": "Our main customers are in Europe and Asia.",
+   "ko": "주요 고객은 유럽과 아시아에 있어요."
+  },
+  {
+   "en": "We're best known for our quality.",
+   "ko": "저희는 품질로 가장 잘 알려져 있어요."
+  }
+ ],
+ "scene": {
+  "title": "회사 소개",
+  "setupKo": "잠재 고객과 미팅 중이에요. 저는 고객사 구매 담당자예요.",
+  "role": "potential client",
+  "missionKo": "회사와 주력 제품을 짧고 분명하게 소개해 보세요.",
+  "questions": [
+   {
+    "q": "So, tell me a little about your company.",
+    "qKo": "회사에 대해 조금 말씀해 주세요.",
+    "model": "Our company specializes in auto parts, mainly brake systems.",
+    "hintKo": "스페셜라이즈 인 다음에 주력 분야를 말해요."
+   },
+   {
+    "q": "Where are your products made?",
+    "qKo": "제품은 어디서 만들어지나요?",
+    "model": "They're made at our factory in Ulsan, Korea.",
+    "hintKo": "데어 메이드 앳 다음에 장소를 말해요."
+   },
+   {
+    "q": "How big is your company?",
+    "qKo": "회사 규모가 어느 정도예요?",
+    "model": "We have about five hundred employees, and we export to thirty countries.",
+    "hintKo": "직원 수와 수출 국가 수를 말해요."
+   },
+   {
+    "q": "What makes you different from your competitors?",
+    "qKo": "경쟁사와 뭐가 달라요?",
+    "model": "We're best known for our quality and fast delivery.",
+    "hintKo": "위어 베스트 노운 포로 강점을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "우리 회사 자랑",
+  "opener": "What is your company really good at?",
+  "openerKo": "당신 회사가 정말 잘하는 건 뭐예요?"
+ }
+}

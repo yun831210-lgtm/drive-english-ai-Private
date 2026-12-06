@@ -1,0 +1,126 @@
+{
+ "title": "음식 맛 표현하기",
+ "words": [
+  {
+   "en": "delicious",
+   "ko": "아주 맛있는",
+   "ex": "It's delicious!",
+   "exKo": "정말 맛있어요!"
+  },
+  {
+   "en": "spicy",
+   "ko": "매운",
+   "ex": "It's too spicy.",
+   "exKo": "너무 매워요."
+  },
+  {
+   "en": "sweet",
+   "ko": "단, 달콤한",
+   "ex": "This cake is sweet.",
+   "exKo": "이 케이크 달아요."
+  },
+  {
+   "en": "salty",
+   "ko": "짠",
+   "ex": "It's a little salty.",
+   "exKo": "좀 짜요."
+  },
+  {
+   "en": "lunch",
+   "ko": "점심",
+   "ex": "Lunch is on me.",
+   "exKo": "점심은 제가 살게요."
+  }
+ ],
+ "grammar": {
+  "title": "형용사 It's + delicious, spicy, sweet",
+  "explainKo": "맛을 말할 때는 잇츠 뒤에 맛 단어만 붙이면 돼요. 잇츠 스파이시, 잇츠 스위트처럼요. 조금이면 어 리틀, 아주 많이면 베리나 쏘를 앞에 넣어요.",
+  "examples": [
+   {
+    "en": "It's really good.",
+    "ko": "정말 맛있어요."
+   },
+   {
+    "en": "It's a little spicy.",
+    "ko": "조금 매워요."
+   },
+   {
+    "en": "It's too sweet.",
+    "ko": "너무 달아요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "정말 맛있어요.",
+    "answer": "It's delicious."
+   },
+   {
+    "ko": "조금 짜요.",
+    "answer": "It's a little salty."
+   },
+   {
+    "ko": "이거 아주 달아요.",
+    "answer": "It's very sweet."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "It's really good. It's a little spicy.",
+   "ko": "정말 맛있어요. 조금 매워요."
+  },
+  {
+   "en": "How is it?",
+   "ko": "맛 어때요?"
+  },
+  {
+   "en": "I'm so hungry.",
+   "ko": "배 너무 고파요."
+  },
+  {
+   "en": "I'm full.",
+   "ko": "배불러요."
+  },
+  {
+   "en": "Try this.",
+   "ko": "이거 먹어 봐요."
+  }
+ ],
+ "scene": {
+  "title": "친구와 점심",
+  "setupKo": "친구와 한식당에서 점심을 먹고 있어요. 저는 같이 온 친구예요.",
+  "role": "friend",
+  "missionKo": "음식 맛이 어떤지 친구에게 말해 보세요.",
+  "questions": [
+   {
+    "q": "How's your kimchi stew?",
+    "qKo": "김치찌개 어때요?",
+    "model": "It's really good.",
+    "hintKo": "잇츠 릴리 굿이라고 해요."
+   },
+   {
+    "q": "Is it spicy?",
+    "qKo": "매워요?",
+    "model": "Yes, it's a little spicy.",
+    "hintKo": "조금 매우면 어 리틀 스파이시예요."
+   },
+   {
+    "q": "Try this. How is it?",
+    "qKo": "이거 먹어 봐요. 어때요?",
+    "model": "Wow, it's sweet. I like it.",
+    "hintKo": "잇츠 뒤에 맛 단어를 붙이고 아이 라이크 잇을 더해요."
+   },
+   {
+    "q": "More rice?",
+    "qKo": "밥 더 먹을래요?",
+    "model": "No, thanks. I'm full.",
+    "hintKo": "배부르면 아임 풀이에요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "좋아하는 음식",
+  "opener": "What's your favorite Korean food?",
+  "openerKo": "제일 좋아하는 한국 음식이 뭐예요?"
+ }
+}

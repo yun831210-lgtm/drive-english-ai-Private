@@ -1,0 +1,126 @@
+{
+ "title": "기내에서 필요한 것 요청하기",
+ "words": [
+  {
+   "en": "blanket",
+   "ko": "담요",
+   "ex": "Could I get another blanket?",
+   "exKo": "담요 하나 더 주실 수 있어요?"
+  },
+  {
+   "en": "recline",
+   "ko": "의자를 뒤로 젖히다",
+   "ex": "Do you mind if I recline my seat?",
+   "exKo": "의자 좀 젖혀도 될까요?"
+  },
+  {
+   "en": "turbulence",
+   "ko": "난기류",
+   "ex": "We're expecting some turbulence.",
+   "exKo": "난기류가 좀 있을 예정이에요."
+  },
+  {
+   "en": "overhead locker",
+   "ko": "머리 위 짐칸",
+   "ex": "Your bag can go in the overhead locker.",
+   "exKo": "가방은 머리 위 짐칸에 넣으시면 돼요."
+  },
+  {
+   "en": "landing card",
+   "ko": "입국 신고서",
+   "ex": "Please fill in this landing card.",
+   "exKo": "이 입국 신고서를 작성해 주세요."
+  }
+ ],
+ "grammar": {
+  "title": "Would it be possible to ~? / Could I get ~?",
+  "explainKo": "우드 잇 비 파서블 투는 이렇게 해도 될까요를 아주 정중하게 묻는 말이에요. 물건을 달라고 할 땐 쿠드 아이 겟을 쓰면 간단해요.",
+  "examples": [
+   {
+    "en": "Would it be possible to change seats?",
+    "ko": "자리를 바꿀 수 있을까요?"
+   },
+   {
+    "en": "Could I get some water, please?",
+    "ko": "물 좀 주실 수 있어요?"
+   },
+   {
+    "en": "Would it be possible to get a vegetarian meal?",
+    "ko": "채식 식사를 받을 수 있을까요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "자리를 바꿀 수 있을까요?",
+    "answer": "Would it be possible to change seats?"
+   },
+   {
+    "ko": "담요 하나 더 주실 수 있어요?",
+    "answer": "Could I get another blanket, please?"
+   },
+   {
+    "ko": "펜 하나 주실 수 있어요?",
+    "answer": "Could I get a pen, please?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Could I get another blanket, please?",
+   "ko": "담요 하나 더 주실 수 있어요?"
+  },
+  {
+   "en": "Excuse me, could I get past?",
+   "ko": "실례지만 좀 지나가도 될까요?"
+  },
+  {
+   "en": "Could you wake me up for the meal?",
+   "ko": "식사 때 깨워 주실 수 있어요?"
+  },
+  {
+   "en": "I'm feeling a bit cold.",
+   "ko": "조금 추워요."
+  },
+  {
+   "en": "I'll have the chicken, please.",
+   "ko": "치킨으로 할게요."
+  }
+ ],
+ "scene": {
+  "title": "기내 서비스",
+  "setupKo": "비행기 안이에요. 저는 승무원이에요.",
+  "role": "flight attendant",
+  "missionKo": "필요한 것을 정중하게 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Would you like chicken or beef?",
+    "qKo": "치킨과 소고기 중 뭐로 드릴까요?",
+    "model": "I'll have the chicken, please.",
+    "hintKo": "고를 땐 아일 해브 더 다음에 메뉴를 말해요."
+   },
+   {
+    "q": "And anything to drink?",
+    "qKo": "마실 건요?",
+    "model": "Could I get some orange juice?",
+    "hintKo": "쿠드 아이 겟 다음에 음료를 말해요."
+   },
+   {
+    "q": "Is everything all right?",
+    "qKo": "불편한 건 없으세요?",
+    "model": "I'm a bit cold. Could I get another blanket?",
+    "hintKo": "춥다고 말하고 담요를 하나 더 부탁해요."
+   },
+   {
+    "q": "We'll be landing soon. Do you need a landing card?",
+    "qKo": "곧 착륙해요. 입국 신고서 필요하세요?",
+    "model": "Yes, please. Could I also get a pen?",
+    "hintKo": "네 하고 펜도 같이 부탁해 보세요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "긴 비행",
+  "opener": "What do you usually do on a long flight?",
+  "openerKo": "긴 비행할 때 보통 뭐 해요?"
+ }
+}

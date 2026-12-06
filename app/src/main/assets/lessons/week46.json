@@ -1,0 +1,126 @@
+{
+ "title": "고객에게 제품 설명하기",
+ "words": [
+  {
+   "en": "feature",
+   "ko": "기능",
+   "ex": "The best feature is the long battery life.",
+   "exKo": "가장 좋은 기능은 오래가는 배터리예요."
+  },
+  {
+   "en": "durable",
+   "ko": "내구성이 좋은",
+   "ex": "It's light but very durable.",
+   "exKo": "가볍지만 아주 튼튼해요."
+  },
+  {
+   "en": "efficient",
+   "ko": "효율적인",
+   "ex": "This model is more energy efficient.",
+   "exKo": "이 모델이 에너지 효율이 더 좋아요."
+  },
+  {
+   "en": "user-friendly",
+   "ko": "사용하기 쉬운",
+   "ex": "The design is very user-friendly.",
+   "exKo": "디자인이 아주 쓰기 편해요."
+  },
+  {
+   "en": "warranty",
+   "ko": "품질 보증",
+   "ex": "It comes with a three-year warranty.",
+   "exKo": "3년 품질 보증이 포함돼요."
+  }
+ ],
+ "grammar": {
+  "title": "help / allow + 사람 + to ~",
+  "explainKo": "헬프 유 투는 당신이 무언가 하도록 도와준다, 얼라우 유 투는 무언가 할 수 있게 해 준다는 뜻이에요. 제품 장점을 고객 입장에서 말할 때 아주 좋아요. 헬프 뒤에서는 투를 빼도 돼요.",
+  "examples": [
+   {
+    "en": "It helps you save time and money.",
+    "ko": "시간과 돈을 아끼게 해 줘요."
+   },
+   {
+    "en": "This app allows you to track orders in real time.",
+    "ko": "이 앱으로 주문을 실시간으로 확인할 수 있어요."
+   },
+   {
+    "en": "It helps drivers stay safe at night.",
+    "ko": "운전자가 밤에 안전하게 운전하도록 도와줘요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "이건 시간과 돈을 아끼게 해 줘요.",
+    "answer": "It helps you save time and money."
+   },
+   {
+    "ko": "이 기능으로 어디서든 일할 수 있어요.",
+    "answer": "This feature allows you to work from anywhere."
+   },
+   {
+    "ko": "이 제품은 비용을 줄이는 데 도움이 돼요.",
+    "answer": "This product helps you reduce costs."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "It helps you save time and money.",
+   "ko": "시간과 돈을 아껴 줘요."
+  },
+  {
+   "en": "Let me show you how it works.",
+   "ko": "어떻게 작동하는지 보여 드릴게요."
+  },
+  {
+   "en": "What sets it apart is the price.",
+   "ko": "차별점은 바로 가격이에요."
+  },
+  {
+   "en": "It's very easy to use.",
+   "ko": "사용하기 아주 쉬워요."
+  },
+  {
+   "en": "Would you like to try it yourself?",
+   "ko": "직접 써 보시겠어요?"
+  }
+ ],
+ "scene": {
+  "title": "고객에게 제품 설명",
+  "setupKo": "고객이 우리 제품에 관심을 보이고 있어요. 저는 고객이에요.",
+  "role": "client",
+  "missionKo": "제품의 장점을 고객 입장에서 쉽게 설명해 보세요.",
+  "questions": [
+   {
+    "q": "So, what does this product do?",
+    "qKo": "이 제품은 뭘 하는 거예요?",
+    "model": "It's a smart sensor that checks your car's tires.",
+    "hintKo": "잇츠 어 다음에 제품이 뭔지 한 문장으로 말해요."
+   },
+   {
+    "q": "Why would I need it?",
+    "qKo": "제가 그게 왜 필요하죠?",
+    "model": "It helps you save fuel and drive more safely.",
+    "hintKo": "잇 헬프스 유 다음에 장점을 말해요."
+   },
+   {
+    "q": "Is it hard to install?",
+    "qKo": "설치하기 어려워요?",
+    "model": "Not at all. It's very user-friendly.",
+    "hintKo": "전혀 아니면 낫 앳 올이에요."
+   },
+   {
+    "q": "What if it breaks?",
+    "qKo": "고장 나면요?",
+    "model": "It comes with a three-year warranty.",
+    "hintKo": "잇 컴즈 위드로 보증 기간을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "아끼는 물건",
+  "opener": "What's one product you use every day and really love?",
+  "openerKo": "매일 쓰는 물건 중에 정말 좋아하는 게 뭐예요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "1년 총정리 비즈니스 최종 테스트",
+ "words": [
+  {
+   "en": "headquarters",
+   "ko": "본사",
+   "ex": "Our headquarters is just outside Seoul.",
+   "exKo": "저희 본사는 서울 바로 외곽에 있어요."
+  },
+  {
+   "en": "feature",
+   "ko": "기능",
+   "ex": "Let me show you the main feature.",
+   "exKo": "핵심 기능을 보여 드릴게요."
+  },
+  {
+   "en": "lead time",
+   "ko": "납기, 소요 기간",
+   "ex": "Our lead time is about three weeks.",
+   "exKo": "저희 납기는 3주 정도예요."
+  },
+  {
+   "en": "reschedule",
+   "ko": "일정을 다시 잡다",
+   "ex": "We may need to reschedule the visit.",
+   "exKo": "방문 일정을 다시 잡아야 할 수도 있어요."
+  },
+  {
+   "en": "industry",
+   "ko": "업계",
+   "ex": "It's a fast-changing industry.",
+   "exKo": "빠르게 변하는 업계예요."
+  }
+ ],
+ "grammar": {
+  "title": "be in charge of / If you ~ / Would ~ work?",
+  "explainKo": "4단계에서 배운 핵심을 정리해요. 내 역할은 비 인 차지 오브, 조건 제시는 이프 유 위 캔, 일정 제안은 우드 워크 포 유로 말해요.",
+  "examples": [
+   {
+    "en": "I'm in charge of overseas sales.",
+    "ko": "저는 해외 영업을 맡고 있어요."
+   },
+   {
+    "en": "If you order more, we can lower the price.",
+    "ko": "더 주문하시면 가격을 낮춰 드릴 수 있어요."
+   },
+   {
+    "en": "Would Thursday morning work for you?",
+    "ko": "목요일 오전 괜찮으세요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "제가 이 프로젝트를 맡고 있어요.",
+    "answer": "I'm in charge of this project."
+   },
+   {
+    "ko": "이 제품은 비용을 줄이는 데 도움이 돼요.",
+    "answer": "This product helps you reduce costs."
+   },
+   {
+    "ko": "확인차 말씀드리면 납기는 4주죠?",
+    "answer": "Just to confirm, the lead time is four weeks, right?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Thank you for coming. Let me show you around.",
+   "ko": "와 주셔서 감사해요. 안내해 드릴게요."
+  },
+  {
+   "en": "Let me walk you through our proposal.",
+   "ko": "저희 제안을 차근차근 설명해 드릴게요."
+  },
+  {
+   "en": "I see your point, but we need to consider the cost.",
+   "ko": "무슨 말씀인지 알지만 비용도 생각해야 해요."
+  },
+  {
+   "en": "Is there any flexibility on the price?",
+   "ko": "가격 조정 여지가 있을까요?"
+  },
+  {
+   "en": "It was great working with you. Let's keep in touch.",
+   "ko": "함께 일해서 즐거웠어요. 계속 연락해요."
+  }
+ ],
+ "scene": {
+  "title": "비즈니스 방문 최종 테스트",
+  "setupKo": "해외 고객이 우리 회사를 방문했어요. 저는 그 고객이에요.",
+  "role": "client",
+  "missionKo": "인사부터 제품 설명, 협상, 스몰토크까지 끝까지 이끌어 보세요.",
+  "questions": [
+   {
+    "q": "Hi, I'm Daniel. Thanks for having me today.",
+    "qKo": "안녕하세요, 대니얼이에요. 오늘 초대해 주셔서 감사해요.",
+    "model": "Welcome! I'm Minsu, and I'm in charge of overseas sales.",
+    "hintKo": "환영하고 이름과 맡은 일을 말해요."
+   },
+   {
+    "q": "So, what makes your product special?",
+    "qKo": "제품의 특별한 점이 뭐예요?",
+    "model": "It helps you cut costs, and it's very durable.",
+    "hintKo": "잇 헬프스 유로 고객이 얻는 장점을 말해요."
+   },
+   {
+    "q": "The price is still a bit high for us.",
+    "qKo": "가격이 아직 좀 높네요.",
+    "model": "If you order five hundred units, we can offer a five percent discount.",
+    "hintKo": "이프 유 위 캔으로 조건을 제시해요."
+   },
+   {
+    "q": "That sounds fair. By the way, any plans for the weekend?",
+    "qKo": "괜찮네요. 그런데 주말에 계획 있어요?",
+    "model": "I'm going hiking with my family. How about you?",
+    "hintKo": "계획을 말하고 하우 어바웃 유로 되물어요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "1년을 돌아보며",
+  "opener": "Looking back on this year, what are you most proud of?",
+  "openerKo": "올해를 돌아보면 뭐가 제일 뿌듯해요?"
+ }
+}

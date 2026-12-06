@@ -1,0 +1,126 @@
+{
+ "title": "호텔 방 문제와 분실 신고",
+ "words": [
+  {
+   "en": "leak",
+   "ko": "새다",
+   "ex": "The tap is leaking.",
+   "exKo": "수도꼭지에서 물이 새요."
+  },
+  {
+   "en": "lost property",
+   "ko": "분실물 보관소",
+   "ex": "Let's check lost property.",
+   "exKo": "분실물 보관소를 확인해 볼게요."
+  },
+  {
+   "en": "replace",
+   "ko": "교체하다",
+   "ex": "Could you replace the light bulb?",
+   "exKo": "전구 좀 갈아 주실래요?"
+  },
+  {
+   "en": "heating",
+   "ko": "난방",
+   "ex": "The heating doesn't work.",
+   "exKo": "난방이 안 돼요."
+  },
+  {
+   "en": "noisy",
+   "ko": "시끄러운",
+   "ex": "My room is very noisy.",
+   "exKo": "제 방이 너무 시끄러워요."
+  }
+ ],
+ "grammar": {
+  "title": "I've lost ~ / It doesn't work",
+  "explainKo": "잃어버려서 지금 없는 상황은 아이브 로스트처럼 현재완료로 말해요. 물건이 고장 났을 땐 잇 더즌트 워크라고 하면 돼요.",
+  "examples": [
+   {
+    "en": "I've lost my room key.",
+    "ko": "방 열쇠를 잃어버렸어요."
+   },
+   {
+    "en": "The shower doesn't work.",
+    "ko": "샤워기가 안 돼요."
+   },
+   {
+    "en": "I left my phone in the taxi.",
+    "ko": "택시에 휴대폰을 두고 내렸어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "지갑을 잃어버린 것 같아요.",
+    "answer": "I think I've lost my wallet."
+   },
+   {
+    "ko": "에어컨이 안 돼요.",
+    "answer": "The air conditioner doesn't work."
+   },
+   {
+    "ko": "열쇠를 방 안에 두고 나왔어요.",
+    "answer": "I left my key in the room."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I think I've lost my wallet.",
+   "ko": "지갑을 잃어버린 것 같아요."
+  },
+  {
+   "en": "There's a problem with my room.",
+   "ko": "방에 문제가 있어요."
+  },
+  {
+   "en": "The Wi-Fi keeps cutting out.",
+   "ko": "와이파이가 자꾸 끊겨요."
+  },
+  {
+   "en": "Could you send someone up?",
+   "ko": "사람 좀 올려 보내 주실래요?"
+  },
+  {
+   "en": "Could I change rooms, please?",
+   "ko": "방을 바꿀 수 있을까요?"
+  }
+ ],
+ "scene": {
+  "title": "호텔 방 문제 신고",
+  "setupKo": "방에서 프런트로 전화했어요. 저는 프런트 직원이에요.",
+  "role": "hotel front desk clerk",
+  "missionKo": "문제를 설명하고 해결을 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Front desk. How can I help?",
+    "qKo": "프런트입니다. 뭘 도와드릴까요?",
+    "model": "Hi, the heating in my room doesn't work.",
+    "hintKo": "고장 난 걸 말하고 더즌트 워크를 붙여요."
+   },
+   {
+    "q": "I'm sorry about that. What's your room number?",
+    "qKo": "죄송해요. 방 번호가 어떻게 되세요?",
+    "model": "It's room five oh eight.",
+    "hintKo": "방 번호는 숫자를 하나씩 말해도 돼요."
+   },
+   {
+    "q": "I'll send someone up. Anything else?",
+    "qKo": "사람을 올려 보낼게요. 다른 건요?",
+    "model": "Yes. I think I've lost my wallet.",
+    "hintKo": "아이 띵크 아이브 로스트로 말해요."
+   },
+   {
+    "q": "Oh dear. When did you last have it?",
+    "qKo": "저런. 마지막으로 언제 갖고 계셨어요?",
+    "model": "I had it at breakfast this morning.",
+    "hintKo": "과거형 아이 해드로 마지막 기억을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "여행 중 생긴 문제",
+  "opener": "What's the worst problem you've had on a trip?",
+  "openerKo": "여행 중에 겪은 제일 큰 문제는 뭐였어요?"
+ }
+}

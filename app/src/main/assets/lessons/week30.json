@@ -1,0 +1,126 @@
+{
+ "title": "호텔 체크인과 체크아웃",
+ "words": [
+  {
+   "en": "booking",
+   "ko": "예약",
+   "ex": "I made a booking online.",
+   "exKo": "온라인으로 예약했어요."
+  },
+  {
+   "en": "deposit",
+   "ko": "보증금",
+   "ex": "There's a small deposit for the room.",
+   "exKo": "방 보증금이 조금 있어요."
+  },
+  {
+   "en": "key card",
+   "ko": "카드 키",
+   "ex": "Here's your key card.",
+   "exKo": "카드 키 여기 있어요."
+  },
+  {
+   "en": "wake-up call",
+   "ko": "모닝콜",
+   "ex": "Could I have a wake-up call at six?",
+   "exKo": "6시에 모닝콜 해 주실 수 있나요?"
+  },
+  {
+   "en": "late checkout",
+   "ko": "늦은 체크아웃",
+   "ex": "Is a late checkout possible?",
+   "exKo": "체크아웃 늦게 할 수 있나요?"
+  }
+ ],
+ "grammar": {
+  "title": "I have a reservation under ~ / I've booked ~",
+  "explainKo": "예약자 이름을 말할 땐 아이 해브 어 레저베이션 언더 다음에 성을 말해요. 이미 예약해 둔 건 아이브 북트처럼 현재완료로 말하면 자연스러워요.",
+  "examples": [
+   {
+    "en": "I have a reservation under Kim.",
+    "ko": "김으로 예약했어요."
+   },
+   {
+    "en": "I've booked a room for three nights.",
+    "ko": "3박으로 방을 예약했어요."
+   },
+   {
+    "en": "I've already paid online.",
+    "ko": "이미 온라인으로 결제했어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "박으로 예약했어요.",
+    "answer": "I have a reservation under Park."
+   },
+   {
+    "ko": "2박으로 방을 예약했어요.",
+    "answer": "I've booked a room for two nights."
+   },
+   {
+    "ko": "이미 온라인으로 결제했어요.",
+    "answer": "I've already paid online."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I have a reservation under Kim.",
+   "ko": "김으로 예약했어요."
+  },
+  {
+   "en": "What time is breakfast served?",
+   "ko": "조식은 몇 시에 나와요?"
+  },
+  {
+   "en": "Could I leave my bags here?",
+   "ko": "짐을 여기 맡겨도 될까요?"
+  },
+  {
+   "en": "I'd like to check out, please.",
+   "ko": "체크아웃할게요."
+  },
+  {
+   "en": "Could I get a receipt, please?",
+   "ko": "영수증 받을 수 있을까요?"
+  }
+ ],
+ "scene": {
+  "title": "호텔 프런트",
+  "setupKo": "호텔 프런트에 왔어요. 저는 프런트 직원이에요.",
+  "role": "hotel front desk clerk",
+  "missionKo": "예약을 확인하고 체크인한 뒤 필요한 것을 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Good afternoon. Do you have a booking with us?",
+    "qKo": "안녕하세요. 예약하셨어요?",
+    "model": "Yes, I have a reservation under Kim.",
+    "hintKo": "레저베이션 언더 다음에 성을 말해요."
+   },
+   {
+    "q": "I've found it. Three nights, is that right?",
+    "qKo": "찾았어요. 3박 맞으세요?",
+    "model": "Yes, that's right. Three nights.",
+    "hintKo": "맞으면 예스, 댓츠 라잇이에요."
+   },
+   {
+    "q": "Would you like a wake-up call?",
+    "qKo": "모닝콜 해 드릴까요?",
+    "model": "Yes, please. Could I have one at seven?",
+    "hintKo": "원하는 시간을 앳 다음에 말해요."
+   },
+   {
+    "q": "Is there anything else I can help with?",
+    "qKo": "더 도와드릴 일 있을까요?",
+    "model": "Could I leave my bags here after checkout?",
+    "hintKo": "체크아웃 후에 짐을 맡겨도 되는지 물어보세요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "호텔 고르기",
+  "opener": "What's most important to you when you choose a hotel?",
+  "openerKo": "호텔 고를 때 뭐가 제일 중요해요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "시간과 요일 말하기",
+ "words": [
+  {
+   "en": "time",
+   "ko": "시간",
+   "ex": "It's lunch time.",
+   "exKo": "점심시간이에요."
+  },
+  {
+   "en": "o'clock",
+   "ko": "정각, 시",
+   "ex": "It's seven o'clock.",
+   "exKo": "일곱 시예요."
+  },
+  {
+   "en": "Monday",
+   "ko": "월요일",
+   "ex": "See you on Monday.",
+   "exKo": "월요일에 봐요."
+  },
+  {
+   "en": "morning",
+   "ko": "아침, 오전",
+   "ex": "Good morning!",
+   "exKo": "좋은 아침이에요!"
+  },
+  {
+   "en": "late",
+   "ko": "늦은",
+   "ex": "Sorry, I'm late.",
+   "exKo": "늦어서 미안해요."
+  }
+ ],
+ "grammar": {
+  "title": "It's ~ o'clock / on + 요일",
+  "explainKo": "시간을 말할 때는 잇츠 뒤에 숫자를 붙여요. 세 시 정각은 잇츠 쓰리 어클락, 세 시 반은 잇츠 쓰리 써티예요. 요일 앞에는 온을 붙여서 온 먼데이처럼 말해요.",
+  "examples": [
+   {
+    "en": "It's three o'clock.",
+    "ko": "세 시예요."
+   },
+   {
+    "en": "It's three thirty.",
+    "ko": "세 시 반이에요."
+   },
+   {
+    "en": "See you on Friday.",
+    "ko": "금요일에 봐요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "몇 시예요?",
+    "answer": "What time is it?"
+   },
+   {
+    "ko": "지금 여섯 시예요.",
+    "answer": "It's six o'clock."
+   },
+   {
+    "ko": "토요일에 봐요.",
+    "answer": "See you on Saturday."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "What time is it? It's three thirty.",
+   "ko": "지금 몇 시예요? 세 시 반이에요."
+  },
+  {
+   "en": "What day is it today?",
+   "ko": "오늘 무슨 요일이에요?"
+  },
+  {
+   "en": "Is seven okay?",
+   "ko": "일곱 시 괜찮아요?"
+  },
+  {
+   "en": "Sounds good.",
+   "ko": "좋아요."
+  },
+  {
+   "en": "See you then.",
+   "ko": "그때 봐요."
+  }
+ ],
+ "scene": {
+  "title": "만날 시간 정하기",
+  "setupKo": "주말에 친구와 만나기로 했어요. 저는 그 친구예요.",
+  "role": "friend",
+  "missionKo": "친구와 만날 요일과 시간을 정해 보세요.",
+  "questions": [
+   {
+    "q": "Hey! What day is good?",
+    "qKo": "무슨 요일이 좋아요?",
+    "model": "Saturday is good.",
+    "hintKo": "요일 이름 뒤에 이즈 굿을 붙여요."
+   },
+   {
+    "q": "Okay. What time?",
+    "qKo": "좋아요. 몇 시요?",
+    "model": "Two o'clock is good.",
+    "hintKo": "투 어클락처럼 시간을 말해요."
+   },
+   {
+    "q": "Sorry, two is bad. Three thirty?",
+    "qKo": "미안해요, 두 시는 안 돼요. 세 시 반 어때요?",
+    "model": "Sure, three thirty is good.",
+    "hintKo": "좋으면 슈어라고 하고 시간을 한 번 더 말해요."
+   },
+   {
+    "q": "Great! What time is it now?",
+    "qKo": "좋아요! 지금 몇 시예요?",
+    "model": "It's ten thirty.",
+    "hintKo": "잇츠 다음에 지금 시간을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "좋아하는 요일",
+  "opener": "What's your favorite day?",
+  "openerKo": "제일 좋아하는 요일이 뭐예요?"
+ }
+}

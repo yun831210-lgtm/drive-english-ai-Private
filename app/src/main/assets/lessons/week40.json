@@ -1,0 +1,126 @@
+{
+ "title": "비즈니스 자기소개",
+ "words": [
+  {
+   "en": "overseas",
+   "ko": "해외의",
+   "ex": "I handle our overseas customers.",
+   "exKo": "저는 해외 고객을 담당해요."
+  },
+  {
+   "en": "department",
+   "ko": "부서",
+   "ex": "I work in the marketing department.",
+   "exKo": "저는 마케팅 부서에서 일해요."
+  },
+  {
+   "en": "headquarters",
+   "ko": "본사",
+   "ex": "Our headquarters is in Seoul.",
+   "exKo": "저희 본사는 서울에 있어요."
+  },
+  {
+   "en": "report to",
+   "ko": "직속 상사로 두다, 보고하다",
+   "ex": "I report directly to the sales director.",
+   "exKo": "저는 영업 이사님께 직접 보고해요."
+  },
+  {
+   "en": "based in",
+   "ko": "어디에서 근무하는",
+   "ex": "I'm based in our Busan office.",
+   "exKo": "저는 부산 사무소에서 근무해요."
+  }
+ ],
+ "grammar": {
+  "title": "be in charge of / be responsible for",
+  "explainKo": "비 인 차지 오브는 어떤 일을 맡고 있다, 비 리스판서블 포는 어떤 일을 책임진다는 뜻이에요. 둘 다 뒤에 명사나 동사 아이엔지가 와요.",
+  "examples": [
+   {
+    "en": "I'm in charge of overseas sales.",
+    "ko": "저는 해외 영업을 맡고 있어요."
+   },
+   {
+    "en": "I'm responsible for managing our key accounts.",
+    "ko": "저는 주요 거래처 관리를 책임지고 있어요."
+   },
+   {
+    "en": "She's in charge of the new project.",
+    "ko": "그분이 새 프로젝트를 맡고 있어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 해외 영업을 맡고 있어요.",
+    "answer": "I'm in charge of overseas sales."
+   },
+   {
+    "ko": "저는 신규 고객 관리를 책임지고 있어요.",
+    "answer": "I'm responsible for managing new clients."
+   },
+   {
+    "ko": "저희 팀은 품질 관리를 담당해요.",
+    "answer": "My team is responsible for quality control."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "It's a pleasure to meet you.",
+   "ko": "만나 뵙게 되어 반갑습니다."
+  },
+  {
+   "en": "Here's my business card.",
+   "ko": "제 명함입니다."
+  },
+  {
+   "en": "I'm in charge of overseas sales.",
+   "ko": "저는 해외 영업을 맡고 있어요."
+  },
+  {
+   "en": "I've been with the company for eight years.",
+   "ko": "이 회사에서 8년째 일하고 있어요."
+  },
+  {
+   "en": "I've heard a lot about your company.",
+   "ko": "귀사에 대해 많이 들었어요."
+  }
+ ],
+ "scene": {
+  "title": "해외 파트너와 첫 미팅",
+  "setupKo": "해외 파트너 회사와 처음 만나는 자리예요. 저는 파트너 회사 매니저예요.",
+  "role": "business partner",
+  "missionKo": "회사와 내가 맡은 업무를 자신 있게 소개해 보세요.",
+  "questions": [
+   {
+    "q": "Hi, I'm Daniel from Brightway. It's great to finally meet you.",
+    "qKo": "안녕하세요, 브라이트웨이의 대니얼이에요. 드디어 뵙네요.",
+    "model": "It's a pleasure to meet you. I'm Minsu Kim from Hanil Motors.",
+    "hintKo": "반갑다고 하고 이름과 회사를 말해요."
+   },
+   {
+    "q": "So, what's your role at the company?",
+    "qKo": "회사에서 어떤 역할을 하세요?",
+    "model": "I'm in charge of overseas sales for North America.",
+    "hintKo": "아임 인 차지 오브 다음에 맡은 일을 말해요."
+   },
+   {
+    "q": "How long have you been there?",
+    "qKo": "그 회사에 계신 지 얼마나 됐어요?",
+    "model": "I've been with the company for about eight years.",
+    "hintKo": "아이브 빈 위드 더 컴퍼니 포 다음에 기간을 말해요."
+   },
+   {
+    "q": "And who do you report to?",
+    "qKo": "누구에게 보고하세요?",
+    "model": "I report to our head of sales.",
+    "hintKo": "아이 리포트 투 다음에 상사의 직책을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "나의 일",
+  "opener": "What do you enjoy most about your job?",
+  "openerKo": "일하면서 제일 즐거운 건 뭐예요?"
+ }
+}

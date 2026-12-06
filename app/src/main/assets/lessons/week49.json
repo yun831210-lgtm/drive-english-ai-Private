@@ -1,0 +1,126 @@
+{
+ "title": "해외 출장 호텔과 일정",
+ "words": [
+  {
+   "en": "itinerary",
+   "ko": "여행 일정표",
+   "ex": "I'll email you my itinerary.",
+   "exKo": "제 일정표를 메일로 보내 드릴게요."
+  },
+  {
+   "en": "expenses",
+   "ko": "경비",
+   "ex": "The company covers my travel expenses.",
+   "exKo": "회사가 출장 경비를 내 줘요."
+  },
+  {
+   "en": "shuttle",
+   "ko": "셔틀버스",
+   "ex": "Is there a shuttle to the airport?",
+   "exKo": "공항 가는 셔틀 있어요?"
+  },
+  {
+   "en": "corporate rate",
+   "ko": "기업 할인 요금",
+   "ex": "Do you offer a corporate rate?",
+   "exKo": "기업 할인 요금이 있나요?"
+  },
+  {
+   "en": "conference",
+   "ko": "대규모 회의, 콘퍼런스",
+   "ex": "I'm attending a conference this week.",
+   "exKo": "이번 주에 콘퍼런스에 참석해요."
+  }
+ ],
+ "grammar": {
+  "title": "I'm here on business / I'm meeting ~",
+  "explainKo": "출장 왔다고 할 땐 아임 히어 온 비즈니스라고 해요. 이미 정해진 약속은 아임 미팅처럼 현재진행형으로 말하면 가까운 미래 계획이 돼요.",
+  "examples": [
+   {
+    "en": "I'm here on business for three days.",
+    "ko": "사흘 동안 출장으로 왔어요."
+   },
+   {
+    "en": "I'm meeting a client tomorrow morning.",
+    "ko": "내일 아침에 고객을 만나요."
+   },
+   {
+    "en": "I'm flying back on Friday.",
+    "ko": "금요일에 돌아가요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "출장으로 왔어요.",
+    "answer": "I'm here on business."
+   },
+   {
+    "ko": "내일 고객을 만나요.",
+    "answer": "I'm meeting a client tomorrow."
+   },
+   {
+    "ko": "금요일에 돌아가는 비행기를 타요.",
+    "answer": "I'm flying back on Friday."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm here on business. I'm meeting a client tomorrow.",
+   "ko": "출장 왔어요. 내일 고객을 만나요."
+  },
+  {
+   "en": "Could I get a receipt for that?",
+   "ko": "그거 영수증 받을 수 있을까요?"
+  },
+  {
+   "en": "Is there a business centre in the hotel?",
+   "ko": "호텔에 비즈니스 센터 있어요?"
+  },
+  {
+   "en": "Could you book me a taxi for eight tomorrow?",
+   "ko": "내일 8시에 택시 예약해 주실래요?"
+  },
+  {
+   "en": "Could I have the Wi-Fi password, please?",
+   "ko": "와이파이 비밀번호 알려 주실래요?"
+  }
+ ],
+ "scene": {
+  "title": "출장지 호텔",
+  "setupKo": "출장지 호텔에 도착했어요. 저는 호텔 리셉션 직원이에요.",
+  "role": "hotel receptionist",
+  "missionKo": "출장 목적과 일정을 말하고 필요한 서비스를 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Good evening. Are you here on holiday?",
+    "qKo": "안녕하세요. 휴가로 오셨어요?",
+    "model": "No, I'm here on business for three days.",
+    "hintKo": "아임 히어 온 비즈니스 다음에 기간을 붙여요."
+   },
+   {
+    "q": "Lovely. Do you have a busy week ahead?",
+    "qKo": "그렇군요. 이번 주 바쁘시겠어요?",
+    "model": "Yes, I'm meeting a client tomorrow morning.",
+    "hintKo": "아임 미팅으로 정해진 약속을 말해요."
+   },
+   {
+    "q": "Shall I book you a taxi for the morning?",
+    "qKo": "아침에 택시 예약해 드릴까요?",
+    "model": "Yes, please. Could you book one for eight?",
+    "hintKo": "예스 플리즈 하고 시간을 말해요."
+   },
+   {
+    "q": "Certainly. Is there anything else you need?",
+    "qKo": "물론이죠. 더 필요한 거 있으세요?",
+    "model": "Is there a business centre where I can print documents?",
+    "hintKo": "서류를 출력할 곳이 있는지 물어요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "출장 가고 싶은 곳",
+  "opener": "If you could take a business trip anywhere, where would you go?",
+  "openerKo": "어디든 출장 갈 수 있다면 어디로 가고 싶어요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "좋아하는 것과 싫어하는 것",
+ "words": [
+  {
+   "en": "like",
+   "ko": "좋아하다",
+   "ex": "I like dogs.",
+   "exKo": "저는 개를 좋아해요."
+  },
+  {
+   "en": "love",
+   "ko": "정말 좋아하다",
+   "ex": "I love pizza.",
+   "exKo": "저는 피자를 정말 좋아해요."
+  },
+  {
+   "en": "music",
+   "ko": "음악",
+   "ex": "I don't like loud music.",
+   "exKo": "시끄러운 음악은 안 좋아해요."
+  },
+  {
+   "en": "sports",
+   "ko": "스포츠, 운동 경기",
+   "ex": "I like sports.",
+   "exKo": "저는 스포츠를 좋아해요."
+  },
+  {
+   "en": "favorite",
+   "ko": "제일 좋아하는",
+   "ex": "Coffee is my favorite.",
+   "exKo": "커피를 제일 좋아해요."
+  }
+ ],
+ "grammar": {
+  "title": "일반동사 현재 I like / I don't like",
+  "explainKo": "좋아하면 아이 라이크, 싫으면 돈트를 넣어서 아이 돈트 라이크라고 해요. 정말 좋아하면 아이 러브를 써요. 두 문장을 이을 때는 벗, 그러니까 근데를 넣으면 돼요.",
+  "examples": [
+   {
+    "en": "I like coffee.",
+    "ko": "저는 커피를 좋아해요."
+   },
+   {
+    "en": "I don't like tea.",
+    "ko": "저는 차를 안 좋아해요."
+   },
+   {
+    "en": "I love movies.",
+    "ko": "저는 영화를 정말 좋아해요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 축구를 좋아해요.",
+    "answer": "I like soccer."
+   },
+   {
+    "ko": "저는 매운 음식을 안 좋아해요.",
+    "answer": "I don't like spicy food."
+   },
+   {
+    "ko": "저는 음악을 정말 좋아해요.",
+    "answer": "I love music."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I like coffee. But I don't like tea.",
+   "ko": "커피는 좋아해요. 근데 차는 안 좋아해요."
+  },
+  {
+   "en": "What about you?",
+   "ko": "당신은요?"
+  },
+  {
+   "en": "Me neither.",
+   "ko": "저도 안 좋아해요."
+  },
+  {
+   "en": "Not really.",
+   "ko": "별로요."
+  },
+  {
+   "en": "I love it!",
+   "ko": "정말 좋아요!"
+  }
+ ],
+ "scene": {
+  "title": "친구와 취향 이야기",
+  "setupKo": "친구와 드라이브하면서 이야기하고 있어요. 저는 옆자리 친구예요.",
+  "role": "friend",
+  "missionKo": "좋아하는 것과 싫어하는 것을 친구에게 말해 보세요.",
+  "questions": [
+   {
+    "q": "I love coffee. What about you?",
+    "qKo": "저는 커피 정말 좋아해요. 당신은요?",
+    "model": "I like coffee, too.",
+    "hintKo": "아이 라이크 커피, 투라고 해요."
+   },
+   {
+    "q": "And tea?",
+    "qKo": "차는요?",
+    "model": "I don't like tea.",
+    "hintKo": "싫으면 아이 돈트 라이크예요."
+   },
+   {
+    "q": "Music? K-pop? Jazz?",
+    "qKo": "음악은요? 케이팝? 재즈?",
+    "model": "I love K-pop.",
+    "hintKo": "아이 러브 다음에 좋아하는 음악을 말해요."
+   },
+   {
+    "q": "I don't like spicy food. You?",
+    "qKo": "저는 매운 음식 안 좋아해요. 당신은요?",
+    "model": "I love spicy food!",
+    "hintKo": "좋으면 아이 러브, 나도 싫으면 미 니더라고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "취향",
+  "opener": "What food do you like?",
+  "openerKo": "어떤 음식 좋아해요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "주말에 한 일 묻고 답하기",
+ "words": [
+  {
+   "en": "weekend",
+   "ko": "주말",
+   "ex": "How was your weekend?",
+   "exKo": "주말 어땠어요?"
+  },
+  {
+   "en": "hiking",
+   "ko": "등산",
+   "ex": "I went hiking on Saturday.",
+   "exKo": "토요일에 등산 갔어요."
+  },
+  {
+   "en": "beach",
+   "ko": "해변, 바닷가",
+   "ex": "We went to the beach.",
+   "exKo": "우리는 바닷가에 갔어요."
+  },
+  {
+   "en": "trip",
+   "ko": "여행",
+   "ex": "I took a short trip.",
+   "exKo": "짧게 여행 다녀왔어요."
+  },
+  {
+   "en": "eat",
+   "ko": "먹다",
+   "ex": "We ate Korean barbecue.",
+   "exKo": "우리는 한국식 고기를 구워 먹었어요."
+  }
+ ],
+ "grammar": {
+  "title": "과거 의문문 Did you ~? / 불규칙 went, ate",
+  "explainKo": "지난 일을 물을 때는 앞에 디드 유를 붙이고 동사는 원래 모양으로 써요. 고는 웬트, 잇은 에잇처럼 모양이 완전히 바뀌는 동사도 있어요. 이런 건 통째로 외워 두면 돼요.",
+  "examples": [
+   {
+    "en": "What did you do last weekend?",
+    "ko": "지난 주말에 뭐 했어요?"
+   },
+   {
+    "en": "I went hiking.",
+    "ko": "등산 갔어요."
+   },
+   {
+    "en": "Did you eat lunch?",
+    "ko": "점심 먹었어요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "지난 주말에 바닷가에 갔어요.",
+    "answer": "I went to the beach last weekend."
+   },
+   {
+    "ko": "영화 봤어요?",
+    "answer": "Did you see a movie?"
+   },
+   {
+    "ko": "삼겹살 먹었어요.",
+    "answer": "I ate pork belly."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "What did you do last weekend? I went hiking.",
+   "ko": "지난 주말에 뭐 했어요? 등산 갔어요."
+  },
+  {
+   "en": "How was it?",
+   "ko": "어땠어요?"
+  },
+  {
+   "en": "It was great.",
+   "ko": "정말 좋았어요."
+  },
+  {
+   "en": "Sounds fun!",
+   "ko": "재밌었겠네요!"
+  },
+  {
+   "en": "Not much. I just rested.",
+   "ko": "별거 없어요. 그냥 쉬었어요."
+  }
+ ],
+ "scene": {
+  "title": "월요일 아침 대화",
+  "setupKo": "월요일 아침, 회사에서 친한 동료를 만났어요. 저는 그 동료예요.",
+  "role": "work friend",
+  "missionKo": "동료에게 주말에 한 일을 말하고, 디드 유로 동료에게도 물어보세요.",
+  "questions": [
+   {
+    "q": "Hey! How was your weekend?",
+    "qKo": "안녕하세요! 주말 어땠어요?",
+    "model": "It was great!",
+    "hintKo": "좋았으면 잇 워즈 그레잇이라고 해요."
+   },
+   {
+    "q": "Nice! What did you do?",
+    "qKo": "좋네요! 뭐 했어요?",
+    "model": "I went hiking with my family.",
+    "hintKo": "고의 과거형 웬트를 써요."
+   },
+   {
+    "q": "Cool. Did you eat something good?",
+    "qKo": "멋지네요. 맛있는 거 먹었어요?",
+    "model": "Yes, I ate bibimbap on the mountain.",
+    "hintKo": "잇의 과거형은 에잇이에요."
+   },
+   {
+    "q": "Sounds fun! I stayed home. Ask me something!",
+    "qKo": "재밌었겠네요! 저는 집에 있었어요. 저한테도 물어보세요!",
+    "model": "Did you watch a movie?",
+    "hintKo": "디드 유 다음에 동사 원래 모양을 써요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "지난 주말",
+  "opener": "What did you do last weekend?",
+  "openerKo": "지난 주말에 뭐 했어요?"
+ }
+}

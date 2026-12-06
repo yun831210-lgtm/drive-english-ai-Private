@@ -1,0 +1,126 @@
+{
+ "title": "날씨와 기분 말하기",
+ "words": [
+  {
+   "en": "weather",
+   "ko": "날씨",
+   "ex": "The weather is nice.",
+   "exKo": "날씨가 좋네요."
+  },
+  {
+   "en": "rainy",
+   "ko": "비가 오는",
+   "ex": "It's rainy today.",
+   "exKo": "오늘 비가 와요."
+  },
+  {
+   "en": "sunny",
+   "ko": "화창한",
+   "ex": "It's sunny and warm.",
+   "exKo": "화창하고 따뜻해요."
+  },
+  {
+   "en": "tired",
+   "ko": "피곤한",
+   "ex": "I'm so tired.",
+   "exKo": "너무 피곤해요."
+  },
+  {
+   "en": "happy",
+   "ko": "기쁜, 행복한",
+   "ex": "I'm happy today.",
+   "exKo": "오늘 기분이 좋아요."
+  }
+ ],
+ "grammar": {
+  "title": "It's + 날씨 / I'm + 기분",
+  "explainKo": "날씨는 잇츠로 말해요. 잇츠 콜드, 잇츠 레이니처럼요. 내 기분은 아임으로 말해요. 아임 타이어드, 아임 해피처럼요.",
+  "examples": [
+   {
+    "en": "It's cold today.",
+    "ko": "오늘 추워요."
+   },
+   {
+    "en": "It's hot and humid.",
+    "ko": "덥고 습해요."
+   },
+   {
+    "en": "I'm a little tired.",
+    "ko": "좀 피곤해요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "오늘 날씨가 화창해요.",
+    "answer": "It's sunny today."
+   },
+   {
+    "ko": "저는 좀 배고파요.",
+    "answer": "I'm a little hungry."
+   },
+   {
+    "ko": "밖이 정말 추워요.",
+    "answer": "It's really cold outside."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "It's cold today. I'm a little tired.",
+   "ko": "오늘 춥네요. 저는 좀 피곤해요."
+  },
+  {
+   "en": "Nice day today!",
+   "ko": "오늘 날씨 좋네요!"
+  },
+  {
+   "en": "How's the weather?",
+   "ko": "날씨 어때요?"
+  },
+  {
+   "en": "Stay warm.",
+   "ko": "따뜻하게 지내세요."
+  },
+  {
+   "en": "I'm doing okay.",
+   "ko": "그럭저럭 지내요."
+  }
+ ],
+ "scene": {
+  "title": "이웃과 날씨 이야기",
+  "setupKo": "아침에 엘리베이터에서 이웃을 만났어요. 저는 옆집 이웃이에요.",
+  "role": "neighbor",
+  "missionKo": "이웃과 오늘 날씨와 기분을 이야기해 보세요.",
+  "questions": [
+   {
+    "q": "Good morning! Cold today, huh?",
+    "qKo": "좋은 아침이에요! 오늘 춥죠?",
+    "model": "Yes, it's really cold today.",
+    "hintKo": "예스, 잇츠 릴리 콜드라고 해요."
+   },
+   {
+    "q": "How are you today?",
+    "qKo": "오늘 기분 어때요?",
+    "model": "I'm a little tired.",
+    "hintKo": "아임 어 리틀 타이어드라고 해요."
+   },
+   {
+    "q": "Oh no. Busy week?",
+    "qKo": "이런. 바쁜 한 주예요?",
+    "model": "Yes, I'm very busy.",
+    "hintKo": "바쁘면 아임 베리 비지예요."
+   },
+   {
+    "q": "Well, stay warm!",
+    "qKo": "그럼 따뜻하게 지내요!",
+    "model": "Thanks. You too!",
+    "hintKo": "땡스, 유 투라고 인사해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "날씨",
+  "opener": "How's the weather today?",
+  "openerKo": "오늘 날씨 어때요?"
+ }
+}

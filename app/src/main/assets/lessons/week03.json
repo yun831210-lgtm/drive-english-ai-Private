@@ -1,0 +1,126 @@
+{
+ "title": "숫자와 전화번호 주고받기",
+ "words": [
+  {
+   "en": "number",
+   "ko": "숫자, 번호",
+   "ex": "What's your number?",
+   "exKo": "번호가 뭐예요?"
+  },
+  {
+   "en": "phone",
+   "ko": "전화기, 휴대폰",
+   "ex": "Here's my phone.",
+   "exKo": "여기 제 휴대폰이요."
+  },
+  {
+   "en": "age",
+   "ko": "나이",
+   "ex": "Age is just a number.",
+   "exKo": "나이는 숫자일 뿐이에요."
+  },
+  {
+   "en": "call",
+   "ko": "전화하다",
+   "ex": "Call me later.",
+   "exKo": "나중에 전화해요."
+  },
+  {
+   "en": "text",
+   "ko": "문자하다",
+   "ex": "Text me, okay?",
+   "exKo": "문자 줘요, 알았죠?"
+  }
+ ],
+ "grammar": {
+  "title": "What's ~? / How old ~?",
+  "explainKo": "뭔가를 물어볼 때는 왓츠를 써요. 왓츠 유어 네임, 왓츠 유어 넘버처럼요. 나이를 물을 때는 하우 올드 아 유라고 하고, 아임 포티처럼 숫자로 대답해요.",
+  "examples": [
+   {
+    "en": "What's your name?",
+    "ko": "이름이 뭐예요?"
+   },
+   {
+    "en": "How old are you?",
+    "ko": "몇 살이에요?"
+   },
+   {
+    "en": "I'm forty-two.",
+    "ko": "마흔둘이에요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "전화번호가 뭐예요?",
+    "answer": "What's your phone number?"
+   },
+   {
+    "ko": "저는 서른다섯 살이에요.",
+    "answer": "I'm thirty-five."
+   },
+   {
+    "ko": "이메일이 뭐예요?",
+    "answer": "What's your email?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "My number is 010-1234-5678.",
+   "ko": "제 번호는 공일공 일이삼사 오육칠팔이에요."
+  },
+  {
+   "en": "One more time, please.",
+   "ko": "한 번만 더 말해 주세요."
+  },
+  {
+   "en": "Got it, thanks.",
+   "ko": "알겠어요, 고마워요."
+  },
+  {
+   "en": "Here's my number.",
+   "ko": "여기 제 번호예요."
+  },
+  {
+   "en": "Call me anytime.",
+   "ko": "언제든 전화하세요."
+  }
+ ],
+ "scene": {
+  "title": "새 친구와 연락처 교환",
+  "setupKo": "운동 모임에서 새 친구를 사귀었어요. 저는 그 새 친구예요.",
+  "role": "new friend",
+  "missionKo": "새 친구와 전화번호를 주고받아 보세요.",
+  "questions": [
+   {
+    "q": "Hey, what's your phone number?",
+    "qKo": "저기, 전화번호가 뭐예요?",
+    "model": "My number is 010-1234-5678.",
+    "hintKo": "마이 넘버 이즈 다음에 숫자를 하나씩 또박또박 말해요."
+   },
+   {
+    "q": "Sorry, one more time, please.",
+    "qKo": "미안해요, 한 번만 더요.",
+    "model": "Sure. 010-1234-5678.",
+    "hintKo": "천천히 숫자를 다시 말해 주세요."
+   },
+   {
+    "q": "Got it. How old are you?",
+    "qKo": "알겠어요. 몇 살이에요?",
+    "model": "I'm forty. How old are you?",
+    "hintKo": "아임 다음에 나이를 말하고 하우 올드 아 유로 되물어요."
+   },
+   {
+    "q": "I'm thirty-eight. What's your email?",
+    "qKo": "저는 서른여덟이에요. 이메일은 뭐예요?",
+    "model": "It's minsu at gmail dot com.",
+    "hintKo": "골뱅이는 앳, 점은 닷이라고 읽어요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "숫자와 나이",
+  "opener": "What's your favorite number?",
+  "openerKo": "제일 좋아하는 숫자가 뭐예요?"
+ }
+}

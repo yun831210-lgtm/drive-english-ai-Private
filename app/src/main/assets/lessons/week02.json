@@ -1,0 +1,126 @@
+{
+ "title": "나라와 직업 말하기",
+ "words": [
+  {
+   "en": "country",
+   "ko": "나라",
+   "ex": "Korea is my country.",
+   "exKo": "한국은 제 나라예요."
+  },
+  {
+   "en": "job",
+   "ko": "직업, 일",
+   "ex": "My job is fun.",
+   "exKo": "제 일은 재미있어요."
+  },
+  {
+   "en": "engineer",
+   "ko": "엔지니어",
+   "ex": "I'm an engineer.",
+   "exKo": "저는 엔지니어예요."
+  },
+  {
+   "en": "company",
+   "ko": "회사",
+   "ex": "It's a big company.",
+   "exKo": "큰 회사예요."
+  },
+  {
+   "en": "designer",
+   "ko": "디자이너",
+   "ex": "Are you a designer?",
+   "exKo": "디자이너세요?"
+  }
+ ],
+ "grammar": {
+  "title": "be동사 의문문 Are you ~? / a, an",
+  "explainKo": "질문할 때는 유 아를 뒤집어서 아 유라고 하면 돼요. 아 유 어 디자이너, 이렇게요. 직업 앞에는 어를 붙이는데, 엔지니어처럼 모음 소리로 시작하면 언을 붙여요.",
+  "examples": [
+   {
+    "en": "Are you from Japan?",
+    "ko": "일본에서 오셨어요?"
+   },
+   {
+    "en": "No, I'm from Korea.",
+    "ko": "아니요, 한국에서 왔어요."
+   },
+   {
+    "en": "I'm an engineer.",
+    "ko": "저는 엔지니어예요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "미국에서 오셨어요?",
+    "answer": "Are you from America?"
+   },
+   {
+    "ko": "저는 회사원이에요.",
+    "answer": "I'm an office worker."
+   },
+   {
+    "ko": "디자이너세요?",
+    "answer": "Are you a designer?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm from Korea. I'm an engineer.",
+   "ko": "저는 한국에서 왔어요. 엔지니어예요."
+  },
+  {
+   "en": "Where are you from?",
+   "ko": "어디에서 오셨어요?"
+  },
+  {
+   "en": "What do you do?",
+   "ko": "무슨 일 하세요?"
+  },
+  {
+   "en": "Oh, really? Cool.",
+   "ko": "아, 정말요? 멋지네요."
+  },
+  {
+   "en": "Me too.",
+   "ko": "저도요."
+  }
+ ],
+ "scene": {
+  "title": "외국인 동료와 자기소개",
+  "setupKo": "회사에 외국인 동료가 새로 왔어요. 저는 그 새 동료예요.",
+  "role": "new coworker",
+  "missionKo": "새 동료에게 어디서 왔는지, 무슨 일을 하는지 말해 보세요.",
+  "questions": [
+   {
+    "q": "Hi, I'm Alex. I'm new here.",
+    "qKo": "안녕하세요, 저는 알렉스예요. 새로 왔어요.",
+    "model": "Hi, Alex. I'm Minsu.",
+    "hintKo": "하이 알렉스, 아임 민수라고 이름을 말해요."
+   },
+   {
+    "q": "Where are you from?",
+    "qKo": "어디에서 오셨어요?",
+    "model": "I'm from Korea.",
+    "hintKo": "아임 프롬 코리아라고 해요."
+   },
+   {
+    "q": "Cool. What do you do?",
+    "qKo": "멋지네요. 무슨 일 하세요?",
+    "model": "I'm an engineer.",
+    "hintKo": "엔지니어 앞에는 어가 아니라 언을 붙여요."
+   },
+   {
+    "q": "I'm a designer. Ask me something!",
+    "qKo": "저는 디자이너예요. 저한테도 물어보세요!",
+    "model": "Are you from America?",
+    "hintKo": "아 유로 시작해서 어느 나라 사람인지 물어봐요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "나라와 직업",
+  "opener": "So, what do you do?",
+  "openerKo": "그래서, 무슨 일 하세요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "전화 걸고 사람 찾기",
+ "words": [
+  {
+   "en": "speak",
+   "ko": "말하다, 통화하다",
+   "ex": "Can I speak to Tom, please?",
+   "exKo": "톰과 통화할 수 있을까요?"
+  },
+  {
+   "en": "message",
+   "ko": "메시지",
+   "ex": "I got your message.",
+   "exKo": "메시지 받았어요."
+  },
+  {
+   "en": "call back",
+   "ko": "다시 전화하다",
+   "ex": "I'll call back later.",
+   "exKo": "나중에 다시 걸게요."
+  },
+  {
+   "en": "moment",
+   "ko": "잠깐, 순간",
+   "ex": "One moment, please.",
+   "exKo": "잠시만요."
+  },
+  {
+   "en": "later",
+   "ko": "나중에",
+   "ex": "Talk to you later.",
+   "exKo": "나중에 얘기해요."
+  }
+ ],
+ "grammar": {
+  "title": "Can I speak to ~? / This is ~",
+  "explainKo": "전화에서는 아이 엠 대신 디스 이즈로 나를 소개해요. 하이, 디스 이즈 민수처럼요. 누군가를 바꿔 달라고 할 때는 캔 아이 스픽 투 뒤에 이름을 붙여요.",
+  "examples": [
+   {
+    "en": "Hi, this is Minsu.",
+    "ko": "안녕하세요, 민수입니다."
+   },
+   {
+    "en": "Can I speak to Sarah?",
+    "ko": "세라와 통화할 수 있을까요?"
+   },
+   {
+    "en": "Is this the sales team?",
+    "ko": "영업팀인가요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "전화로 말할 때, 안녕하세요, 민수입니다.",
+    "answer": "Hi, this is Minsu."
+   },
+   {
+    "ko": "존과 통화할 수 있을까요?",
+    "answer": "Can I speak to John?"
+   },
+   {
+    "ko": "메시지 남겨도 될까요?",
+    "answer": "Can I leave a message?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Hi, this is Minsu. Can I speak to Sarah?",
+   "ko": "안녕하세요, 민수입니다. 세라와 통화할 수 있을까요?"
+  },
+  {
+   "en": "Speaking.",
+   "ko": "전데요."
+  },
+  {
+   "en": "Hold on, please.",
+   "ko": "잠시만 기다려 주세요."
+  },
+  {
+   "en": "She's not here right now.",
+   "ko": "지금 자리에 안 계세요."
+  },
+  {
+   "en": "Can you ask her to call me?",
+   "ko": "저한테 전화해 달라고 전해 주실래요?"
+  }
+ ],
+ "scene": {
+  "title": "전화로 사람 찾기",
+  "setupKo": "거래처 사무실에 전화를 걸었어요. 저는 전화를 받은 안내 직원이에요.",
+  "role": "receptionist",
+  "missionKo": "세라와 통화하고 싶다고 말하고, 자리에 없으면 메시지를 남겨 보세요.",
+  "questions": [
+   {
+    "q": "Good morning, ABC Company. How can I help?",
+    "qKo": "좋은 아침입니다, 에이비씨 회사입니다. 무엇을 도와드릴까요?",
+    "model": "Hi, this is Minsu. Can I speak to Sarah?",
+    "hintKo": "디스 이즈 민수, 캔 아이 스픽 투 세라라고 해요."
+   },
+   {
+    "q": "One moment, please. Sorry, she's in a meeting.",
+    "qKo": "잠시만요. 죄송해요, 회의 중이세요.",
+    "model": "Can I leave a message?",
+    "hintKo": "메시지를 남기려면 캔 아이 리브 어 메시지예요."
+   },
+   {
+    "q": "Sure. What's the message?",
+    "qKo": "네. 어떤 메시지요?",
+    "model": "Can you ask her to call me?",
+    "hintKo": "캔 유 애스크 허 투 콜 미라고 해요."
+   },
+   {
+    "q": "Of course. What's your number?",
+    "qKo": "물론이죠. 번호가 어떻게 되세요?",
+    "model": "It's 010-1234-5678. Thank you.",
+    "hintKo": "번호를 천천히 말하고 땡큐로 마무리해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "전화",
+  "opener": "Do you like talking on the phone?",
+  "openerKo": "전화 통화하는 거 좋아해요?"
+ }
+}

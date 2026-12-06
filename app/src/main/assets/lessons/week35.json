@@ -1,0 +1,126 @@
+{
+ "title": "관광지 매표소에서 묻기",
+ "words": [
+  {
+   "en": "admission",
+   "ko": "입장료",
+   "ex": "How much is admission?",
+   "exKo": "입장료가 얼마예요?"
+  },
+  {
+   "en": "exhibition",
+   "ko": "전시회",
+   "ex": "The new exhibition opens today.",
+   "exKo": "새 전시가 오늘 열려요."
+  },
+  {
+   "en": "audio guide",
+   "ko": "오디오 가이드",
+   "ex": "Is there an audio guide in Korean?",
+   "exKo": "한국어 오디오 가이드 있어요?"
+  },
+  {
+   "en": "locker",
+   "ko": "물품 보관함",
+   "ex": "You can leave your bag in a locker.",
+   "exKo": "가방은 보관함에 두시면 돼요."
+  },
+  {
+   "en": "opening hours",
+   "ko": "운영 시간",
+   "ex": "What are your opening hours?",
+   "exKo": "운영 시간이 어떻게 돼요?"
+  }
+ ],
+ "grammar": {
+  "title": "Is there ~? / Are there any ~?",
+  "explainKo": "하나가 있는지 물을 땐 이즈 데어, 여러 개가 있는지 물을 땐 아 데어 애니를 써요. 뒤에 찾는 걸 붙이면 돼요.",
+  "examples": [
+   {
+    "en": "Is there a café inside?",
+    "ko": "안에 카페 있어요?"
+   },
+   {
+    "en": "Are there any discounts for seniors?",
+    "ko": "어르신 할인 있어요?"
+   },
+   {
+    "en": "Is there a gift shop here?",
+    "ko": "여기 기념품 가게 있어요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "오늘 가이드 투어 있어요?",
+    "answer": "Are there any guided tours today?"
+   },
+   {
+    "ko": "한국어 오디오 가이드 있어요?",
+    "answer": "Is there an audio guide in Korean?"
+   },
+   {
+    "ko": "근처에 화장실 있어요?",
+    "answer": "Is there a restroom near here?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Are there any guided tours today?",
+   "ko": "오늘 가이드 투어 있어요?"
+  },
+  {
+   "en": "Two adults, please.",
+   "ko": "어른 두 장 주세요."
+  },
+  {
+   "en": "Can I take photos inside?",
+   "ko": "안에서 사진 찍어도 돼요?"
+  },
+  {
+   "en": "What time do you close today?",
+   "ko": "오늘 몇 시에 닫아요?"
+  },
+  {
+   "en": "Where does the tour start?",
+   "ko": "투어는 어디서 시작해요?"
+  }
+ ],
+ "scene": {
+  "title": "박물관 매표소",
+  "setupKo": "박물관 매표소에 왔어요. 저는 안내 직원이에요.",
+  "role": "museum guide",
+  "missionKo": "표를 사고 투어와 시설을 물어보세요.",
+  "questions": [
+   {
+    "q": "Hi! Welcome. How many tickets?",
+    "qKo": "안녕하세요! 표 몇 장 드릴까요?",
+    "model": "Two adults, please.",
+    "hintKo": "인원수와 어덜츠를 말해요."
+   },
+   {
+    "q": "That's forty dollars. Anything else you'd like to know?",
+    "qKo": "40달러예요. 더 궁금한 거 있으세요?",
+    "model": "Are there any guided tours today?",
+    "hintKo": "아 데어 애니로 투어를 물어보세요."
+   },
+   {
+    "q": "Yes, there's one at two o'clock.",
+    "qKo": "네, 2시에 하나 있어요.",
+    "model": "Great. Is there an audio guide in Korean?",
+    "hintKo": "이즈 데어로 오디오 가이드를 물어요."
+   },
+   {
+    "q": "There is. Do you have any big bags?",
+    "qKo": "있어요. 큰 가방 있으세요?",
+    "model": "Just a backpack. Is there a locker?",
+    "hintKo": "가방을 말하고 보관함이 있는지 물어요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "가 보고 싶은 곳",
+  "opener": "What's one place in the world you really want to see?",
+  "openerKo": "세계에서 꼭 가 보고 싶은 곳이 어디예요?"
+ }
+}

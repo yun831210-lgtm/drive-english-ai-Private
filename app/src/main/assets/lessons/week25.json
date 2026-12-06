@@ -1,0 +1,126 @@
+{
+ "title": "해 본 경험 묻고 답하기",
+ "words": [
+  {
+   "en": "ever",
+   "ko": "한 번이라도",
+   "ex": "Have you ever tried kimchi?",
+   "exKo": "김치 먹어 본 적 있어요?"
+  },
+  {
+   "en": "been",
+   "ko": "가 본 적 있는",
+   "ex": "I've been to Japan.",
+   "exKo": "일본에 가 봤어요."
+  },
+  {
+   "en": "twice",
+   "ko": "두 번",
+   "ex": "I've been there twice.",
+   "exKo": "거기 두 번 가 봤어요."
+  },
+  {
+   "en": "abroad",
+   "ko": "해외에",
+   "ex": "I've never lived abroad.",
+   "exKo": "해외에서 살아 본 적은 없어요."
+  },
+  {
+   "en": "never",
+   "ko": "한 번도 안",
+   "ex": "I've never been to Europe.",
+   "exKo": "유럽에는 한 번도 안 가 봤어요."
+  }
+ ],
+ "grammar": {
+  "title": "현재완료 경험 Have you ever ~?",
+  "explainKo": "해 본 적 있는지 물을 때는 해브 유 에버 뒤에 동사의 완료형을 붙여요. 가 본 적 있냐고 물을 때는 해브 유 에버 빈 투라고 해요. 있으면 아이브 빈, 없으면 아이브 네버라고 대답해요.",
+  "examples": [
+   {
+    "en": "Have you ever been to Japan?",
+    "ko": "일본에 가 본 적 있어요?"
+   },
+   {
+    "en": "Yes, twice.",
+    "ko": "네, 두 번이요."
+   },
+   {
+    "en": "I've never tried it.",
+    "ko": "한 번도 안 해 봤어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "미국에 가 본 적 있어요?",
+    "answer": "Have you ever been to America?"
+   },
+   {
+    "ko": "저는 태국에 한 번 가 봤어요.",
+    "answer": "I've been to Thailand once."
+   },
+   {
+    "ko": "저는 스키를 타 본 적이 없어요.",
+    "answer": "I've never tried skiing."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Have you ever been to Japan? Yes, twice.",
+   "ko": "일본에 가 본 적 있어요? 네, 두 번이요."
+  },
+  {
+   "en": "Not yet.",
+   "ko": "아직요."
+  },
+  {
+   "en": "Only once.",
+   "ko": "딱 한 번이요."
+  },
+  {
+   "en": "What was it like?",
+   "ko": "어땠어요?"
+  },
+  {
+   "en": "I'd love to go someday.",
+   "ko": "언젠가 꼭 가 보고 싶어요."
+  }
+ ],
+ "scene": {
+  "title": "여행 경험 이야기",
+  "setupKo": "해외 여행 중에 게스트하우스에서 외국인 여행자를 만났어요. 저는 그 여행자예요.",
+  "role": "traveler",
+  "missionKo": "여행자와 가 본 나라에 대해 묻고 답해 보세요.",
+  "questions": [
+   {
+    "q": "Have you ever been to Japan?",
+    "qKo": "일본에 가 본 적 있어요?",
+    "model": "Yes, I've been there twice.",
+    "hintKo": "예스, 아이브 빈 데어 트와이스라고 해요."
+   },
+   {
+    "q": "Cool! Have you ever been to Europe?",
+    "qKo": "멋지네요! 유럽은 가 본 적 있어요?",
+    "model": "No, I've never been to Europe.",
+    "hintKo": "없으면 아이브 네버 빈 투예요."
+   },
+   {
+    "q": "Really? Where do you want to go?",
+    "qKo": "정말요? 어디 가 보고 싶어요?",
+    "model": "I'd love to go to Paris someday.",
+    "hintKo": "아이드 러브 투 고 투 다음에 가고 싶은 곳을 말해요."
+   },
+   {
+    "q": "Me too! Ask me something.",
+    "qKo": "저도요! 저한테도 물어보세요.",
+    "model": "Have you ever been to Korea?",
+    "hintKo": "해브 유 에버 빈 투로 물어봐요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "여행 경험",
+  "opener": "Have you ever traveled alone?",
+  "openerKo": "혼자 여행해 본 적 있어요?"
+ }
+}

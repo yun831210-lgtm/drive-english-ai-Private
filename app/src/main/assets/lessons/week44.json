@@ -1,0 +1,126 @@
+{
+ "title": "전화와 화상 회의",
+ "words": [
+  {
+   "en": "mute",
+   "ko": "음소거",
+   "ex": "I think you're on mute.",
+   "exKo": "음소거 상태이신 것 같아요."
+  },
+  {
+   "en": "connection",
+   "ko": "연결 상태",
+   "ex": "The connection is a bit weak today.",
+   "exKo": "오늘 연결 상태가 좀 약해요."
+  },
+  {
+   "en": "share my screen",
+   "ko": "화면을 공유하다",
+   "ex": "Let me share my screen.",
+   "exKo": "제 화면을 공유할게요."
+  },
+  {
+   "en": "lag",
+   "ko": "지연",
+   "ex": "There's a slight lag on the line.",
+   "exKo": "통화에 약간 지연이 있어요."
+  },
+  {
+   "en": "recap",
+   "ko": "요약, 정리",
+   "ex": "Let me give you a quick recap.",
+   "exKo": "간단히 정리해 드릴게요."
+  }
+ ],
+ "grammar": {
+  "title": "Could you repeat ~? / Just to confirm, ~",
+  "explainKo": "못 알아들었을 땐 부끄러워하지 말고 쿠쥬 리핏 댓이라고 해요. 중요한 내용은 저스트 투 컨펌으로 시작해서 다시 확인하면 실수가 줄어요.",
+  "examples": [
+   {
+    "en": "Could you repeat the last part?",
+    "ko": "마지막 부분 다시 말씀해 주실래요?"
+   },
+   {
+    "en": "Just to confirm, the deadline is Friday.",
+    "ko": "확인차 말씀드리면 마감은 금요일이에요."
+   },
+   {
+    "en": "Could you speak a little more slowly?",
+    "ko": "조금만 천천히 말씀해 주실래요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "마지막 부분 다시 말씀해 주실래요?",
+    "answer": "Could you repeat the last part?"
+   },
+   {
+    "ko": "확인차 말씀드리면, 회의는 화요일이죠?",
+    "answer": "Just to confirm, the meeting is on Tuesday, right?"
+   },
+   {
+    "ko": "조금만 천천히 말씀해 주실래요?",
+    "answer": "Could you speak a little more slowly?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Sorry, you're breaking up. Could you say that again?",
+   "ko": "죄송해요, 소리가 끊겨요. 다시 말씀해 주실래요?"
+  },
+  {
+   "en": "Can everyone hear me okay?",
+   "ko": "다들 제 말 잘 들리세요?"
+  },
+  {
+   "en": "You're on mute.",
+   "ko": "음소거 되어 있어요."
+  },
+  {
+   "en": "Sorry, could you repeat the number?",
+   "ko": "죄송한데 숫자 다시 말씀해 주실래요?"
+  },
+  {
+   "en": "Thanks, everyone. Let's wrap up here.",
+   "ko": "다들 감사해요. 여기서 마무리하죠."
+  }
+ ],
+ "scene": {
+  "title": "해외 거래처와 화상 회의",
+  "setupKo": "해외 거래처와 화상 회의 중인데 연결이 좀 불안해요. 저는 거래처 담당자예요.",
+  "role": "overseas client",
+  "missionKo": "못 들은 부분은 다시 묻고 중요한 내용은 확인해 보세요.",
+  "questions": [
+   {
+    "q": "Hi, can you hear me? The connection seems weak.",
+    "qKo": "제 말 들리세요? 연결이 약한 것 같아요.",
+    "model": "Sorry, you're breaking up. Could you say that again?",
+    "hintKo": "끊긴다고 말하고 다시 말해 달라고 해요."
+   },
+   {
+    "q": "Sorry about that. Is this better?",
+    "qKo": "죄송해요. 이제 좀 나아요?",
+    "model": "Yes, much better now. Thank you.",
+    "hintKo": "나아졌으면 머치 베러예요."
+   },
+   {
+    "q": "Great. We need the samples by the fifteenth.",
+    "qKo": "좋아요. 샘플이 15일까지 필요해요.",
+    "model": "Just to confirm, you need the samples by the fifteenth of this month?",
+    "hintKo": "저스트 투 컨펌으로 날짜를 다시 확인해요."
+   },
+   {
+    "q": "Yes, exactly. Anything else before we finish?",
+    "qKo": "네, 맞아요. 끝내기 전에 더 있으세요?",
+    "model": "No, that's all. I'll send a recap by email.",
+    "hintKo": "마무리하고 이메일로 정리해 보내겠다고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "화상 회의",
+  "opener": "Do you prefer video calls or meeting in person?",
+  "openerKo": "화상 회의가 좋아요, 직접 만나는 게 좋아요?"
+ }
+}

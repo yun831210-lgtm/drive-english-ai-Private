@@ -1,0 +1,126 @@
+{
+ "title": "상대에게 질문하기",
+ "words": [
+  {
+   "en": "live",
+   "ko": "살다",
+   "ex": "I live in Seoul.",
+   "exKo": "저는 서울에 살아요."
+  },
+  {
+   "en": "cook",
+   "ko": "요리하다",
+   "ex": "Do you cook?",
+   "exKo": "요리해요?"
+  },
+  {
+   "en": "read",
+   "ko": "읽다",
+   "ex": "Does she read a lot?",
+   "exKo": "그녀는 책을 많이 읽어요?"
+  },
+  {
+   "en": "exercise",
+   "ko": "운동하다",
+   "ex": "I exercise every morning.",
+   "exKo": "매일 아침 운동해요."
+  },
+  {
+   "en": "dog",
+   "ko": "개, 강아지",
+   "ex": "Do you have a dog?",
+   "exKo": "강아지 키워요?"
+  }
+ ],
+ "grammar": {
+  "title": "Do you ~? / Does he ~?",
+  "explainKo": "질문할 때는 문장 앞에 두를 붙여요. 두 유 쿡, 이렇게요. 그 남자나 그 여자에 대해 물을 때는 더즈를 쓰고, 동사는 원래 모양 그대로 써요.",
+  "examples": [
+   {
+    "en": "Do you like movies?",
+    "ko": "영화 좋아해요?"
+   },
+   {
+    "en": "Does she work here?",
+    "ko": "그녀는 여기서 일해요?"
+   },
+   {
+    "en": "Yes, I do.",
+    "ko": "네, 그래요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "운동해요?",
+    "answer": "Do you exercise?"
+   },
+   {
+    "ko": "여기 살아요?",
+    "answer": "Do you live here?"
+   },
+   {
+    "ko": "그는 커피 마셔요?",
+    "answer": "Does he drink coffee?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Do you like movies? Does she work here?",
+   "ko": "영화 좋아해요? 그녀는 여기서 일해요?"
+  },
+  {
+   "en": "No, I don't.",
+   "ko": "아니요, 안 해요."
+  },
+  {
+   "en": "Sometimes.",
+   "ko": "가끔요."
+  },
+  {
+   "en": "Of course!",
+   "ko": "물론이죠!"
+  },
+  {
+   "en": "Oh, nice!",
+   "ko": "오, 좋네요!"
+  }
+ ],
+ "scene": {
+  "title": "이웃과 서로 묻고 답하기",
+  "setupKo": "동네 공원에서 이웃을 만났어요. 저는 강아지를 데리고 나온 이웃이에요.",
+  "role": "neighbor",
+  "missionKo": "이웃에게 두 유로 질문도 하고 대답도 해 보세요.",
+  "questions": [
+   {
+    "q": "Hi! Do you live near here?",
+    "qKo": "안녕하세요! 이 근처 살아요?",
+    "model": "Yes, I do. And you?",
+    "hintKo": "예스, 아이 두라고 하고 앤 유로 되물어요."
+   },
+   {
+    "q": "Yes, I do. Do you have a dog?",
+    "qKo": "네, 저도요. 강아지 키워요?",
+    "model": "No, I don't. Do you?",
+    "hintKo": "없으면 노, 아이 돈트예요."
+   },
+   {
+    "q": "Yes, this is Coco. Ask me something!",
+    "qKo": "네, 얘가 코코예요. 저한테도 물어보세요!",
+    "model": "Does she like walks?",
+    "hintKo": "강아지에 대해 물을 때는 더즈 쉬로 시작해요."
+   },
+   {
+    "q": "She loves walks! Do you exercise?",
+    "qKo": "산책 정말 좋아해요! 운동해요?",
+    "model": "Sometimes. I play golf.",
+    "hintKo": "가끔 하면 썸타임즈라고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "취미 묻기",
+  "opener": "Do you cook at home?",
+  "openerKo": "집에서 요리해요?"
+ }
+}

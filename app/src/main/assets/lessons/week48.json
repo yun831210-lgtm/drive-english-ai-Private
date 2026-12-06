@@ -1,0 +1,126 @@
+{
+ "title": "업무 메일 표현 말로 하기",
+ "words": [
+  {
+   "en": "follow up",
+   "ko": "후속 연락하다",
+   "ex": "I'll follow up with them tomorrow.",
+   "exKo": "내일 그쪽에 다시 연락할게요."
+  },
+  {
+   "en": "attachment",
+   "ko": "첨부 파일",
+   "ex": "Please see the attachment for details.",
+   "exKo": "자세한 건 첨부 파일을 봐 주세요."
+  },
+  {
+   "en": "invoice",
+   "ko": "청구서",
+   "ex": "We sent the invoice last week.",
+   "exKo": "지난주에 청구서를 보냈어요."
+  },
+  {
+   "en": "quotation",
+   "ko": "견적서",
+   "ex": "They asked for a new quotation.",
+   "exKo": "새 견적서를 요청했어요."
+  },
+  {
+   "en": "inquiry",
+   "ko": "문의",
+   "ex": "Thank you for your inquiry.",
+   "exKo": "문의해 주셔서 감사해요."
+  }
+ ],
+ "grammar": {
+  "title": "I'm writing to ~ / I'd appreciate it if ~",
+  "explainKo": "아임 라이팅 투는 메일 첫 줄에서 연락한 목적을 밝히는 표현이에요. 아이드 어프리시에잇 잇 이프는 이렇게 해 주시면 감사하겠다는 아주 정중한 부탁이에요.",
+  "examples": [
+   {
+    "en": "I'm writing to confirm our order.",
+    "ko": "주문을 확인하려고 연락드려요."
+   },
+   {
+    "en": "I'd appreciate it if you could reply by Friday.",
+    "ko": "금요일까지 답장 주시면 감사하겠어요."
+   },
+   {
+    "en": "I'm writing to ask about the delivery date.",
+    "ko": "배송일을 여쭤보려고 연락드려요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "회의 관련해서 후속으로 연락드려요.",
+    "answer": "I'm writing to follow up on our meeting."
+   },
+   {
+    "ko": "금요일까지 답장 주시면 감사하겠어요.",
+    "answer": "I'd appreciate it if you could reply by Friday."
+   },
+   {
+    "ko": "견적서를 보내 주시면 감사하겠어요.",
+    "answer": "I'd appreciate it if you could send us a quotation."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm writing to follow up on our meeting.",
+   "ko": "미팅 관련해서 후속으로 연락드려요."
+  },
+  {
+   "en": "Please find the file attached.",
+   "ko": "파일을 첨부했어요."
+  },
+  {
+   "en": "Thank you for your quick reply.",
+   "ko": "빠른 답장 감사해요."
+  },
+  {
+   "en": "Please let me know if you have any questions.",
+   "ko": "궁금한 점 있으면 알려 주세요."
+  },
+  {
+   "en": "I look forward to hearing from you.",
+   "ko": "답장 기다리겠습니다."
+  }
+ ],
+ "scene": {
+  "title": "메일 내용 구두 보고",
+  "setupKo": "팀장님이 해외 거래처 메일 내용을 물어봐요. 저는 팀장이에요.",
+  "role": "manager",
+  "missionKo": "메일 내용과 요청 사항을 말로 정리해서 보고해 보세요.",
+  "questions": [
+   {
+    "q": "Did you email the client in Germany?",
+    "qKo": "독일 고객한테 메일 보냈어요?",
+    "model": "Yes, I wrote to follow up on last week's meeting.",
+    "hintKo": "예스 하고 무슨 목적으로 썼는지 말해요."
+   },
+   {
+    "q": "Great. What did they say?",
+    "qKo": "좋아요. 뭐라고 했어요?",
+    "model": "They said they'd appreciate it if we could send a new quotation.",
+    "hintKo": "데이 세드 다음에 요청 내용을 말해요."
+   },
+   {
+    "q": "Did they mention the invoice?",
+    "qKo": "청구서 얘기도 했어요?",
+    "model": "Yes, they'll pay the invoice by the end of the month.",
+    "hintKo": "언제 결제할지 말해요."
+   },
+   {
+    "q": "Good. What's our next step?",
+    "qKo": "좋아요. 다음 할 일은 뭐죠?",
+    "model": "I'll send the quotation today and follow up on Friday.",
+    "hintKo": "아일로 앞으로 할 일을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "이메일 업무",
+  "opener": "How many emails do you get on a busy day?",
+  "openerKo": "바쁜 날엔 이메일을 몇 통이나 받아요?"
+ }
+}

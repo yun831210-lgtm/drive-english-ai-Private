@@ -1,0 +1,126 @@
+{
+ "title": "앞으로의 계획 말하기",
+ "words": [
+  {
+   "en": "plan",
+   "ko": "계획",
+   "ex": "What's your plan?",
+   "exKo": "계획이 뭐예요?"
+  },
+  {
+   "en": "visit",
+   "ko": "방문하다, 찾아가다",
+   "ex": "I'm going to visit Busan.",
+   "exKo": "부산에 갈 거예요."
+  },
+  {
+   "en": "parents",
+   "ko": "부모님",
+   "ex": "My parents live in Daegu.",
+   "exKo": "부모님은 대구에 사세요."
+  },
+  {
+   "en": "next week",
+   "ko": "다음 주",
+   "ex": "I'm going to be busy next week.",
+   "exKo": "다음 주에는 바쁠 거예요."
+  },
+  {
+   "en": "tomorrow",
+   "ko": "내일",
+   "ex": "See you tomorrow.",
+   "exKo": "내일 봐요."
+  }
+ ],
+ "grammar": {
+  "title": "be going to",
+  "explainKo": "앞으로 할 일은 아임 고잉 투 뒤에 동사를 붙여요. 말할 때는 줄여서 아임 거너라고 많이 해요. 물어볼 때는 아 유 고잉 투라고 하면 돼요.",
+  "examples": [
+   {
+    "en": "I'm going to visit my parents this weekend.",
+    "ko": "이번 주말에 부모님 댁에 갈 거예요."
+   },
+   {
+    "en": "Are you going to work tomorrow?",
+    "ko": "내일 출근할 거예요?"
+   },
+   {
+    "en": "We're going to eat out.",
+    "ko": "우리는 외식할 거예요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 내일 쉴 거예요.",
+    "answer": "I'm going to rest tomorrow."
+   },
+   {
+    "ko": "다음 주에 부산에 갈 거예요.",
+    "answer": "I'm going to visit Busan next week."
+   },
+   {
+    "ko": "이번 주말에 뭐 할 거예요?",
+    "answer": "What are you going to do this weekend?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm going to visit my parents this weekend.",
+   "ko": "이번 주말에 부모님을 뵈러 갈 거예요."
+  },
+  {
+   "en": "Any plans for the weekend?",
+   "ko": "주말에 계획 있어요?"
+  },
+  {
+   "en": "Nothing yet.",
+   "ko": "아직 없어요."
+  },
+  {
+   "en": "That sounds nice.",
+   "ko": "좋겠네요."
+  },
+  {
+   "en": "Have a good weekend!",
+   "ko": "주말 잘 보내요!"
+  }
+ ],
+ "scene": {
+  "title": "친구와 주말 계획",
+  "setupKo": "금요일 저녁, 친구와 통화하고 있어요. 저는 그 친구예요.",
+  "role": "friend",
+  "missionKo": "친구에게 이번 주말 계획을 비 고잉 투로 말해 보세요.",
+  "questions": [
+   {
+    "q": "Any plans for the weekend?",
+    "qKo": "주말에 계획 있어요?",
+    "model": "Yes, I'm going to visit my parents.",
+    "hintKo": "아임 고잉 투 비짓 마이 페어런츠라고 해요."
+   },
+   {
+    "q": "Oh, nice. Where do they live?",
+    "qKo": "오, 좋네요. 부모님은 어디 사세요?",
+    "model": "They live in Daegu.",
+    "hintKo": "데이 리브 인 다음에 도시 이름을 말해요."
+   },
+   {
+    "q": "What are you going to do there?",
+    "qKo": "거기서 뭐 할 거예요?",
+    "model": "We're going to eat out together.",
+    "hintKo": "우리는 위어 고잉 투로 시작해요."
+   },
+   {
+    "q": "Sounds great. Are you going to drive?",
+    "qKo": "좋네요. 운전해서 갈 거예요?",
+    "model": "No, I'm going to take the train.",
+    "hintKo": "기차를 타면 테이크 더 트레인이에요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "주말 계획",
+  "opener": "What are you going to do tomorrow?",
+  "openerKo": "내일 뭐 할 거예요?"
+ }
+}

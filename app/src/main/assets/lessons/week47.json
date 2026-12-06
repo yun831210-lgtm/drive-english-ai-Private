@@ -1,0 +1,126 @@
+{
+ "title": "가격과 조건 협상하기",
+ "words": [
+  {
+   "en": "discount",
+   "ko": "할인",
+   "ex": "We can offer a ten percent discount.",
+   "exKo": "10퍼센트 할인해 드릴 수 있어요."
+  },
+  {
+   "en": "unit",
+   "ko": "개, 단위",
+   "ex": "What's the price per unit?",
+   "exKo": "개당 가격이 얼마예요?"
+  },
+  {
+   "en": "payment terms",
+   "ko": "결제 조건",
+   "ex": "Our payment terms are thirty days.",
+   "exKo": "저희 결제 조건은 30일이에요."
+  },
+  {
+   "en": "bulk order",
+   "ko": "대량 주문",
+   "ex": "We give better prices on bulk orders.",
+   "exKo": "대량 주문에는 더 좋은 가격을 드려요."
+  },
+  {
+   "en": "lead time",
+   "ko": "납기, 소요 기간",
+   "ex": "The lead time is about four weeks.",
+   "exKo": "납기는 4주 정도예요."
+  }
+ ],
+ "grammar": {
+  "title": "If you ~, we can ~",
+  "explainKo": "이프 유 다음에 상대가 할 조건을 말하고, 위 캔으로 우리가 해 줄 수 있는 걸 말해요. 협상에서 조건을 주고받을 때 가장 기본이 되는 문장이에요.",
+  "examples": [
+   {
+    "en": "If you order five hundred units, we can offer a discount.",
+    "ko": "500개 주문하시면 할인해 드릴 수 있어요."
+   },
+   {
+    "en": "If you pay in advance, we can ship faster.",
+    "ko": "선불로 하시면 더 빨리 보내 드릴 수 있어요."
+   },
+   {
+    "en": "If you sign today, we can include free shipping.",
+    "ko": "오늘 계약하시면 무료 배송을 넣어 드릴 수 있어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "500개 주문하시면 할인해 드릴 수 있어요.",
+    "answer": "If you order five hundred units, we can offer a discount."
+   },
+   {
+    "ko": "선불로 결제하시면 더 빨리 보내 드릴 수 있어요.",
+    "answer": "If you pay in advance, we can ship it sooner."
+   },
+   {
+    "ko": "1년 계약하시면 가격을 낮춰 드릴 수 있어요.",
+    "answer": "If you sign a one-year contract, we can lower the price."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "If you order five hundred units, we can offer a discount.",
+   "ko": "500개 주문하시면 할인해 드릴 수 있어요."
+  },
+  {
+   "en": "Is there any flexibility on the price?",
+   "ko": "가격 조정 여지가 있을까요?"
+  },
+  {
+   "en": "That's the best we can do.",
+   "ko": "그게 저희가 해 드릴 수 있는 최선이에요."
+  },
+  {
+   "en": "Let's meet in the middle.",
+   "ko": "중간에서 맞추죠."
+  },
+  {
+   "en": "I'll need to check with my manager.",
+   "ko": "팀장님께 확인해 봐야 해요."
+  }
+ ],
+ "scene": {
+  "title": "가격 협상",
+  "setupKo": "바이어와 가격을 협상하고 있어요. 저는 바이어예요.",
+  "role": "buyer",
+  "missionKo": "조건을 걸어 할인이나 혜택을 제안해 보세요.",
+  "questions": [
+   {
+    "q": "Your price is higher than we expected.",
+    "qKo": "가격이 예상보다 높네요.",
+    "model": "I understand. If you order five hundred units, we can offer a discount.",
+    "hintKo": "이해한다고 하고 이프 유로 조건을 제시해요."
+   },
+   {
+    "q": "How much of a discount are we talking about?",
+    "qKo": "할인은 얼마나 되나요?",
+    "model": "We can offer eight percent off.",
+    "hintKo": "위 캔 오퍼 다음에 할인율을 말해요."
+   },
+   {
+    "q": "Hmm. Could you do ten percent?",
+    "qKo": "음. 10퍼센트는 안 될까요?",
+    "model": "If you pay within thirty days, we can do ten percent.",
+    "hintKo": "새 조건을 걸고 위 캔 두로 받아들여요."
+   },
+   {
+    "q": "That works. What about the lead time?",
+    "qKo": "좋아요. 납기는요?",
+    "model": "The lead time is about four weeks.",
+    "hintKo": "더 리드 타임 이즈 다음에 기간을 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "흥정 경험",
+  "opener": "Are you good at negotiating prices?",
+  "openerKo": "가격 흥정 잘하는 편이에요?"
+ }
+}

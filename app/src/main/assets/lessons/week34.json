@@ -1,0 +1,126 @@
+{
+ "title": "현지인에게 길 묻기",
+ "words": [
+  {
+   "en": "intersection",
+   "ko": "교차로",
+   "ex": "Turn left at the intersection.",
+   "exKo": "교차로에서 왼쪽으로 도세요."
+  },
+  {
+   "en": "block",
+   "ko": "블록, 구역",
+   "ex": "It's two blocks from here.",
+   "exKo": "여기서 두 블록 가면 있어요."
+  },
+  {
+   "en": "opposite",
+   "ko": "맞은편에",
+   "ex": "The bank is opposite the park.",
+   "exKo": "은행은 공원 맞은편에 있어요."
+  },
+  {
+   "en": "straight ahead",
+   "ko": "앞으로 쭉",
+   "ex": "Go straight ahead for five minutes.",
+   "exKo": "5분 동안 쭉 가세요."
+  },
+  {
+   "en": "traffic lights",
+   "ko": "신호등",
+   "ex": "Turn right at the traffic lights.",
+   "exKo": "신호등에서 오른쪽으로 도세요."
+  }
+ ],
+ "grammar": {
+  "title": "Could you tell me where ~ is?",
+  "explainKo": "길을 물을 때 쿠쥬 텔 미를 앞에 붙이면 훨씬 정중해요. 이때 뒤에는 웨어 더 스테이션 이즈처럼 주어가 동사보다 먼저 와요.",
+  "examples": [
+   {
+    "en": "Could you tell me where the station is?",
+    "ko": "역이 어디 있는지 알려 주실래요?"
+   },
+   {
+    "en": "Do you know where the bus stop is?",
+    "ko": "버스 정류장이 어디 있는지 아세요?"
+   },
+   {
+    "en": "Could you tell me how to get there?",
+    "ko": "거기 어떻게 가는지 알려 주실래요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "박물관이 어디 있는지 알려 주실래요?",
+    "answer": "Could you tell me where the museum is?"
+   },
+   {
+    "ko": "역에 어떻게 가는지 알려 주실래요?",
+    "answer": "Could you tell me how to get to the station?"
+   },
+   {
+    "ko": "가장 가까운 약국이 어디 있는지 아세요?",
+    "answer": "Do you know where the nearest pharmacy is?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Could you tell me how to get to the station?",
+   "ko": "역에 어떻게 가는지 알려 주실래요?"
+  },
+  {
+   "en": "Is it within walking distance?",
+   "ko": "걸어서 갈 수 있는 거리예요?"
+  },
+  {
+   "en": "Sorry, I'm a bit lost.",
+   "ko": "죄송해요, 길을 좀 잃었어요."
+  },
+  {
+   "en": "Could you show me on the map?",
+   "ko": "지도에서 보여 주실래요?"
+  },
+  {
+   "en": "Thanks so much for your help.",
+   "ko": "도와주셔서 정말 고마워요."
+  }
+ ],
+ "scene": {
+  "title": "길에서 길 묻기",
+  "setupKo": "낯선 동네에서 길을 잃었어요. 저는 지나가던 현지인이에요.",
+  "role": "local resident",
+  "missionKo": "정중하게 길을 묻고 설명을 다시 확인해 보세요.",
+  "questions": [
+   {
+    "q": "You look a bit lost. Can I help?",
+    "qKo": "길 잃으신 것 같네요. 도와드릴까요?",
+    "model": "Yes, please. Could you tell me where the station is?",
+    "hintKo": "쿠쥬 텔 미 웨어 더 스테이션 이즈로 물어요."
+   },
+   {
+    "q": "Sure. Go straight ahead for two blocks.",
+    "qKo": "그럼요. 두 블록 쭉 가세요.",
+    "model": "Two blocks, okay. And then?",
+    "hintKo": "들은 걸 반복하고 앤 덴으로 다음을 물어요."
+   },
+   {
+    "q": "Then turn left at the traffic lights.",
+    "qKo": "그다음 신호등에서 왼쪽으로 도세요.",
+    "model": "Left at the lights. Is it far from there?",
+    "hintKo": "확인하고 거기서 먼지 물어보세요."
+   },
+   {
+    "q": "No, it's just opposite the bank. Easy!",
+    "qKo": "아니요, 은행 바로 맞은편이에요. 쉬워요!",
+    "model": "Great. Thanks so much for your help.",
+    "hintKo": "땡스 소 머치로 고마움을 전해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "길 잃은 경험",
+  "opener": "Have you ever gotten lost in a new city?",
+  "openerKo": "낯선 도시에서 길을 잃어 본 적 있어요?"
+ }
+}

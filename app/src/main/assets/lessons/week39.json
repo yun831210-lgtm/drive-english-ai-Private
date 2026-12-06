@@ -1,0 +1,126 @@
+{
+ "title": "3단계 총정리 여행 실전 테스트",
+ "words": [
+  {
+   "en": "aisle",
+   "ko": "통로",
+   "ex": "I'd prefer an aisle seat, please.",
+   "exKo": "통로 좌석이 더 좋아요."
+  },
+  {
+   "en": "purpose",
+   "ko": "목적",
+   "ex": "The purpose of my visit is sightseeing.",
+   "exKo": "방문 목적은 관광이에요."
+  },
+  {
+   "en": "wake-up call",
+   "ko": "모닝콜",
+   "ex": "Could I get a wake-up call at six?",
+   "exKo": "6시에 모닝콜 받을 수 있을까요?"
+  },
+  {
+   "en": "fare",
+   "ko": "요금",
+   "ex": "The fare was about thirty dollars.",
+   "exKo": "요금이 30달러쯤 나왔어요."
+  },
+  {
+   "en": "lost property",
+   "ko": "분실물 보관소",
+   "ex": "Could you check lost property for me?",
+   "exKo": "분실물 보관소 좀 확인해 주실래요?"
+  }
+ ],
+ "grammar": {
+  "title": "Could I ~? / Could you tell me ~? / I've ~",
+  "explainKo": "3단계에서 배운 핵심을 다시 정리해요. 부탁은 쿠드 아이, 정보를 물을 땐 쿠쥬 텔 미, 지금까지 이어진 일은 아이브로 말해요.",
+  "examples": [
+   {
+    "en": "Could I have a window seat?",
+    "ko": "창가 자리로 받을 수 있을까요?"
+   },
+   {
+    "en": "Could you tell me where the lift is?",
+    "ko": "엘리베이터가 어디 있는지 알려 주실래요?"
+   },
+   {
+    "en": "I've lost my key card.",
+    "ko": "카드 키를 잃어버렸어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "통로 좌석으로 주실 수 있나요?",
+    "answer": "Could I have an aisle seat, please?"
+   },
+   {
+    "ko": "공항까지 얼마나 걸려요?",
+    "answer": "How long does it take to get to the airport?"
+   },
+   {
+    "ko": "여권을 잃어버린 것 같아요.",
+    "answer": "I think I've lost my passport."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'm here on vacation for a week.",
+   "ko": "일주일 동안 휴가로 왔어요."
+  },
+  {
+   "en": "I have a reservation under Kim.",
+   "ko": "김으로 예약했어요."
+  },
+  {
+   "en": "What do you recommend?",
+   "ko": "뭘 추천하세요?"
+  },
+  {
+   "en": "Are there any guided tours today?",
+   "ko": "오늘 가이드 투어 있어요?"
+  },
+  {
+   "en": "I need a doctor right away.",
+   "ko": "지금 바로 의사가 필요해요."
+  }
+ ],
+ "scene": {
+  "title": "여행 하루 실전 테스트",
+  "setupKo": "공항부터 호텔까지 여행 하루를 따라가요. 저는 항공사 직원이었다가 호텔 프런트 직원이 돼요.",
+  "role": "airline and hotel front desk staff",
+  "missionKo": "체크인부터 문제 해결까지 막힘없이 대답해 보세요.",
+  "questions": [
+   {
+    "q": "Good morning. Would you prefer a window or an aisle seat?",
+    "qKo": "안녕하세요. 창가와 통로 중 어디가 좋으세요?",
+    "model": "Could I have an aisle seat, please?",
+    "hintKo": "쿠드 아이 해브로 좌석을 요청해요."
+   },
+   {
+    "q": "Welcome to the hotel. Do you have a booking?",
+    "qKo": "호텔에 오신 걸 환영해요. 예약하셨어요?",
+    "model": "Yes, I have a reservation under Kim.",
+    "hintKo": "레저베이션 언더 다음에 성을 말해요."
+   },
+   {
+    "q": "How long will you be staying with us?",
+    "qKo": "얼마나 묵으실 거예요?",
+    "model": "For four nights.",
+    "hintKo": "포 다음에 기간을 말해요."
+   },
+   {
+    "q": "Is everything all right with your room?",
+    "qKo": "방은 괜찮으세요?",
+    "model": "Not really. The shower doesn't work.",
+    "hintKo": "문제를 말하고 더즌트 워크를 붙여요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "3단계를 마치며",
+  "opener": "Where would you like to travel with your new English?",
+  "openerKo": "새로 배운 영어로 어디를 여행하고 싶어요?"
+ }
+}

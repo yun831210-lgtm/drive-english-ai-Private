@@ -1,0 +1,126 @@
+{
+ "title": "2단계 총정리와 레벨 테스트",
+ "words": [
+  {
+   "en": "right now",
+   "ko": "지금 바로",
+   "ex": "I'm driving right now.",
+   "exKo": "지금 운전하고 있어요."
+  },
+  {
+   "en": "yesterday",
+   "ko": "어제",
+   "ex": "I cleaned the house yesterday.",
+   "exKo": "어제 집을 청소했어요."
+  },
+  {
+   "en": "weekend",
+   "ko": "주말",
+   "ex": "I went hiking last weekend.",
+   "exKo": "지난 주말에 등산 갔어요."
+  },
+  {
+   "en": "free",
+   "ko": "한가한, 시간이 있는",
+   "ex": "Are you free on Sunday?",
+   "exKo": "일요일에 시간 있어요?"
+  },
+  {
+   "en": "ever",
+   "ko": "한 번이라도",
+   "ex": "Have you ever been to Jeju?",
+   "exKo": "제주도 가 본 적 있어요?"
+  }
+ ],
+ "grammar": {
+  "title": "2단계 핵심 문법 복습",
+  "explainKo": "2단계에서는 지금 하는 일, 지난 일, 앞으로의 계획, 해 본 경험을 말하는 법을 배웠어요. 오늘은 이걸 섞어서 대화해 볼 거예요. 언제 일인지 먼저 생각하고 천천히 말해 보세요.",
+  "examples": [
+   {
+    "en": "I'm driving to work now.",
+    "ko": "지금 차로 출근하고 있어요."
+   },
+   {
+    "en": "I'm going to visit my parents.",
+    "ko": "부모님 댁에 갈 거예요."
+   },
+   {
+    "en": "This one is cheaper.",
+    "ko": "이게 더 싸요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "어제 늦게까지 일했어요.",
+    "answer": "I worked late yesterday."
+   },
+   {
+    "ko": "이번 주 금요일에 시간 있어요?",
+    "answer": "Are you free this Friday?"
+   },
+   {
+    "ko": "부산에 가 본 적 있어요?",
+    "answer": "Have you ever been to Busan?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "What did you do last weekend?",
+   "ko": "지난 주말에 뭐 했어요?"
+  },
+  {
+   "en": "Could you say that again?",
+   "ko": "다시 말해 주실 수 있어요?"
+  },
+  {
+   "en": "How much is this?",
+   "ko": "이거 얼마예요?"
+  },
+  {
+   "en": "I'll have the same.",
+   "ko": "저도 같은 걸로 할게요."
+  },
+  {
+   "en": "I have a headache.",
+   "ko": "머리가 아파요."
+  }
+ ],
+ "scene": {
+  "title": "외국인 친구와 근황 이야기",
+  "setupKo": "몇 달 만에 외국인 친구를 카페에서 만났어요. 저는 그 친구이고, 이것저것 물어볼 거예요.",
+  "role": "old friend",
+  "missionKo": "친구의 질문에 지금, 과거, 계획, 경험을 맞는 시제로 대답해 보세요.",
+  "questions": [
+   {
+    "q": "Hey! What are you doing these days?",
+    "qKo": "안녕하세요! 요즘 뭐 하고 지내요?",
+    "model": "I'm studying English in my car.",
+    "hintKo": "아임 스터디잉처럼 진행형으로 말해요."
+   },
+   {
+    "q": "Nice! What did you do last weekend?",
+    "qKo": "좋네요! 지난 주말에는 뭐 했어요?",
+    "model": "I went to the beach with my family.",
+    "hintKo": "지난 일이니까 웬트처럼 과거형을 써요."
+   },
+   {
+    "q": "Fun! What are you going to do next weekend?",
+    "qKo": "재밌었겠네요! 다음 주말에는 뭐 할 거예요?",
+    "model": "I'm going to visit my parents.",
+    "hintKo": "계획이니까 아임 고잉 투를 써요."
+   },
+   {
+    "q": "Have you ever been to New York?",
+    "qKo": "뉴욕에 가 본 적 있어요?",
+    "model": "No, I haven't. I'd love to go.",
+    "hintKo": "없으면 노, 아이 해븐트라고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "2단계 돌아보기",
+  "opener": "What's new with you these days?",
+  "openerKo": "요즘 새로운 일 있어요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "카페에서 혼자 주문하기",
+ "words": [
+  {
+   "en": "americano",
+   "ko": "아메리카노",
+   "ex": "One americano, please.",
+   "exKo": "아메리카노 한 잔 주세요."
+  },
+  {
+   "en": "iced",
+   "ko": "얼음을 넣은, 아이스",
+   "ex": "I'd like an iced latte.",
+   "exKo": "아이스 라테 주세요."
+  },
+  {
+   "en": "large",
+   "ko": "큰, 큰 사이즈",
+   "ex": "Can I get a large?",
+   "exKo": "큰 사이즈로 주실래요?"
+  },
+  {
+   "en": "cup",
+   "ko": "컵, 잔",
+   "ex": "A cup of tea, please.",
+   "exKo": "차 한 잔 주세요."
+  },
+  {
+   "en": "receipt",
+   "ko": "영수증",
+   "ex": "Can I get a receipt?",
+   "exKo": "영수증 받을 수 있을까요?"
+  }
+ ],
+ "grammar": {
+  "title": "Can I get ~? / I'd like ~",
+  "explainKo": "주문할 때는 캔 아이 겟 뒤에 원하는 걸 붙이면 돼요. 아이드 라이크도 똑같이 정중한 표현이에요. 끝에 플리즈를 붙이면 더 부드럽게 들려요.",
+  "examples": [
+   {
+    "en": "Can I get a latte?",
+    "ko": "라테 한 잔 주실래요?"
+   },
+   {
+    "en": "I'd like a small coffee.",
+    "ko": "작은 사이즈 커피 주세요."
+   },
+   {
+    "en": "I'd like it hot, please.",
+    "ko": "따뜻하게 주세요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "아이스 라테 한 잔 주세요.",
+    "answer": "Can I get an iced latte?"
+   },
+   {
+    "ko": "큰 사이즈로 주세요.",
+    "answer": "I'd like a large, please."
+   },
+   {
+    "ko": "영수증 주시겠어요?",
+    "answer": "Can I get a receipt, please?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Can I get an iced americano?",
+   "ko": "아이스 아메리카노 한 잔 주시겠어요?"
+  },
+  {
+   "en": "For here, please.",
+   "ko": "여기서 먹을게요."
+  },
+  {
+   "en": "To go, please.",
+   "ko": "가져갈게요."
+  },
+  {
+   "en": "That's all, thanks.",
+   "ko": "그게 다예요, 고마워요."
+  },
+  {
+   "en": "Can I pay by card?",
+   "ko": "카드로 계산할 수 있나요?"
+  }
+ ],
+ "scene": {
+  "title": "카페 주문",
+  "setupKo": "회사 근처 카페에 왔어요. 저는 바리스타예요.",
+  "role": "barista",
+  "missionKo": "바리스타에게 아이스 아메리카노를 주문해 보세요.",
+  "questions": [
+   {
+    "q": "Hi! What can I get you?",
+    "qKo": "안녕하세요! 뭐 드릴까요?",
+    "model": "Can I get an iced americano?",
+    "hintKo": "캔 아이 겟 언 아이스드 아메리카노라고 해요. 끝에 플리즈를 붙이면 더 공손해요."
+   },
+   {
+    "q": "Sure. What size?",
+    "qKo": "네. 사이즈는요?",
+    "model": "A large, please.",
+    "hintKo": "큰 거면 라지, 작은 거면 스몰이에요."
+   },
+   {
+    "q": "For here or to go?",
+    "qKo": "드시고 가세요, 가져가세요?",
+    "model": "To go, please.",
+    "hintKo": "가져갈 거면 투 고, 플리즈예요."
+   },
+   {
+    "q": "That's five dollars. Anything else?",
+    "qKo": "오 달러입니다. 더 필요한 거 있으세요?",
+    "model": "No, thanks. Can I get a receipt?",
+    "hintKo": "영수증은 리시트예요. 가운데 피 소리는 안 나요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "커피",
+  "opener": "What's your favorite coffee?",
+  "openerKo": "제일 좋아하는 커피가 뭐예요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "가족과 친구 소개하기",
+ "words": [
+  {
+   "en": "family",
+   "ko": "가족",
+   "ex": "This is my family.",
+   "exKo": "우리 가족이에요."
+  },
+  {
+   "en": "wife",
+   "ko": "아내",
+   "ex": "My wife is kind.",
+   "exKo": "제 아내는 친절해요."
+  },
+  {
+   "en": "son",
+   "ko": "아들",
+   "ex": "My son is ten.",
+   "exKo": "제 아들은 열 살이에요."
+  },
+  {
+   "en": "daughter",
+   "ko": "딸",
+   "ex": "My daughter is five.",
+   "exKo": "제 딸은 다섯 살이에요."
+  },
+  {
+   "en": "brother",
+   "ko": "형, 남동생",
+   "ex": "My brother is tall.",
+   "exKo": "제 형은 키가 커요."
+  }
+ ],
+ "grammar": {
+  "title": "소유격 my, your, his, her / This is ~",
+  "explainKo": "내 것은 마이, 당신 것은 유어, 그 남자 것은 히즈, 그 여자 것은 허예요. 사람을 소개할 때는 디스 이즈 마이 와이프처럼 디스 이즈로 시작하면 돼요.",
+  "examples": [
+   {
+    "en": "This is my son.",
+    "ko": "제 아들이에요."
+   },
+   {
+    "en": "His name is Junho.",
+    "ko": "그의 이름은 준호예요."
+   },
+   {
+    "en": "Her name is Sora.",
+    "ko": "그녀의 이름은 소라예요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "이 사람은 제 딸이에요.",
+    "answer": "This is my daughter."
+   },
+   {
+    "ko": "그녀는 간호사예요.",
+    "answer": "She's a nurse."
+   },
+   {
+    "ko": "그의 이름은 민호예요.",
+    "answer": "His name is Minho."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "This is my wife. She's a teacher.",
+   "ko": "제 아내예요. 선생님이에요."
+  },
+  {
+   "en": "Is this your family?",
+   "ko": "가족이에요?"
+  },
+  {
+   "en": "Who's this?",
+   "ko": "이 사람은 누구예요?"
+  },
+  {
+   "en": "So cute!",
+   "ko": "너무 귀여워요!"
+  },
+  {
+   "en": "What a nice family!",
+   "ko": "정말 멋진 가족이네요!"
+  }
+ ],
+ "scene": {
+  "title": "가족 사진 소개",
+  "setupKo": "휴대폰으로 가족 사진을 보여 주고 있어요. 저는 사진을 같이 보는 친구예요.",
+  "role": "friend",
+  "missionKo": "사진 속 가족을 한 명씩 소개해 보세요.",
+  "questions": [
+   {
+    "q": "Oh, is this your family?",
+    "qKo": "어, 가족이에요?",
+    "model": "Yes, this is my family.",
+    "hintKo": "예스, 디스 이즈 마이 패밀리라고 해요."
+   },
+   {
+    "q": "Who's this?",
+    "qKo": "이 사람은 누구예요?",
+    "model": "This is my wife. She's a teacher.",
+    "hintKo": "디스 이즈 마이 와이프, 그리고 쉬즈 뒤에 직업을 말해요."
+   },
+   {
+    "q": "And who's this boy?",
+    "qKo": "이 남자아이는 누구예요?",
+    "model": "This is my son. His name is Junho.",
+    "hintKo": "아들은 썬, 이름은 히즈 네임 이즈로 말해요."
+   },
+   {
+    "q": "He's so cute! How old is he?",
+    "qKo": "너무 귀여워요! 몇 살이에요?",
+    "model": "He's eight.",
+    "hintKo": "히즈 다음에 나이를 숫자로 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "가족",
+  "opener": "Tell me about your family.",
+  "openerKo": "가족 이야기 좀 해 주세요."
+ }
+}

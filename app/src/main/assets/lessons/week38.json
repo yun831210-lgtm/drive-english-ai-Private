@@ -1,0 +1,126 @@
+{
+ "title": "현지인과 스몰토크",
+ "words": [
+  {
+   "en": "so far",
+   "ko": "지금까지",
+   "ex": "So far, I love it here.",
+   "exKo": "지금까지는 여기가 정말 좋아요."
+  },
+  {
+   "en": "must-see",
+   "ko": "꼭 봐야 할 것",
+   "ex": "What's a must-see in this city?",
+   "exKo": "이 도시에서 꼭 봐야 할 게 뭐예요?"
+  },
+  {
+   "en": "jet lag",
+   "ko": "시차 적응 피로",
+   "ex": "I still have jet lag.",
+   "exKo": "아직 시차 적응이 안 됐어요."
+  },
+  {
+   "en": "neighborhood",
+   "ko": "동네",
+   "ex": "This neighborhood is so lovely.",
+   "exKo": "이 동네 정말 예뻐요."
+  },
+  {
+   "en": "highlight",
+   "ko": "가장 좋았던 것",
+   "ex": "The highlight was the beach.",
+   "exKo": "제일 좋았던 건 해변이었어요."
+  }
+ ],
+ "grammar": {
+  "title": "I've been here for ~ / since ~",
+  "explainKo": "아이브 빈 히어는 전부터 지금까지 쭉 여기 있었다는 뜻이에요. 포 다음엔 기간, 신스 다음엔 시작한 때를 말해요.",
+  "examples": [
+   {
+    "en": "I've been here for three days.",
+    "ko": "여기 온 지 사흘 됐어요."
+   },
+   {
+    "en": "I've been in Sydney since Monday.",
+    "ko": "월요일부터 시드니에 있었어요."
+   },
+   {
+    "en": "I've been traveling for two weeks.",
+    "ko": "2주째 여행 중이에요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "여기 온 지 사흘 됐어요.",
+    "answer": "I've been here for three days."
+   },
+   {
+    "ko": "월요일부터 여기 있었어요.",
+    "answer": "I've been here since Monday."
+   },
+   {
+    "ko": "일주일째 여행 중이에요.",
+    "answer": "I've been traveling for a week."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I've been here for three days. I love it.",
+   "ko": "여기 온 지 사흘 됐어요. 정말 좋아요."
+  },
+  {
+   "en": "Are you from around here?",
+   "ko": "이 동네 분이세요?"
+  },
+  {
+   "en": "How long have you lived here?",
+   "ko": "여기 사신 지 얼마나 됐어요?"
+  },
+  {
+   "en": "Any tips for a first-timer?",
+   "ko": "처음 온 사람한테 팁 있어요?"
+  },
+  {
+   "en": "It was lovely chatting with you.",
+   "ko": "이야기 나눠서 즐거웠어요."
+  }
+ ],
+ "scene": {
+  "title": "카페 옆자리 현지인과 대화",
+  "setupKo": "카페에서 옆자리 사람이 말을 걸어요. 저는 그 현지인이에요.",
+  "role": "local",
+  "missionKo": "얼마나 머물렀는지 말하고 현지 추천을 받아 보세요.",
+  "questions": [
+   {
+    "q": "Hi! Is this your first time in Sydney?",
+    "qKo": "안녕하세요! 시드니는 처음이에요?",
+    "model": "Yes, it is. It's my first time.",
+    "hintKo": "처음이면 잇츠 마이 퍼스트 타임이에요."
+   },
+   {
+    "q": "How long have you been here?",
+    "qKo": "여기 온 지 얼마나 됐어요?",
+    "model": "I've been here for three days.",
+    "hintKo": "아이브 빈 히어 포 다음에 기간을 말해요."
+   },
+   {
+    "q": "Nice! What do you think so far?",
+    "qKo": "좋네요! 지금까지 어때요?",
+    "model": "I love it. The beaches are amazing.",
+    "hintKo": "좋았던 걸 하나 골라서 말해요."
+   },
+   {
+    "q": "Have you been to Bondi yet?",
+    "qKo": "본다이 해변은 가 봤어요?",
+    "model": "Not yet. Is it a must-see?",
+    "hintKo": "아직이면 낫 옛, 그리고 꼭 가 봐야 하는지 물어요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "우리 동네 추천",
+  "opener": "If I visited your city, where should I go first?",
+  "openerKo": "제가 당신 도시에 가면 어디부터 가야 해요?"
+ }
+}

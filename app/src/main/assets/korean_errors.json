@@ -1,0 +1,704 @@
+{
+ "errors": [
+  {
+   "wrong": "I very like it.",
+   "right": "I really like it.",
+   "tipKo": "very 는 동사를 꾸밀 수 없어요. 좋아한다를 강조할 땐 really like 라고 해요.",
+   "level": 1,
+   "tag": "word-order"
+  },
+  {
+   "wrong": "I am engineer.",
+   "right": "I'm an engineer.",
+   "tipKo": "직업 앞에는 a 나 an 을 꼭 붙여요. 모음 소리 앞이면 an 이에요.",
+   "level": 1,
+   "tag": "article"
+  },
+  {
+   "wrong": "My wife is teacher.",
+   "right": "My wife is a teacher.",
+   "tipKo": "한 사람의 직업을 말할 때는 a teacher 처럼 a 를 넣어요.",
+   "level": 1,
+   "tag": "article"
+  },
+  {
+   "wrong": "Where is restroom?",
+   "right": "Where is the restroom?",
+   "tipKo": "서로 아는 그 장소를 가리킬 땐 the 를 붙여요. the restroom, the bank.",
+   "level": 1,
+   "tag": "article"
+  },
+  {
+   "wrong": "I like a coffee.",
+   "right": "I like coffee.",
+   "tipKo": "커피 전반을 좋아한다고 할 땐 a 를 빼요. 한 잔을 주문할 때만 a coffee 예요.",
+   "level": 1,
+   "tag": "article"
+  },
+  {
+   "wrong": "I have two child.",
+   "right": "I have two children.",
+   "tipKo": "둘 이상이면 복수형이에요. child 는 children 으로 바뀌어요.",
+   "level": 1,
+   "tag": "plural"
+  },
+  {
+   "wrong": "I have three brother.",
+   "right": "I have three brothers.",
+   "tipKo": "한국어는 형 셋 이라고 해도 되지만 영어는 숫자 뒤에 s 를 붙여요.",
+   "level": 1,
+   "tag": "plural"
+  },
+  {
+   "wrong": "He like coffee.",
+   "right": "He likes coffee.",
+   "tipKo": "he, she, 이름 한 명이 주어면 동사 끝에 s 를 붙여요.",
+   "level": 1,
+   "tag": "agreement"
+  },
+  {
+   "wrong": "She go to work by bus.",
+   "right": "She goes to work by bus.",
+   "tipKo": "she 뒤의 go 는 goes 가 돼요. 끝소리 즈 를 살짝 내 주세요.",
+   "level": 1,
+   "tag": "agreement"
+  },
+  {
+   "wrong": "Do she work here?",
+   "right": "Does she work here?",
+   "tipKo": "he, she 로 물을 때는 Do 가 아니라 Does 로 시작해요.",
+   "level": 1,
+   "tag": "question"
+  },
+  {
+   "wrong": "Does he works here?",
+   "right": "Does he work here?",
+   "tipKo": "Does 를 썼으면 뒤 동사는 s 없는 원래 모양이에요.",
+   "level": 1,
+   "tag": "question"
+  },
+  {
+   "wrong": "I'm go to work.",
+   "right": "I go to work.",
+   "tipKo": "일반동사 문장에는 am 을 넣지 않아요. I go 만으로 충분해요.",
+   "level": 1,
+   "tag": "be-verb"
+  },
+  {
+   "wrong": "Is delicious.",
+   "right": "It's delicious.",
+   "tipKo": "영어는 주어를 빼지 않아요. 맛이나 날씨를 말할 땐 It's 로 시작해요.",
+   "level": 1,
+   "tag": "subject-omission"
+  },
+  {
+   "wrong": "Very tired.",
+   "right": "I'm very tired.",
+   "tipKo": "한국어처럼 나는 을 생략하면 어색해요. I'm 을 꼭 넣어요.",
+   "level": 1,
+   "tag": "subject-omission"
+  },
+  {
+   "wrong": "Today weather is cold.",
+   "right": "It's cold today.",
+   "tipKo": "날씨는 It's 로 시작하고 today 는 뒤에 붙이면 자연스러워요.",
+   "level": 1,
+   "tag": "subject-omission"
+  },
+  {
+   "wrong": "I don't like.",
+   "right": "I don't like it.",
+   "tipKo": "like 뒤에는 무엇을 이 꼭 있어야 해요. 대상이 분명하면 it 을 넣어요.",
+   "level": 1,
+   "tag": "object-omission"
+  },
+  {
+   "wrong": "I go to work at Monday.",
+   "right": "I go to work on Monday.",
+   "tipKo": "요일 앞에는 on 을 써요. on Monday, on Friday.",
+   "level": 1,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I get up in seven.",
+   "right": "I get up at seven.",
+   "tipKo": "시각 앞에는 at 이에요. at seven, at noon.",
+   "level": 1,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I go to home.",
+   "right": "I go home.",
+   "tipKo": "home 앞에는 to 를 쓰지 않아요. go home, come home.",
+   "level": 1,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "He is she's husband.",
+   "right": "He is her husband.",
+   "tipKo": "그녀의 는 her 예요. she's 는 she is 의 줄임말이에요.",
+   "level": 1,
+   "tag": "pronoun"
+  },
+  {
+   "wrong": "I'm boring.",
+   "right": "I'm bored.",
+   "tipKo": "지루함을 느끼는 사람은 bored, 지루하게 만드는 것은 boring 이에요.",
+   "level": 1,
+   "tag": "adjective"
+  },
+  {
+   "wrong": "I am forty.",
+   "right": "I'm forty years old.",
+   "tipKo": "I'm forty 도 되지만 처음엔 years old 까지 붙이면 더 분명해요. 다만 처음 만난 어른에게 나이를 묻는 건 실례일 수 있어요.",
+   "level": 1,
+   "tag": "culture"
+  },
+  {
+   "wrong": "Sorry for late.",
+   "right": "Sorry I'm late.",
+   "tipKo": "늦어서 미안해요 는 Sorry I'm late 라고 통째로 외워요.",
+   "level": 1,
+   "tag": "chunk"
+  },
+  {
+   "wrong": "Give me americano.",
+   "right": "Can I get an americano, please?",
+   "tipKo": "Give me 는 명령처럼 들려요. Can I get 과 please 를 쓰면 정중해요.",
+   "level": 1,
+   "tag": "politeness"
+  },
+  {
+   "wrong": "Teacher, I have a question.",
+   "right": "Excuse me, Ms. Brown. I have a question.",
+   "tipKo": "영어권에서는 Teacher 라고 부르지 않고 이름이나 Excuse me 로 불러요.",
+   "level": 1,
+   "tag": "culture"
+  },
+  {
+   "wrong": "hand phone",
+   "right": "cell phone",
+   "tipKo": "핸드폰 은 콩글리시예요. 미국은 cell phone 이나 그냥 phone 이라고 해요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "notebook",
+   "right": "laptop",
+   "tipKo": "노트북 컴퓨터는 laptop 이에요. notebook 은 공책이에요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I go to health.",
+   "right": "I go to the gym.",
+   "tipKo": "헬스장은 the gym 이에요. health 는 건강이라는 뜻이에요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I live in an apart.",
+   "right": "I live in an apartment.",
+   "tipKo": "아파트는 apartment 를 끝까지 말해요. apart 는 떨어져서 라는 뜻이에요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "One cider, please.",
+   "right": "One Sprite, please.",
+   "tipKo": "한국의 사이다는 Sprite 나 lemon soda 예요. 미국의 cider 는 사과 주스 종류예요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I want ice americano.",
+   "right": "I'd like an iced americano.",
+   "tipKo": "얼음을 넣은 음료는 iced 예요. 끝의 d 를 살짝 붙여 아이스드 처럼 말해요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "fighting",
+   "right": "You can do it.",
+   "tipKo": "파이팅 은 영어로 싸우자 라는 뜻이에요. 응원할 땐 You can do it 이나 Good luck 이라고 해요.",
+   "level": 1,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I eat lice every day.",
+   "right": "I eat rice every day.",
+   "tipKo": "r 은 혀끝이 입천장에 닿지 않게 살짝 뒤로 말고, 입술을 조금 오므려 시작해요. l 은 혀끝을 윗니 뒤에 붙여요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I'm a big pan of soccer.",
+   "right": "I'm a big fan of soccer.",
+   "tipKo": "f 는 윗니를 아랫입술에 살짝 대고 바람을 흘려보내요. p 처럼 입술을 터뜨리지 않아요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "Can I get a copy?",
+   "right": "Can I get a coffee?",
+   "tipKo": "coffee 의 f 도 윗니를 아랫입술에 대고 바람 소리를 내요. 커피 가 아니라 카f이 에 가까워요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "It's berry good.",
+   "right": "It's very good.",
+   "tipKo": "v 는 윗니를 아랫입술에 대고 목을 울려요. b 처럼 두 입술을 붙이지 않아요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I sink so.",
+   "right": "I think so.",
+   "tipKo": "th 는 혀끝을 윗니와 아랫니 사이로 살짝 내밀고 바람을 내보내요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I have tree kids.",
+   "right": "I have three kids.",
+   "tipKo": "three 는 혀끝을 이 사이에 내밀고 th 바람 소리 다음에 r 로 이어가요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "Dis is my wife.",
+   "right": "This is my wife.",
+   "tipKo": "this 의 th 는 혀끝을 이 사이에 두고 목을 울려요. 드 로 막지 않아요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "milk-eu",
+   "right": "milk",
+   "tipKo": "끝 자음 뒤에 으 를 붙이지 마세요. k 에서 혀를 멈추고 소리를 끊어요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "jero",
+   "right": "zero",
+   "tipKo": "z 는 혀끝을 윗잇몸 가까이 두고 벌이 윙 하듯 즈 하고 떨어요. ㅈ 처럼 막지 않아요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I'm pine, thank you.",
+   "right": "I'm fine, thank you.",
+   "tipKo": "fine 의 f 는 윗니를 아랫입술에 대요. p 로 하면 소나무 pine 으로 들려요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "ri-sip-teu",
+   "right": "receipt",
+   "tipKo": "receipt 의 p 는 소리 내지 않아요. 리시잇 처럼 t 에서 짧게 끝내요.",
+   "level": 1,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I goed to the park.",
+   "right": "I went to the park.",
+   "tipKo": "go 의 과거는 went 예요. 자주 쓰는 불규칙 동사는 통째로 외워요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "Yesterday I go to the park.",
+   "right": "Yesterday I went to the park.",
+   "tipKo": "yesterday 가 있으면 동사도 과거형으로 바꿔야 해요. 한국어처럼 시제를 생략하면 안 돼요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "Did you went there?",
+   "right": "Did you go there?",
+   "tipKo": "Did 로 물었으면 뒤 동사는 원래 모양이에요. 과거 표시는 Did 가 이미 했어요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "I will going to visit my parents.",
+   "right": "I'm going to visit my parents.",
+   "tipKo": "will 과 going to 는 같이 쓰지 않아요. 계획은 I'm going to 로 말해요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "I have been to Japan last year.",
+   "right": "I went to Japan last year.",
+   "tipKo": "last year 같은 정확한 과거 시점이 있으면 현재완료 대신 과거형을 써요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "I'm driving to work every day.",
+   "right": "I drive to work every day.",
+   "tipKo": "매일 하는 습관은 현재형이에요. ing 는 지금 하고 있는 일에 써요.",
+   "level": 2,
+   "tag": "tense"
+  },
+  {
+   "wrong": "She is more taller than me.",
+   "right": "She is taller than me.",
+   "tipKo": "taller 에 이미 더 가 들어 있어요. more 와 er 을 함께 쓰지 않아요.",
+   "level": 2,
+   "tag": "comparative"
+  },
+  {
+   "wrong": "I went to there.",
+   "right": "I went there.",
+   "tipKo": "there, here, home 앞에는 to 를 쓰지 않아요.",
+   "level": 2,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I'm so exciting.",
+   "right": "I'm so excited.",
+   "tipKo": "신나는 기분은 excited 예요. exciting 은 그 일 자체가 신난다는 뜻이에요.",
+   "level": 2,
+   "tag": "adjective"
+  },
+  {
+   "wrong": "How about go to a movie?",
+   "right": "How about going to a movie?",
+   "tipKo": "How about 뒤에는 동사에 ing 를 붙여요.",
+   "level": 2,
+   "tag": "grammar"
+  },
+  {
+   "wrong": "Don't you like kimchi? Yes, I don't.",
+   "right": "Don't you like kimchi? No, I don't.",
+   "tipKo": "영어는 질문 모양과 상관없이 내 대답이 부정이면 No 예요. 한국어 네 와 반대일 수 있어요.",
+   "level": 2,
+   "tag": "answer"
+  },
+  {
+   "wrong": "I'll call you again.",
+   "right": "I'll call you back.",
+   "tipKo": "다시 전화할게요 는 call you back 이에요. again 은 반복한다는 느낌이에요.",
+   "level": 2,
+   "tag": "chunk"
+  },
+  {
+   "wrong": "I have a promise tonight.",
+   "right": "I have plans tonight.",
+   "tipKo": "약속이 있다 는 have plans 예요. promise 는 무엇을 하겠다고 맹세하는 거예요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "eye shopping",
+   "right": "window shopping",
+   "tipKo": "구경만 하는 쇼핑은 window shopping 이에요. 가게에선 I'm just looking 이라고 해요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "It's service.",
+   "right": "It's on the house.",
+   "tipKo": "가게에서 주는 공짜는 on the house 나 It's free 예요. service 는 서비스 업무를 말해요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Let's do dutch pay.",
+   "right": "Let's split the bill.",
+   "tipKo": "더치페이 는 split the bill 이나 go Dutch 예요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I have a meeting this weekend.",
+   "right": "I have a blind date this weekend.",
+   "tipKo": "소개팅은 blind date 예요. meeting 은 업무 회의로 들려요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "He did cunning on the test.",
+   "right": "He cheated on the test.",
+   "tipKo": "커닝은 cheat 이에요. cunning 은 교활한 이라는 뜻이에요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Hold the handle.",
+   "right": "Hold the steering wheel.",
+   "tipKo": "자동차 핸들은 steering wheel 이에요. handle 은 문손잡이 같은 손잡이예요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Check the back mirror.",
+   "right": "Check the rearview mirror.",
+   "tipKo": "백미러는 rearview mirror 예요. 옆 거울은 side mirror 예요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "I need to put oil.",
+   "right": "I need to get gas.",
+   "tipKo": "주유는 get gas 예요. oil 은 엔진 오일을 말해요.",
+   "level": 2,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Can I get a pork?",
+   "right": "Can I get a fork?",
+   "tipKo": "fork 는 윗니를 아랫입술에 대고 f 바람 소리로 시작해요. p 로 하면 돼지고기가 돼요.",
+   "level": 2,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I need a bet.",
+   "right": "I need a bed.",
+   "tipKo": "끝이 d 면 앞모음을 조금 길게 끌고 혀를 윗잇몸에 대며 부드럽게 끝내요.",
+   "level": 2,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "seu-teu-rit",
+   "right": "street",
+   "tipKo": "street 는 한 음절이에요. s 와 t 와 r 사이에 으 를 넣지 말고 한 번에 붙여 말해요.",
+   "level": 2,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I'd like a grass of wine.",
+   "right": "I'd like a glass of wine.",
+   "tipKo": "glass 의 l 은 혀끝을 윗니 뒤에 붙이고 말해요. r 처럼 혀를 말면 잔디 grass 가 돼요.",
+   "level": 2,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "com-FOR-ta-ble",
+   "right": "comfortable",
+   "tipKo": "comfortable 은 첫 음절에 힘을 주고 컴프터블 처럼 짧게 말해요.",
+   "level": 2,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I'm agree.",
+   "right": "I agree.",
+   "tipKo": "agree 는 동사예요. am 없이 I agree 라고 해요.",
+   "level": 2,
+   "tag": "be-verb"
+  },
+  {
+   "wrong": "Please explain me.",
+   "right": "Please explain it to me.",
+   "tipKo": "explain 은 설명할 내용이 먼저 오고 to me 가 뒤에 와요.",
+   "level": 3,
+   "tag": "grammar"
+  },
+  {
+   "wrong": "I arrived to Seoul.",
+   "right": "I arrived in Seoul.",
+   "tipKo": "도시나 나라에 도착할 땐 arrive in, 건물이나 공항엔 arrive at 이에요.",
+   "level": 3,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I married with her.",
+   "right": "I married her.",
+   "tipKo": "marry 바로 뒤에 사람을 써요. with 는 넣지 않아요.",
+   "level": 3,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I've lived here since three years.",
+   "right": "I've lived here for three years.",
+   "tipKo": "기간에는 for, 시작 시점에는 since 예요. for three years, since 2020.",
+   "level": 3,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I have a question to you.",
+   "right": "I have a question for you.",
+   "tipKo": "당신에게 질문이 있어요 는 a question for you 예요.",
+   "level": 3,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "Could you tell me where is the station?",
+   "right": "Could you tell me where the station is?",
+   "tipKo": "Could you tell me 뒤에서는 주어 다음에 동사가 와요. where the station is.",
+   "level": 3,
+   "tag": "word-order"
+  },
+  {
+   "wrong": "Can you give me some advices?",
+   "right": "Can you give me some advice?",
+   "tipKo": "advice 는 셀 수 없는 명사라 s 를 붙이지 않아요.",
+   "level": 3,
+   "tag": "plural"
+  },
+  {
+   "wrong": "Can you make a discount?",
+   "right": "Could you give me a discount?",
+   "tipKo": "할인해 주세요 는 give me a discount 예요. make 는 쓰지 않아요.",
+   "level": 3,
+   "tag": "collocation"
+  },
+  {
+   "wrong": "My car got punk.",
+   "right": "I have a flat tire.",
+   "tipKo": "펑크 난 타이어는 flat tire 예요. punk 는 음악 장르예요.",
+   "level": 3,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Please give me your sign.",
+   "right": "Could you sign here?",
+   "tipKo": "서명은 signature, 서명하다 는 sign 이에요. 연예인 사인은 autograph 예요.",
+   "level": 3,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "One shot!",
+   "right": "Bottoms up!",
+   "tipKo": "원샷 은 Bottoms up 이나 Drink it all 이라고 해요.",
+   "level": 3,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Can I get after service?",
+   "right": "Can I get it repaired under warranty?",
+   "tipKo": "AS 는 영어로 쓰지 않아요. repair, warranty 라는 단어를 써요.",
+   "level": 3,
+   "tag": "konglish"
+  },
+  {
+   "wrong": "Turn light at the corner.",
+   "right": "Turn right at the corner.",
+   "tipKo": "right 는 입술을 동그랗게 내밀고 혀를 어디에도 대지 않은 채 r 로 시작해요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "I'm here on bacation.",
+   "right": "I'm here on vacation.",
+   "tipKo": "vacation 의 v 는 윗니를 아랫입술에 대고 진동을 줘요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "Can I change my sit?",
+   "right": "Can I change my seat?",
+   "tipKo": "seat 는 이 를 길게 끌어요. 짧게 말하면 sit 으로 들려요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "HO-tel",
+   "right": "ho-TEL",
+   "tipKo": "hotel 은 뒤 음절 tel 에 힘을 줘요. 호텔 처럼 평평하게 말하면 잘 못 알아들어요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "check-eu it-eu out-eu",
+   "right": "check it out",
+   "tipKo": "단어 끝 자음을 다음 모음에 붙여서 체키라웃 처럼 이어 말해요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "wol-deu",
+   "right": "world",
+   "tipKo": "world 는 혀를 말아 r 을 낸 뒤 l 로 옮기고 d 에서 짧게 멈춰요. 끝에 으 를 붙이지 않아요.",
+   "level": 3,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "Let's discuss about the price.",
+   "right": "Let's discuss the price.",
+   "tipKo": "discuss 는 about 없이 바로 대상을 써요. talk about 은 about 을 써요.",
+   "level": 4,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "Please contact to me.",
+   "right": "Please contact me.",
+   "tipKo": "contact 바로 뒤에 사람을 써요. to 는 넣지 않아요.",
+   "level": 4,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I'm in charge for sales.",
+   "right": "I'm in charge of sales.",
+   "tipKo": "담당하다 는 in charge of 예요. responsible for 와 헷갈리지 마세요.",
+   "level": 4,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I'm looking forward to see you.",
+   "right": "I'm looking forward to seeing you.",
+   "tipKo": "look forward to 의 to 는 전치사라 뒤에 동사 ing 가 와요.",
+   "level": 4,
+   "tag": "grammar"
+  },
+  {
+   "wrong": "If I will see him, I'll tell him.",
+   "right": "If I see him, I'll tell him.",
+   "tipKo": "if 조건절에서는 미래라도 현재형을 써요.",
+   "level": 4,
+   "tag": "tense"
+  },
+  {
+   "wrong": "I need more informations.",
+   "right": "I need more information.",
+   "tipKo": "information 은 셀 수 없어서 s 를 붙이지 않아요. equipment, feedback 도 같아요.",
+   "level": 4,
+   "tag": "plural"
+  },
+  {
+   "wrong": "It is consisted of three parts.",
+   "right": "It consists of three parts.",
+   "tipKo": "consist of 는 수동태로 쓰지 않아요. It consists of 라고 해요.",
+   "level": 4,
+   "tag": "grammar"
+  },
+  {
+   "wrong": "Let's do a meeting.",
+   "right": "Let's have a meeting.",
+   "tipKo": "회의를 하다 는 have a meeting 이에요. 짝꿍 단어로 외워요.",
+   "level": 4,
+   "tag": "collocation"
+  },
+  {
+   "wrong": "I'm a member of sales team.",
+   "right": "I'm a member of the sales team.",
+   "tipKo": "특정한 그 팀이면 the 를 붙여요. the sales team, the marketing team.",
+   "level": 4,
+   "tag": "article"
+  },
+  {
+   "wrong": "Our company was founded at 1995.",
+   "right": "Our company was founded in 1995.",
+   "tipKo": "연도 앞에는 in 을 써요. in 1995, in May.",
+   "level": 4,
+   "tag": "preposition"
+  },
+  {
+   "wrong": "I'll send the pile.",
+   "right": "I'll send the file.",
+   "tipKo": "file 의 f 는 윗니를 아랫입술에 대고 바람을 내요. p 로 하면 더미 pile 로 들려요.",
+   "level": 4,
+   "tag": "pronunciation"
+  },
+  {
+   "wrong": "Is that collect?",
+   "right": "Is that correct?",
+   "tipKo": "correct 의 r 은 혀를 어디에도 대지 않아요. l 로 하면 collect 모으다 가 돼요.",
+   "level": 4,
+   "tag": "pronunciation"
+  }
+ ]
+}

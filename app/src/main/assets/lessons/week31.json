@@ -1,0 +1,126 @@
+{
+ "title": "식당 예약하고 추천받기",
+ "words": [
+  {
+   "en": "specialty",
+   "ko": "대표 요리",
+   "ex": "What's the house specialty?",
+   "exKo": "이 집 대표 요리가 뭐예요?"
+  },
+  {
+   "en": "appetizer",
+   "ko": "전채 요리",
+   "ex": "Let's share an appetizer.",
+   "exKo": "전채 요리 하나 나눠 먹어요."
+  },
+  {
+   "en": "allergic",
+   "ko": "알레르기가 있는",
+   "ex": "I'm allergic to peanuts.",
+   "exKo": "저는 땅콩 알레르기가 있어요."
+  },
+  {
+   "en": "side dish",
+   "ko": "곁들이는 요리",
+   "ex": "What side dish comes with it?",
+   "exKo": "곁들이는 요리는 뭐가 나와요?"
+  },
+  {
+   "en": "patio",
+   "ko": "야외 테라스 자리",
+   "ex": "Can we sit on the patio?",
+   "exKo": "야외 자리에 앉아도 될까요?"
+  }
+ ],
+ "grammar": {
+  "title": "would like to / What do you recommend?",
+  "explainKo": "우드 라이크 투는 원트 투보다 정중하게 하고 싶다고 말할 때 써요. 보통 줄여서 아이드 라이크 투라고 해요. 메뉴가 어려우면 왓 두 유 레커멘드라고 물어보세요.",
+  "examples": [
+   {
+    "en": "I'd like to book a table for four.",
+    "ko": "네 명 자리 예약하고 싶어요."
+   },
+   {
+    "en": "I'd like to try something local.",
+    "ko": "현지 음식을 먹어 보고 싶어요."
+   },
+   {
+    "en": "What do you recommend here?",
+    "ko": "여기서 뭘 추천하세요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "오늘 밤 두 명 예약하고 싶어요.",
+    "answer": "I'd like to make a reservation for two tonight."
+   },
+   {
+    "ko": "뭐 추천하세요?",
+    "answer": "What do you recommend?"
+   },
+   {
+    "ko": "현지 음식을 먹어 보고 싶어요.",
+    "answer": "I'd like to try some local food."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I'd like to make a reservation for two at seven.",
+   "ko": "7시에 두 명 예약하고 싶어요."
+  },
+  {
+   "en": "Do you have a table for two?",
+   "ko": "두 명 자리 있어요?"
+  },
+  {
+   "en": "What do you recommend?",
+   "ko": "뭘 추천하세요?"
+  },
+  {
+   "en": "I'll go with that.",
+   "ko": "그걸로 할게요."
+  },
+  {
+   "en": "Could we get the check, please?",
+   "ko": "계산서 주시겠어요?"
+  }
+ ],
+ "scene": {
+  "title": "레스토랑 예약과 주문",
+  "setupKo": "레스토랑에 전화로 예약하고 가서 주문해요. 저는 레스토랑 직원이에요.",
+  "role": "restaurant waiter",
+  "missionKo": "예약을 하고 추천 메뉴를 물어서 주문해 보세요.",
+  "questions": [
+   {
+    "q": "Hi, thanks for calling. How can I help you?",
+    "qKo": "전화 주셔서 감사해요. 뭘 도와드릴까요?",
+    "model": "I'd like to make a reservation for two at seven.",
+    "hintKo": "아이드 라이크 투 메이크 어 레저베이션으로 시작해요."
+   },
+   {
+    "q": "Sure. Can I get a name for that?",
+    "qKo": "네. 예약자 성함은요?",
+    "model": "It's under Kim.",
+    "hintKo": "잇츠 언더 다음에 성을 말해요."
+   },
+   {
+    "q": "Welcome! Are you ready to order?",
+    "qKo": "어서 오세요! 주문하시겠어요?",
+    "model": "Not yet. What do you recommend?",
+    "hintKo": "아직이면 낫 옛, 그리고 추천을 물어봐요."
+   },
+   {
+    "q": "Our steak is really popular. Any allergies?",
+    "qKo": "스테이크가 인기 많아요. 알레르기 있으세요?",
+    "model": "I'm allergic to shrimp. I'll go with the steak.",
+    "hintKo": "알레르기는 아임 앨러직 투로 말하고 주문해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "외식",
+  "opener": "What's your favorite restaurant in your city?",
+  "openerKo": "사는 곳에서 제일 좋아하는 식당이 어디예요?"
+ }
+}

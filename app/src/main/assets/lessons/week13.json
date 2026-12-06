@@ -1,0 +1,126 @@
+{
+ "title": "1단계 총정리와 레벨 테스트",
+ "words": [
+  {
+   "en": "name",
+   "ko": "이름",
+   "ex": "What's your name?",
+   "exKo": "이름이 뭐예요?"
+  },
+  {
+   "en": "job",
+   "ko": "직업, 일",
+   "ex": "I love my job.",
+   "exKo": "저는 제 일이 정말 좋아요."
+  },
+  {
+   "en": "family",
+   "ko": "가족",
+   "ex": "I have a big family.",
+   "exKo": "우리 가족은 대가족이에요."
+  },
+  {
+   "en": "like",
+   "ko": "좋아하다",
+   "ex": "Do you like soccer?",
+   "exKo": "축구 좋아해요?"
+  },
+  {
+   "en": "o'clock",
+   "ko": "정각, 시",
+   "ex": "I get up at six o'clock.",
+   "exKo": "여섯 시에 일어나요."
+  }
+ ],
+ "grammar": {
+  "title": "1단계 핵심 문법 복습",
+  "explainKo": "지금까지 아임, 아 유, 아이 라이크, 두 유, 웨어 이즈를 배웠어요. 오늘은 이걸 섞어서 실제 대화처럼 말해 볼 거예요. 틀려도 괜찮으니까 자신 있게 말해 보세요.",
+  "examples": [
+   {
+    "en": "I'm from Korea.",
+    "ko": "저는 한국에서 왔어요."
+   },
+   {
+    "en": "Do you like coffee?",
+    "ko": "커피 좋아해요?"
+   },
+   {
+    "en": "It's next to the bank.",
+    "ko": "은행 옆에 있어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 엔지니어예요.",
+    "answer": "I'm an engineer."
+   },
+   {
+    "ko": "이 근처 살아요?",
+    "answer": "Do you live near here?"
+   },
+   {
+    "ko": "저는 일곱 시에 일어나요.",
+    "answer": "I get up at seven."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Nice to meet you.",
+   "ko": "만나서 반가워요."
+  },
+  {
+   "en": "What do you do?",
+   "ko": "무슨 일 하세요?"
+  },
+  {
+   "en": "This is my wife.",
+   "ko": "제 아내예요."
+  },
+  {
+   "en": "It's a little spicy.",
+   "ko": "조금 매워요."
+  },
+  {
+   "en": "See you on Monday.",
+   "ko": "월요일에 봐요."
+  }
+ ],
+ "scene": {
+  "title": "새 외국인 동료와 첫 대화",
+  "setupKo": "회사에 외국인 동료가 새로 왔어요. 저는 그 동료이고, 점심시간에 이것저것 물어볼 거예요.",
+  "role": "new coworker",
+  "missionKo": "새 동료의 질문에 이름, 직업, 가족, 좋아하는 것까지 대답해 보세요.",
+  "questions": [
+   {
+    "q": "Hi! I'm Chris. What's your name?",
+    "qKo": "안녕하세요! 저는 크리스예요. 이름이 뭐예요?",
+    "model": "Hi, I'm Minsu. Nice to meet you.",
+    "hintKo": "아임 민수, 나이스 투 밋 유라고 해요."
+   },
+   {
+    "q": "Nice to meet you, too. What do you do?",
+    "qKo": "저도 반가워요. 무슨 일 하세요?",
+    "model": "I'm an engineer.",
+    "hintKo": "직업 앞에 어나 언을 붙여요."
+   },
+   {
+    "q": "Cool. Do you have kids?",
+    "qKo": "멋지네요. 아이 있어요?",
+    "model": "Yes, I do. I have a son.",
+    "hintKo": "예스, 아이 두 다음에 아이 해브 어 썬처럼 말해요."
+   },
+   {
+    "q": "Nice! Do you like sports?",
+    "qKo": "좋네요! 스포츠 좋아해요?",
+    "model": "Yes, I do. I love soccer.",
+    "hintKo": "좋아하는 스포츠를 아이 러브 뒤에 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "1단계 돌아보기",
+  "opener": "How are you today?",
+  "openerKo": "오늘 기분 어때요?"
+ }
+}

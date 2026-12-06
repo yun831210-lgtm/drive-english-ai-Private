@@ -1,0 +1,126 @@
+{
+ "title": "처음 만난 사람과 인사하기",
+ "words": [
+  {
+   "en": "hello",
+   "ko": "안녕하세요",
+   "ex": "Hello, I'm Minsu.",
+   "exKo": "안녕하세요, 저는 민수예요."
+  },
+  {
+   "en": "name",
+   "ko": "이름",
+   "ex": "My name is Minsu.",
+   "exKo": "제 이름은 민수예요."
+  },
+  {
+   "en": "meet",
+   "ko": "만나다",
+   "ex": "Nice to meet you.",
+   "exKo": "만나서 반가워요."
+  },
+  {
+   "en": "nice",
+   "ko": "좋은, 반가운",
+   "ex": "You're very nice.",
+   "exKo": "정말 좋은 분이시네요."
+  },
+  {
+   "en": "everyone",
+   "ko": "모두, 여러분",
+   "ex": "Hi, everyone!",
+   "exKo": "안녕하세요, 여러분!"
+  }
+ ],
+ "grammar": {
+  "title": "be동사 I am / You are",
+  "explainKo": "나를 말할 때는 아이 엠, 상대를 말할 때는 유 아를 써요. 실제로는 줄여서 아임, 유어라고 많이 말해요. 아임 뒤에 이름을 붙이면 바로 자기소개가 돼요.",
+  "examples": [
+   {
+    "en": "I'm Minsu.",
+    "ko": "저는 민수예요."
+   },
+   {
+    "en": "You're Emma.",
+    "ko": "당신이 엠마군요."
+   },
+   {
+    "en": "I'm fine, thanks.",
+    "ko": "저는 잘 지내요, 고마워요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "안녕하세요, 저는 민수예요.",
+    "answer": "Hi, I'm Minsu."
+   },
+   {
+    "ko": "정말 친절하시네요.",
+    "answer": "You're so kind."
+   },
+   {
+    "ko": "저는 잘 지내요.",
+    "answer": "I'm good."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Hi, I'm Minsu. Nice to meet you.",
+   "ko": "안녕하세요, 저는 민수예요. 만나서 반가워요."
+  },
+  {
+   "en": "Nice to meet you, too.",
+   "ko": "저도 만나서 반가워요."
+  },
+  {
+   "en": "How are you?",
+   "ko": "잘 지내세요?"
+  },
+  {
+   "en": "I'm good, thanks. And you?",
+   "ko": "잘 지내요, 고마워요. 당신은요?"
+  },
+  {
+   "en": "See you later.",
+   "ko": "나중에 봐요."
+  }
+ ],
+ "scene": {
+  "title": "모임에서 첫 인사",
+  "setupKo": "동네 모임에 처음 왔어요. 저는 모임에서 처음 만난 사람이에요.",
+  "role": "new person at a meetup",
+  "missionKo": "처음 만난 사람에게 인사하고 이름을 말해 보세요.",
+  "questions": [
+   {
+    "q": "Hi there! I'm Emma.",
+    "qKo": "안녕하세요! 저는 엠마예요.",
+    "model": "Hi, I'm Minsu.",
+    "hintKo": "하이, 아임 민수처럼 내 이름을 말해요."
+   },
+   {
+    "q": "Nice to meet you, Minsu.",
+    "qKo": "만나서 반가워요, 민수 씨.",
+    "model": "Nice to meet you, too.",
+    "hintKo": "끝에 투를 붙여서 나이스 투 밋 유 투라고 해요."
+   },
+   {
+    "q": "How are you today?",
+    "qKo": "오늘 어떻게 지내요?",
+    "model": "I'm good, thanks. And you?",
+    "hintKo": "아임 굿, 땡스. 앤 유라고 되물어요."
+   },
+   {
+    "q": "I'm great. See you later!",
+    "qKo": "저도 좋아요. 나중에 봐요!",
+    "model": "See you later, Emma.",
+    "hintKo": "씨 유 레이터라고 인사해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "자기소개",
+  "opener": "Hi! What's your name?",
+  "openerKo": "안녕하세요! 이름이 뭐예요?"
+ }
+}

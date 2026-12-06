@@ -1,0 +1,126 @@
+{
+ "title": "두 가지 비교해서 고르기",
+ "words": [
+  {
+   "en": "cheap",
+   "ko": "싼",
+   "ex": "This one is cheap.",
+   "exKo": "이건 싸요."
+  },
+  {
+   "en": "expensive",
+   "ko": "비싼",
+   "ex": "It's too expensive.",
+   "exKo": "너무 비싸요."
+  },
+  {
+   "en": "better",
+   "ko": "더 좋은, 더 나은",
+   "ex": "This one is better.",
+   "exKo": "이게 더 좋아요."
+  },
+  {
+   "en": "bigger",
+   "ko": "더 큰",
+   "ex": "I need a bigger one.",
+   "exKo": "더 큰 게 필요해요."
+  },
+  {
+   "en": "light",
+   "ko": "가벼운",
+   "ex": "This bag is really light.",
+   "exKo": "이 가방 정말 가벼워요."
+  }
+ ],
+ "grammar": {
+  "title": "비교급 bigger, better, more ~ than",
+  "explainKo": "두 가지를 비교할 때는 형용사 끝에 이알을 붙여요. 칩은 치퍼, 빅은 비거가 돼요. 긴 단어는 앞에 모어를 붙여서 모어 익스펜시브라고 하고, 비교하는 대상은 댄 뒤에 말해요.",
+  "examples": [
+   {
+    "en": "This one is cheaper than that one.",
+    "ko": "이게 저것보다 싸요."
+   },
+   {
+    "en": "This one is lighter.",
+    "ko": "이게 더 가벼워요."
+   },
+   {
+    "en": "That one is more expensive.",
+    "ko": "저게 더 비싸요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "이게 저것보다 더 커요.",
+    "answer": "This one is bigger than that one."
+   },
+   {
+    "ko": "이게 더 좋아요.",
+    "answer": "This one is better."
+   },
+   {
+    "ko": "저게 이것보다 더 비싸요.",
+    "answer": "That one is more expensive than this one."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "This one is cheaper than that one.",
+   "ko": "이게 저것보다 더 싸요."
+  },
+  {
+   "en": "Which one is better?",
+   "ko": "어느 게 더 나아요?"
+  },
+  {
+   "en": "What's the difference?",
+   "ko": "차이가 뭐예요?"
+  },
+  {
+   "en": "It's worth it.",
+   "ko": "그만한 가치가 있어요."
+  },
+  {
+   "en": "I'll go with this one.",
+   "ko": "이걸로 할게요."
+  }
+ ],
+ "scene": {
+  "title": "노트북 비교해서 고르기",
+  "setupKo": "전자제품 매장에서 노트북을 고르고 있어요. 저는 매장 직원이에요.",
+  "role": "shop assistant",
+  "missionKo": "직원에게 두 노트북을 비교해 달라고 하고 하나를 골라 보세요.",
+  "questions": [
+   {
+    "q": "Hi! Looking for a laptop?",
+    "qKo": "안녕하세요! 노트북 찾으세요?",
+    "model": "Yes. Which one is better?",
+    "hintKo": "위치 원 이즈 베터라고 물어봐요."
+   },
+   {
+    "q": "This one is faster. That one is lighter.",
+    "qKo": "이건 더 빠르고, 저건 더 가벼워요.",
+    "model": "Which one is cheaper?",
+    "hintKo": "싼 건 칩, 더 싼 건 치퍼예요."
+   },
+   {
+    "q": "The light one is cheaper.",
+    "qKo": "가벼운 게 더 싸요.",
+    "model": "It's lighter and cheaper. Perfect!",
+    "hintKo": "라이터 앤 치퍼처럼 두 개를 이어서 말해요."
+   },
+   {
+    "q": "So, which one do you want?",
+    "qKo": "그럼 어느 걸로 하시겠어요?",
+    "model": "I'll go with the lighter one.",
+    "hintKo": "아일 고 위드로 고른 걸 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "비교",
+  "opener": "Which is better, summer or winter?",
+  "openerKo": "여름이랑 겨울 중에 뭐가 더 좋아요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "업계 행사에서 네트워킹",
+ "words": [
+  {
+   "en": "industry",
+   "ko": "업계",
+   "ex": "How long have you been in this industry?",
+   "exKo": "이 업계에 계신 지 얼마나 됐어요?"
+  },
+  {
+   "en": "keynote",
+   "ko": "기조연설",
+   "ex": "The keynote was really inspiring.",
+   "exKo": "기조연설이 정말 인상 깊었어요."
+  },
+  {
+   "en": "trade show",
+   "ko": "무역 박람회",
+   "ex": "We met at a trade show last year.",
+   "exKo": "작년에 박람회에서 만났죠."
+  },
+  {
+   "en": "insight",
+   "ko": "통찰, 식견",
+   "ex": "Thanks for sharing your insights.",
+   "exKo": "좋은 생각 나눠 주셔서 감사해요."
+  },
+  {
+   "en": "catch up",
+   "ko": "근황을 나누다",
+   "ex": "Let's catch up over coffee soon.",
+   "exKo": "조만간 커피 마시면서 얘기 나눠요."
+  }
+ ],
+ "grammar": {
+  "title": "If I were ~ / I wish ~",
+  "explainKo": "이프 아이 워는 실제는 아니지만 내가 다른 사람이라면 하고 상상할 때 써요. 아이 위시 다음에 과거형을 쓰면 지금 그렇지 않아서 아쉽다는 뜻이 돼요. 스몰토크를 부드럽게 만들어 줘요.",
+  "examples": [
+   {
+    "en": "If I were you, I'd visit our Seoul office.",
+    "ko": "제가 당신이라면 서울 사무실에 가 보겠어요."
+   },
+   {
+    "en": "I wish I had more time here.",
+    "ko": "여기 시간이 더 있으면 좋겠어요."
+   },
+   {
+    "en": "If I were in charge, I'd change the schedule.",
+    "ko": "제가 책임자라면 일정을 바꾸겠어요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "제가 당신이라면 그 세션에 가겠어요.",
+    "answer": "If I were you, I'd go to that session."
+   },
+   {
+    "ko": "여기 더 오래 있을 수 있으면 좋겠어요.",
+    "answer": "I wish I could stay here longer."
+   },
+   {
+    "ko": "만나서 정말 반가웠어요. 계속 연락해요.",
+    "answer": "It was great talking to you. Let's keep in touch."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "It was great talking to you. Let's keep in touch.",
+   "ko": "이야기 즐거웠어요. 계속 연락해요."
+  },
+  {
+   "en": "Mind if I join you?",
+   "ko": "같이 있어도 될까요?"
+  },
+  {
+   "en": "What brings you to the event?",
+   "ko": "이 행사엔 어떻게 오셨어요?"
+  },
+  {
+   "en": "Here's my card. Let's connect online.",
+   "ko": "제 명함이에요. 온라인으로도 연결해요."
+  },
+  {
+   "en": "I should let you go. Enjoy the rest of the event.",
+   "ko": "이만 보내 드릴게요. 남은 행사 즐기세요."
+  }
+ ],
+ "scene": {
+  "title": "업계 행사 네트워킹",
+  "setupKo": "업계 행사장에서 다른 회사 사람과 대화해요. 저는 해외 업체 매니저예요.",
+  "role": "business partner at an industry event",
+  "missionKo": "자연스럽게 대화를 이어 가고 연락처를 나누며 마무리해 보세요.",
+  "questions": [
+   {
+    "q": "Hi, mind if I join you? I'm Daniel.",
+    "qKo": "안녕하세요, 같이 있어도 될까요? 대니얼이에요.",
+    "model": "Not at all. I'm Minsu. Nice to meet you.",
+    "hintKo": "낫 앳 올로 환영하고 이름을 말해요."
+   },
+   {
+    "q": "What brings you to the event?",
+    "qKo": "이 행사엔 어떻게 오셨어요?",
+    "model": "I'm here to learn about new trends in our industry.",
+    "hintKo": "아임 히어 투 다음에 목적을 말해요."
+   },
+   {
+    "q": "Did you enjoy the keynote?",
+    "qKo": "기조연설 좋았어요?",
+    "model": "Yes, a lot. I wish it had been longer.",
+    "hintKo": "아이 위시로 아쉬움을 표현해 보세요."
+   },
+   {
+    "q": "Well, I should get going. It was nice chatting.",
+    "qKo": "저는 이만 가 봐야겠어요. 즐거웠어요.",
+    "model": "It was great talking to you. Let's keep in touch.",
+    "hintKo": "렛츠 킵 인 터치로 마무리해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "꿈꾸는 커리어",
+  "opener": "If you could have any job in the world, what would it be?",
+  "openerKo": "세상 어떤 일이든 할 수 있다면 뭘 하고 싶어요?"
+ }
+}

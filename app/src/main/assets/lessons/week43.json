@@ -1,0 +1,126 @@
+{
+ "title": "회의에서 의견 말하기",
+ "words": [
+  {
+   "en": "proposal",
+   "ko": "제안, 제안서",
+   "ex": "I've read your proposal carefully.",
+   "exKo": "제안서를 꼼꼼히 읽었어요."
+  },
+  {
+   "en": "budget",
+   "ko": "예산",
+   "ex": "We need to stay within budget.",
+   "exKo": "예산 안에서 해야 해요."
+  },
+  {
+   "en": "priority",
+   "ko": "우선순위",
+   "ex": "Our top priority is safety.",
+   "exKo": "저희 최우선 순위는 안전이에요."
+  },
+  {
+   "en": "alternative",
+   "ko": "대안",
+   "ex": "Do we have an alternative plan?",
+   "exKo": "대안이 있나요?"
+  },
+  {
+   "en": "compromise",
+   "ko": "타협, 절충안",
+   "ex": "Maybe we can reach a compromise.",
+   "exKo": "절충안을 찾을 수 있을 것 같아요."
+  }
+ ],
+ "grammar": {
+  "title": "I think ~ / I see your point, but ~",
+  "explainKo": "아이 띵크는 제 생각에는 이래요라고 의견을 부드럽게 꺼내는 말이에요. 반대할 땐 아이 씨 유어 포인트, 벗으로 먼저 상대 말을 인정하고 내 생각을 말하면 예의 바르게 들려요.",
+  "examples": [
+   {
+    "en": "I think we should launch in the spring.",
+    "ko": "봄에 출시하는 게 좋을 것 같아요."
+   },
+   {
+    "en": "I see your point, but the cost is too high.",
+    "ko": "무슨 말씀인지 알지만 비용이 너무 높아요."
+   },
+   {
+    "en": "I totally agree with you.",
+    "ko": "전적으로 동의해요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "봄에 출시하는 게 좋을 것 같아요.",
+    "answer": "I think we should launch in the spring."
+   },
+   {
+    "ko": "무슨 말씀인지 알겠지만 저는 생각이 달라요.",
+    "answer": "I see your point, but I have a different idea."
+   },
+   {
+    "ko": "전적으로 동의해요.",
+    "answer": "I completely agree with you."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I see your point, but I have a different idea.",
+   "ko": "무슨 말씀인지 알겠지만 저는 생각이 좀 달라요."
+  },
+  {
+   "en": "That's a good point.",
+   "ko": "좋은 지적이에요."
+  },
+  {
+   "en": "Can I add something here?",
+   "ko": "여기에 한마디 덧붙여도 될까요?"
+  },
+  {
+   "en": "I'm not sure that will work.",
+   "ko": "그게 될지 잘 모르겠어요."
+  },
+  {
+   "en": "Let's move on to the next item.",
+   "ko": "다음 안건으로 넘어가죠."
+  }
+ ],
+ "scene": {
+  "title": "팀 회의",
+  "setupKo": "팀 회의 중이에요. 저는 같은 팀 동료예요.",
+  "role": "colleague",
+  "missionKo": "동의, 반대, 내 의견을 예의 있게 말해 보세요.",
+  "questions": [
+   {
+    "q": "I think we should cut the marketing budget this year.",
+    "qKo": "올해 마케팅 예산을 줄여야 할 것 같아요.",
+    "model": "I see your point, but I have a different idea.",
+    "hintKo": "아이 씨 유어 포인트, 벗으로 반대 의견을 시작해요."
+   },
+   {
+    "q": "Okay. What do you suggest?",
+    "qKo": "그래요. 어떻게 하자는 거예요?",
+    "model": "I think we should focus on online ads instead.",
+    "hintKo": "아이 띵크 위 슈드로 제안해요."
+   },
+   {
+    "q": "Online ads are cheaper. That's true.",
+    "qKo": "온라인 광고가 더 싸긴 하죠.",
+    "model": "Exactly. And we can measure the results easily.",
+    "hintKo": "맞장구치고 장점을 하나 더 말해요."
+   },
+   {
+    "q": "So, can we agree on that?",
+    "qKo": "그럼 그걸로 합의할까요?",
+    "model": "Yes, I think that's a good compromise. Let's move on.",
+    "hintKo": "동의하고 다음 안건으로 넘어가자고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "회의 문화",
+  "opener": "How many meetings do you usually have in a week?",
+  "openerKo": "일주일에 회의를 보통 몇 번 해요?"
+ }
+}

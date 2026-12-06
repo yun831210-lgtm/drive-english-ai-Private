@@ -1,0 +1,126 @@
+{
+ "title": "옷 가게에서 쇼핑하기",
+ "words": [
+  {
+   "en": "price",
+   "ko": "가격",
+   "ex": "The price is good.",
+   "exKo": "가격이 괜찮네요."
+  },
+  {
+   "en": "size",
+   "ko": "사이즈, 크기",
+   "ex": "What size are you?",
+   "exKo": "사이즈 뭐 입으세요?"
+  },
+  {
+   "en": "medium",
+   "ko": "중간 사이즈",
+   "ex": "I wear a medium.",
+   "exKo": "저는 미디엄 입어요."
+  },
+  {
+   "en": "try on",
+   "ko": "입어 보다",
+   "ex": "Can I try this on?",
+   "exKo": "이거 입어 봐도 돼요?"
+  },
+  {
+   "en": "color",
+   "ko": "색깔",
+   "ex": "I like this color.",
+   "exKo": "이 색깔 마음에 들어요."
+  }
+ ],
+ "grammar": {
+  "title": "this, that, these / Do you have ~?",
+  "explainKo": "가까이 있는 건 디스, 멀리 있는 건 댓, 여러 개면 디즈라고 해요. 물건이 있는지 물을 때는 두 유 해브를 써요. 두 유 해브 디스 인 블랙처럼요.",
+  "examples": [
+   {
+    "en": "How much is this?",
+    "ko": "이거 얼마예요?"
+   },
+   {
+    "en": "How much are these?",
+    "ko": "이것들은 얼마예요?"
+   },
+   {
+    "en": "Do you have that in blue?",
+    "ko": "저거 파란색 있어요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저거 얼마예요?",
+    "answer": "How much is that?"
+   },
+   {
+    "ko": "이거 라지 사이즈 있어요?",
+    "answer": "Do you have this in a large?"
+   },
+   {
+    "ko": "이 신발 마음에 들어요.",
+    "answer": "I like these shoes."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "How much is this? Do you have it in a medium?",
+   "ko": "이거 얼마예요? 미디엄 사이즈 있어요?"
+  },
+  {
+   "en": "I'm just looking.",
+   "ko": "그냥 구경하는 중이에요."
+  },
+  {
+   "en": "Where's the fitting room?",
+   "ko": "탈의실은 어디예요?"
+  },
+  {
+   "en": "It's a little big.",
+   "ko": "좀 커요."
+  },
+  {
+   "en": "I'll take it.",
+   "ko": "이걸로 살게요."
+  }
+ ],
+ "scene": {
+  "title": "옷 가게 쇼핑",
+  "setupKo": "옷 가게에 셔츠를 사러 왔어요. 저는 매장 직원이에요.",
+  "role": "shop assistant",
+  "missionKo": "직원에게 가격과 사이즈를 물어보고 셔츠를 사 보세요.",
+  "questions": [
+   {
+    "q": "Hi! Can I help you?",
+    "qKo": "안녕하세요! 도와드릴까요?",
+    "model": "Yes. How much is this shirt?",
+    "hintKo": "하우 머치 이즈 디스 셔트라고 물어요."
+   },
+   {
+    "q": "It's thirty dollars.",
+    "qKo": "삼십 달러예요.",
+    "model": "Do you have it in a medium?",
+    "hintKo": "두 유 해브 잇 인 어 미디엄이라고 해요."
+   },
+   {
+    "q": "Yes, here you go. Want to try it on?",
+    "qKo": "네, 여기 있어요. 입어 보실래요?",
+    "model": "Yes, please. Where's the fitting room?",
+    "hintKo": "탈의실은 피팅 룸이에요."
+   },
+   {
+    "q": "It's over there. How does it fit?",
+    "qKo": "저쪽이에요. 잘 맞으세요?",
+    "model": "It's perfect. I'll take it.",
+    "hintKo": "살 거면 아일 테이크 잇이라고 해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "쇼핑",
+  "opener": "What do you usually buy online?",
+  "openerKo": "보통 온라인으로 뭐 사요?"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "title": "방문한 바이어 맞이하기",
+ "words": [
+  {
+   "en": "reception",
+   "ko": "접수처, 안내 데스크",
+   "ex": "Please wait at reception for a moment.",
+   "exKo": "안내 데스크에서 잠시 기다려 주세요."
+  },
+  {
+   "en": "show around",
+   "ko": "둘러보도록 안내하다",
+   "ex": "I'd be happy to show you around.",
+   "exKo": "기꺼이 안내해 드릴게요."
+  },
+  {
+   "en": "conference room",
+   "ko": "회의실",
+   "ex": "The meeting is in conference room B.",
+   "exKo": "회의는 B 회의실에서 해요."
+  },
+  {
+   "en": "showroom",
+   "ko": "전시장, 쇼룸",
+   "ex": "Our new models are in the showroom.",
+   "exKo": "신모델은 쇼룸에 있어요."
+  },
+  {
+   "en": "refreshments",
+   "ko": "다과",
+   "ex": "Would you like some refreshments?",
+   "exKo": "다과 좀 드시겠어요?"
+  }
+ ],
+ "grammar": {
+  "title": "Let me ~ / I'll ~ for you",
+  "explainKo": "렛 미는 제가 해 드릴게요라고 먼저 나서서 도와줄 때 써요. 아일 포 유도 같은 느낌으로 상대를 위해 뭔가 해 주겠다는 말이에요.",
+  "examples": [
+   {
+    "en": "Let me take your coat.",
+    "ko": "코트 받아 드릴게요."
+   },
+   {
+    "en": "I'll get you some coffee.",
+    "ko": "커피 갖다 드릴게요."
+   },
+   {
+    "en": "Let me introduce you to our team.",
+    "ko": "저희 팀을 소개해 드릴게요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "제가 안내해 드릴게요.",
+    "answer": "Let me show you around."
+   },
+   {
+    "ko": "가방 들어 드릴게요.",
+    "answer": "Let me take your bag."
+   },
+   {
+    "ko": "택시 불러 드릴게요.",
+    "answer": "I'll call a taxi for you."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Thank you for coming. Let me show you around.",
+   "ko": "와 주셔서 감사해요. 안내해 드릴게요."
+  },
+  {
+   "en": "Did you find us all right?",
+   "ko": "찾아오시는 데 어렵지 않으셨어요?"
+  },
+  {
+   "en": "How was your flight?",
+   "ko": "비행은 어떠셨어요?"
+  },
+  {
+   "en": "Please make yourself at home.",
+   "ko": "편하게 계세요."
+  },
+  {
+   "en": "Can I get you something to drink?",
+   "ko": "마실 것 좀 드릴까요?"
+  }
+ ],
+ "scene": {
+  "title": "사무실 방문 바이어 맞이",
+  "setupKo": "해외 바이어가 우리 사무실에 도착했어요. 저는 방문한 바이어예요.",
+  "role": "overseas buyer",
+  "missionKo": "바이어를 반갑게 맞이하고 사무실을 안내해 보세요.",
+  "questions": [
+   {
+    "q": "Hi there. I have a ten o'clock meeting with your sales team.",
+    "qKo": "안녕하세요. 영업팀과 10시에 미팅이 있어요.",
+    "model": "Welcome! Thank you for coming. Did you find us all right?",
+    "hintKo": "환영 인사를 하고 잘 찾아오셨는지 물어요."
+   },
+   {
+    "q": "Yes, the taxi was quick. This is a nice building.",
+    "qKo": "네, 택시가 빨랐어요. 건물이 멋지네요.",
+    "model": "Thank you. Let me show you around before the meeting.",
+    "hintKo": "렛 미 쇼 유 어라운드로 안내를 제안해요."
+   },
+   {
+    "q": "That would be great. Is that your showroom?",
+    "qKo": "좋죠. 저기가 쇼룸인가요?",
+    "model": "Yes, it is. I'll show you our latest models.",
+    "hintKo": "아일 쇼 유로 보여 드리겠다고 해요."
+   },
+   {
+    "q": "I'm a little thirsty, actually.",
+    "qKo": "사실 목이 좀 말라요.",
+    "model": "Of course. I'll get you something to drink. Coffee or tea?",
+    "hintKo": "아일 겟 유로 음료를 권해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "손님 맞이",
+  "opener": "How do you usually welcome guests at your company?",
+  "openerKo": "회사에서 손님이 오면 보통 어떻게 맞이해요?"
+ }
+}

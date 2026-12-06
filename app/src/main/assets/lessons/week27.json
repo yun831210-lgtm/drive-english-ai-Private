@@ -1,0 +1,126 @@
+{
+ "title": "공항 체크인과 좌석 요청",
+ "words": [
+  {
+   "en": "aisle",
+   "ko": "통로",
+   "ex": "Could I have an aisle seat?",
+   "exKo": "통로 좌석으로 받을 수 있을까요?"
+  },
+  {
+   "en": "boarding pass",
+   "ko": "탑승권",
+   "ex": "Here's your boarding pass.",
+   "exKo": "탑승권 여기 있어요."
+  },
+  {
+   "en": "carry-on",
+   "ko": "기내용 가방",
+   "ex": "Is this carry-on okay?",
+   "exKo": "이 기내용 가방 괜찮을까요?"
+  },
+  {
+   "en": "overweight",
+   "ko": "무게 초과의",
+   "ex": "Your bag is a bit overweight.",
+   "exKo": "가방 무게가 조금 초과됐어요."
+  },
+  {
+   "en": "gate",
+   "ko": "탑승구",
+   "ex": "Boarding starts at gate twelve.",
+   "exKo": "탑승은 12번 게이트에서 시작해요."
+  }
+ ],
+ "grammar": {
+  "title": "Could I ~? / I'd prefer ~",
+  "explainKo": "쿠드 아이는 제가 이렇게 해도 될까요라고 정중하게 부탁하는 말이에요. 아이드 프리퍼는 이게 더 좋아요라고 원하는 걸 부드럽게 말할 때 써요.",
+  "examples": [
+   {
+    "en": "Could I have a window seat?",
+    "ko": "창가 자리로 받을 수 있을까요?"
+   },
+   {
+    "en": "I'd prefer an aisle seat.",
+    "ko": "저는 통로 좌석이 더 좋아요."
+   },
+   {
+    "en": "Could I check this bag, please?",
+    "ko": "이 가방 부쳐도 될까요?"
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "통로 좌석으로 받을 수 있을까요?",
+    "answer": "Could I have an aisle seat, please?"
+   },
+   {
+    "ko": "저는 창가 자리가 더 좋아요.",
+    "answer": "I'd prefer a window seat."
+   },
+   {
+    "ko": "이 가방 기내에 들고 타도 될까요?",
+    "answer": "Could I take this bag on board?"
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "Could I have an aisle seat, please?",
+   "ko": "통로 좌석으로 주실 수 있을까요?"
+  },
+  {
+   "en": "I'd like to check in, please.",
+   "ko": "체크인하고 싶어요."
+  },
+  {
+   "en": "How many bags can I check?",
+   "ko": "가방 몇 개까지 부칠 수 있어요?"
+  },
+  {
+   "en": "Is the flight on time?",
+   "ko": "비행기 제시간에 출발하나요?"
+  },
+  {
+   "en": "What time does boarding start?",
+   "ko": "탑승은 몇 시에 시작해요?"
+  }
+ ],
+ "scene": {
+  "title": "항공사 카운터 체크인",
+  "setupKo": "공항 항공사 카운터에 왔어요. 저는 체크인 직원이에요.",
+  "role": "airline check-in agent",
+  "missionKo": "짐을 부치고 원하는 좌석을 정중하게 요청해 보세요.",
+  "questions": [
+   {
+    "q": "Good morning. Where are you flying to today?",
+    "qKo": "안녕하세요. 오늘 어디로 가세요?",
+    "model": "I'm flying to London.",
+    "hintKo": "아임 플라잉 투 다음에 도시 이름을 말해요."
+   },
+   {
+    "q": "May I see your passport, please?",
+    "qKo": "여권 좀 보여 주시겠어요?",
+    "model": "Sure, here it is.",
+    "hintKo": "여기 있어요는 히어 잇 이즈예요."
+   },
+   {
+    "q": "Are you checking any bags today?",
+    "qKo": "오늘 부치실 짐 있으세요?",
+    "model": "Yes, just one suitcase.",
+    "hintKo": "하나면 저스트 원 수트케이스라고 해요."
+   },
+   {
+    "q": "Would you prefer a window or an aisle seat?",
+    "qKo": "창가 자리와 통로 자리 중 어디가 좋으세요?",
+    "model": "Could I have an aisle seat, please?",
+    "hintKo": "쿠드 아이 해브로 시작해서 원하는 자리를 말해요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "공항과 비행",
+  "opener": "Do you prefer a window seat or an aisle seat?",
+  "openerKo": "창가 자리가 좋아요, 통로 자리가 좋아요?"
+ }
+}

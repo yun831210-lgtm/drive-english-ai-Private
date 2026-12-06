@@ -1,0 +1,126 @@
+{
+ "title": "긴급 상황에서 도움 요청하기",
+ "words": [
+  {
+   "en": "symptom",
+   "ko": "증상",
+   "ex": "What are your symptoms?",
+   "exKo": "증상이 어떠세요?"
+  },
+  {
+   "en": "fever",
+   "ko": "열",
+   "ex": "I've had a fever since last night.",
+   "exKo": "어젯밤부터 열이 나요."
+  },
+  {
+   "en": "dizzy",
+   "ko": "어지러운",
+   "ex": "I feel dizzy.",
+   "exKo": "어지러워요."
+  },
+  {
+   "en": "prescription",
+   "ko": "처방전",
+   "ex": "Do you need a prescription for this?",
+   "exKo": "이거 처방전이 필요한가요?"
+  },
+  {
+   "en": "ambulance",
+   "ko": "구급차",
+   "ex": "Please call an ambulance.",
+   "exKo": "구급차 좀 불러 주세요."
+  }
+ ],
+ "grammar": {
+  "title": "should / I need ~ right away",
+  "explainKo": "슈드는 그렇게 하는 게 좋겠다는 조언이에요. 슈드 아이로 물으면 제가 해야 할까요라는 뜻이 돼요. 급할 땐 아이 니드 다음에 필요한 걸 말하고 라잇 어웨이를 붙여요.",
+  "examples": [
+   {
+    "en": "Should I go to the hospital?",
+    "ko": "병원에 가야 할까요?"
+   },
+   {
+    "en": "You should rest for a few days.",
+    "ko": "며칠 쉬는 게 좋겠어요."
+   },
+   {
+    "en": "I need help right away.",
+    "ko": "지금 바로 도움이 필요해요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "의사가 필요해요.",
+    "answer": "I need a doctor."
+   },
+   {
+    "ko": "병원에 가야 할까요?",
+    "answer": "Should I go to the hospital?"
+   },
+   {
+    "ko": "지금 바로 약이 필요해요.",
+    "answer": "I need some medicine right away."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I need a doctor. Should I go to the hospital?",
+   "ko": "의사가 필요해요. 병원에 가야 할까요?"
+  },
+  {
+   "en": "Can you call an ambulance?",
+   "ko": "구급차 불러 주실 수 있어요?"
+  },
+  {
+   "en": "I don't feel well.",
+   "ko": "몸이 안 좋아요."
+  },
+  {
+   "en": "It hurts right here.",
+   "ko": "바로 여기가 아파요."
+  },
+  {
+   "en": "How often should I take this?",
+   "ko": "이거 얼마나 자주 먹어야 해요?"
+  }
+ ],
+ "scene": {
+  "title": "약국에서 도움 요청",
+  "setupKo": "몸이 아파서 약국에 급히 들어왔어요. 저는 약사예요.",
+  "role": "pharmacist",
+  "missionKo": "증상을 설명하고 어떻게 해야 할지 물어보세요.",
+  "questions": [
+   {
+    "q": "Hi, what seems to be the problem?",
+    "qKo": "어디가 불편하세요?",
+    "model": "I have a high fever and I feel dizzy.",
+    "hintKo": "아이 해브 어 피버와 아이 필 디지로 증상을 말해요."
+   },
+   {
+    "q": "How long have you felt like this?",
+    "qKo": "언제부터 그러셨어요?",
+    "model": "Since last night.",
+    "hintKo": "신스 다음에 시작한 때를 말해요."
+   },
+   {
+    "q": "Are you allergic to any medicine?",
+    "qKo": "약 알레르기 있으세요?",
+    "model": "No, I don't have any allergies.",
+    "hintKo": "없으면 노, 아이 돈 해브 애니 앨러지즈예요."
+   },
+   {
+    "q": "Take this every six hours with food.",
+    "qKo": "식후에 여섯 시간마다 드세요.",
+    "model": "Okay. Should I go to the hospital?",
+    "hintKo": "슈드 아이로 병원에 가야 하는지 물어보세요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "건강 관리",
+  "opener": "What do you usually do when you catch a cold?",
+  "openerKo": "감기에 걸리면 보통 어떻게 해요?"
+ }
+}

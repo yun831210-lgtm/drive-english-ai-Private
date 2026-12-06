@@ -1,0 +1,126 @@
+{
+ "title": "나의 하루 일과 말하기",
+ "words": [
+  {
+   "en": "get up",
+   "ko": "일어나다",
+   "ex": "I get up early.",
+   "exKo": "저는 일찍 일어나요."
+  },
+  {
+   "en": "breakfast",
+   "ko": "아침 식사",
+   "ex": "I eat breakfast at home.",
+   "exKo": "집에서 아침을 먹어요."
+  },
+  {
+   "en": "drive",
+   "ko": "운전하다",
+   "ex": "I drive to work.",
+   "exKo": "차로 출근해요."
+  },
+  {
+   "en": "dinner",
+   "ko": "저녁 식사",
+   "ex": "I eat dinner at seven.",
+   "exKo": "일곱 시에 저녁을 먹어요."
+  },
+  {
+   "en": "sleep",
+   "ko": "자다",
+   "ex": "I sleep seven hours.",
+   "exKo": "일곱 시간 자요."
+  }
+ ],
+ "grammar": {
+  "title": "현재 습관 + at, in, on",
+  "explainKo": "매일 하는 일은 동사 그대로 말해요. 아이 겟 업, 아이 고 투 워크처럼요. 시간 앞에는 앳, 아침이나 저녁 앞에는 인, 요일 앞에는 온을 써요.",
+  "examples": [
+   {
+    "en": "I get up at seven.",
+    "ko": "일곱 시에 일어나요."
+   },
+   {
+    "en": "I go to work by car.",
+    "ko": "차로 출근해요."
+   },
+   {
+    "en": "I watch TV in the evening.",
+    "ko": "저녁에 텔레비전을 봐요."
+   }
+  ],
+  "prompts": [
+   {
+    "ko": "저는 여섯 시에 일어나요.",
+    "answer": "I get up at six."
+   },
+   {
+    "ko": "저는 지하철로 출근해요.",
+    "answer": "I go to work by subway."
+   },
+   {
+    "ko": "저는 일요일마다 골프를 쳐요.",
+    "answer": "I play golf on Sundays."
+   }
+  ]
+ },
+ "expressions": [
+  {
+   "en": "I get up at seven. I go to work by car.",
+   "ko": "일곱 시에 일어나요. 차로 출근해요."
+  },
+  {
+   "en": "I'm a morning person.",
+   "ko": "저는 아침형 인간이에요."
+  },
+  {
+   "en": "Every day.",
+   "ko": "매일요."
+  },
+  {
+   "en": "I go to bed at eleven.",
+   "ko": "열한 시에 자요."
+  },
+  {
+   "en": "Same as usual.",
+   "ko": "평소랑 똑같아요."
+  }
+ ],
+ "scene": {
+  "title": "하루 일과 이야기",
+  "setupKo": "영어 회화 모임에서 서로 하루 일과를 이야기해요. 저는 모임에서 만난 반 친구예요.",
+  "role": "classmate",
+  "missionKo": "아침부터 저녁까지 하루 일과를 순서대로 말해 보세요.",
+  "questions": [
+   {
+    "q": "What time do you get up?",
+    "qKo": "몇 시에 일어나요?",
+    "model": "I get up at seven.",
+    "hintKo": "아이 겟 업 앳 다음에 시간을 말해요."
+   },
+   {
+    "q": "And then?",
+    "qKo": "그다음엔요?",
+    "model": "I eat breakfast at home.",
+    "hintKo": "아이 잇 브렉퍼스트라고 해요."
+   },
+   {
+    "q": "How do you go to work?",
+    "qKo": "회사는 어떻게 가요?",
+    "model": "I go to work by car.",
+    "hintKo": "차로 가면 바이 카예요. 어는 붙이지 않아요."
+   },
+   {
+    "q": "What about the evening?",
+    "qKo": "저녁에는 뭐 해요?",
+    "model": "I watch TV in the evening.",
+    "hintKo": "저녁은 인 디 이브닝이에요."
+   }
+  ]
+ },
+ "freetalk": {
+  "topic": "하루 일과",
+  "opener": "When do you go to bed?",
+  "openerKo": "보통 언제 자요?"
+ }
+}
