@@ -104,7 +104,7 @@ class AndroidEars(
     }
 
     private suspend fun once(maxWaitMs: Long): Heard = suspendCancellableCoroutine { cont ->
-        val rec = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { recognizer = it }
+        val rec = recognizer ?: create().also { recognizer = it }
         var spoke = false
         var partial = ""
         var timer: Job? = null
@@ -138,6 +138,21 @@ class AndroidEars(
         cont.invokeOnCancellation { main.launch { rec.cancel() } }
         timer = main.launch { delay(maxWaitMs); if (!spoke) { rec.cancel(); done(Heard.Silence) } }
         rec.startListening(intent())
+    }
+
+    /**
+     * 삼성 기기는 기본 음성 인식이 빅스비일 수 있어서, Google 음성 인식이 있으면 그것을 직접 고른다
+     * (영어 인식이 더 정확하고 침묵 시간 설정을 따른다).
+     */
+    private fun create(): SpeechRecognizer {
+        val google = runCatching {
+            context.packageManager.queryIntentServices(Intent(android.speech.RecognitionService.SERVICE_INTERFACE), 0)
+                .map { it.serviceInfo }
+                .sortedBy { if (it.packageName == "com.google.android.googlequicksearchbox") 0 else if (it.packageName.contains("google")) 1 else 2 }
+                .firstOrNull { it.packageName.contains("google") }
+        }.getOrNull()
+        return if (google != null) SpeechRecognizer.createSpeechRecognizer(context, android.content.ComponentName(google.packageName, google.name))
+        else SpeechRecognizer.createSpeechRecognizer(context)
     }
 
     // ---------------- 차량(블루투스) 마이크 ----------------

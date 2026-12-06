@@ -37,7 +37,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     val voice = TeacherVoice(app, AndroidVoice(app), progress)
     val partial = MutableStateFlow("")
-    val ears = AndroidEars(app, { progress.carMic }) { partial.value = it }
+    private val phoneEars = AndroidEars(app, { progress.carMic }) { partial.value = it }
+    val ears = com.driveenglish.ai.voice.AiEars(app, progress, phoneEars) { partial.value = it }
 
     private var cachedKey = ""
     private var cachedTutor: Tutor? = null
@@ -65,7 +66,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             (0 until weeks.length()).associate { i ->
                 val w = weeks.getJSONObject(i); val a = w.getJSONArray("words")
                 w.getInt("week") to (0 until a.length()).map { j -> a.getJSONObject(j).let {
-                    com.driveenglish.ai.data.Word(it.optString("en"), it.optString("ko"), it.optString("ex"), it.optString("exKo")) } }
+                    com.driveenglish.ai.data.Word(it.optString("en"), it.optString("ko"), it.optString("ex"), it.optString("exKo"), it.optString("exWhyKo")) } }
                     .filter { it.en.isNotBlank() && it.ex.isNotBlank() }
             }
         }.getOrDefault(emptyMap())
@@ -153,6 +154,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun stop() { coach.stop(); car.end(); com.driveenglish.ai.voice.LessonService.stop(getApplication()); touch() }
 
     override fun onCleared() {
-        coach.stop(); voice.shutdown(); ears.shutdown(); car.release()
+        coach.stop(); voice.shutdown(); phoneEars.shutdown(); car.release()
     }
 }

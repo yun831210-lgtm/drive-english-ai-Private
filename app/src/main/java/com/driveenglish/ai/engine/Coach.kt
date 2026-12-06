@@ -266,7 +266,9 @@ class Coach(
     /** target 단어 중 said 에서 찾은 비율 (조금 다르게 인식된 단어도 인정). */
     private fun sim(a: String, b: String): Double {
         val bb = toks(b); if (bb.isEmpty()) return 0.0
-        return (bb.size - missing(a, b).size).toDouble() / bb.size
+        val names = toks(p.nameEn + " " + p.surnameEn).toSet()
+        val n = bb.count { it !in names }; if (n == 0) return 1.0
+        return (n - missing(a, b).size).toDouble() / n
     }
 
     // ---------------- AI ----------------
@@ -279,7 +281,7 @@ Learner level ${lv.n} of 4 (${lv.name}): ${lv.desc}. Keep each English sentence 
 Teach natural spoken English that Americans and Britons really use, not textbook phrases. For lower levels use easy words; for higher levels use natural native expressions and polite business phrasing where it fits.
 Korean must be natural spoken Korean in 해요체, short and friendly, and explain meaning or nuance simply.
 English lines are spoken by ${teacher.name} (${teacher.accent} English): ${teacher.persona} Use spelling and words natural for that accent.
-When asked for JSON, reply with one JSON object only, no code fences.${learnerNotes(p.level).let { if (it.isBlank()) "" else "\nTypical mistakes of Korean learners at this level; when you see one, name it kindly in the Korean tip:\n$it" }}"""
+When asked for JSON, reply with one JSON object only, no code fences.${com.driveenglish.ai.data.Personal.describe(p).let { if (it.isBlank()) "" else "\n$it" }}${learnerNotes(p.level).let { if (it.isBlank()) "" else "\nTypical mistakes of Korean learners at this level; when you see one, name it kindly in the Korean tip:\n$it" }}"""
     }
 
     private suspend fun ask(prompt: String, depth: Depth = Depth.FAST, history: List<Turn> = emptyList()): JSONObject? {
@@ -296,7 +298,7 @@ When asked for JSON, reply with one JSON object only, no code fences.${learnerNo
         val plan = Curriculum.day(index)
         val cacheable = focus == null && index == p.cur
         if (cacheable && p.lessonCur == p.cur && p.lessonJson.isNotBlank()) {
-            runCatching { return Lesson.fromJson(JSONObject(p.lessonJson)) }
+            runCatching { return com.driveenglish.ai.data.Personal.apply(Lesson.fromJson(JSONObject(p.lessonJson)), p) }
         }
         _state.update { it.copy(status = Status.PREPARING, en = "Preparing today's lesson…", ko = "AI가 레벨에 맞는 수업을 만들고 있어요") }
         val known = p.words.keys.toList().takeLast(120).joinToString(", ").ifBlank { "none" }
@@ -306,16 +308,17 @@ Keep the level strictly at ${Content.level(if (focus == null) plan.week.level el
 Do not reuse these already-learned words: $known
 Return JSON exactly in this shape:
 {"title":"short Korean lesson title",
-"words":[{"en":"word","ko":"Korean meaning","ex":"short natural example","exKo":"Korean translation"}] (exactly 5),
-"grammar":{"title":"short name of one conversational grammar point","explainKo":"2 or 3 short spoken Korean sentences explaining it simply","examples":[{"en":"","ko":""}] (3),"prompts":[{"ko":"Korean sentence the learner must say in English","answer":"natural English"}] (3)},
-"expressions":[{"en":"key expression","ko":"natural Korean meaning"}] (exactly 5),
+"words":[{"en":"word","ko":"Korean meaning","ex":"short natural example","exKo":"Korean translation","exWhyKo":"why"}] (exactly 5),
+"grammar":{"title":"short name of one conversational grammar point","explainKo":"2 or 3 short spoken Korean sentences explaining it simply","examples":[{"en":"","ko":"","whyKo":"why"}] (3),"prompts":[{"ko":"Korean sentence the learner must say in English","answer":"natural English"}] (3)},
+"expressions":[{"en":"key expression","ko":"natural Korean meaning","whyKo":"why"}] (exactly 5),
 "scene":{"title":"Korean title","setupKo":"one Korean sentence that sets the scene","role":"who you play, e.g. hotel clerk","missionKo":"one Korean sentence: the learner's mission in this role-play, e.g. 직원에게 여기 처음 왔다고 말해 보세요","questions":[{"q":"what your role says or asks","qKo":"Korean meaning of q","model":"natural answer the learner could give","hintKo":"short Korean hint telling what to say"}] (4)},
-"freetalk":{"topic":"Korean topic","opener":"friendly opening question","openerKo":"Korean meaning"}}""", Depth.CAREFUL)
+"freetalk":{"topic":"Korean topic","opener":"friendly opening question","openerKo":"Korean meaning"}}
+Every "why" field (exWhyKo, whyKo) is one or two short spoken Korean sentences in 해요체 explaining WHY it is said this way: word order, the small word that matters, tense, politeness, what natives really say, or the typical Korean mistake. Not a translation. Write English words in Hangul pronunciation, e.g. 캔 아이 겟.""", Depth.CAREFUL)
         val fromAi = o?.let { runCatching { Lesson.fromJson(it) }.getOrNull() }
         if (fromAi == null && tutorProvider() == null) _state.update { s -> s.copy(notice = "AI 키가 없어 내장 수업으로 진행해요. 설정에서 Claude 또는 ChatGPT 키를 넣으면 매일 새 수업과 채점이 돼요.") }
         val lesson = fromAi ?: (if (focus == null) offline(plan.index) else null) ?: Content.fallback(if (focus == null) plan.week.level else p.level)
         if (cacheable && fromAi != null) { p.lessonDate = p.today(); p.lessonLevel = p.level; p.lessonCur = p.cur; p.lessonJson = lesson.toJson().toString(); p.save() }
-        return lesson
+        return com.driveenglish.ai.data.Personal.apply(lesson, p)
     }
 
     // ---------------- 학습 단계 ----------------
@@ -323,7 +326,9 @@ Return JSON exactly in this shape:
     private fun missing(said: String, target: String): List<String> {
         val pool = toks(said).toMutableList()
         val miss = mutableListOf<String>()
+        val names = toks(p.nameEn + " " + p.surnameEn).toSet()
         for (t in toks(target)) {
+            if (t in names) continue
             val i = pool.indexOf(t).takeIf { it >= 0 } ?: pool.indexOfFirst { near(it, t) }
             if (i >= 0) pool.removeAt(i) else miss += t
         }
@@ -335,11 +340,13 @@ Return JSON exactly in this shape:
     }
 
     /** 따라 말하기: 들려주고 → 따라 → 점수 → 안 들린 부분만 다시 → 한 번 더 기회. */
-    private suspend fun repeatDrill(enText: String, koText: String) {
+    private suspend fun repeatDrill(enText: String, koText: String, whyKo: String = "") {
         var tries = 0
         var rounds = 0
+        // 왜 그렇게 말하는지 먼저 설명하고 나서 따라 하게 한다
+        if (whyKo.isNotBlank()) say(whyKo, Lang.KO, en = enText, ko = koText + "\n💡 " + whyKo)
         while (tries < 2 && rounds++ < 6) {
-            say("Repeat after me.", Lang.EN, 0.9f, en = enText, ko = koText)
+            say(if (rounds == 1) "따라 해 보세요." else "다시 따라 해 보세요.", Lang.KO, en = enText, ko = if (whyKo.isNotBlank()) koText + "\n💡 " + whyKo else koText)
             en(enText)
             // 따라 말하기는 문장이 길수록 더 오래 기다린다 (단어당 0.7초 더)
             val said = listen(p.waitSec * 1000L + toks(enText).size * 700L, expect = enText) ?: run { en(enText, (p.rate + 0.15f).coerceAtMost(1.1f)); return }
@@ -508,7 +515,7 @@ Return JSON:
                 ko("예문으로 들어 볼게요.")
                 say(w.ex, Lang.EN, slow, en = w.ex, ko = w.exKo)
                 ko(w.exKo)
-                repeatDrill(w.ex, w.exKo)
+                repeatDrill(w.ex, w.exKo, w.exWhy)
             }
             p.words.putIfAbsent(w.en, w.ko); p.save()
         }
@@ -535,21 +542,19 @@ Return JSON:
         val g = l.grammar
         say("오늘의 문법. ${g.title}", Lang.KO, en = g.title, ko = "")
         say(g.explainKo, Lang.KO, ko = g.explainKo)
-        for (e in g.examples) { if (timeUp()) break; say(e.en, Lang.EN, en = e.en, ko = e.ko); ko(e.ko) }
+        for (e in g.examples) { if (timeUp()) break; say(e.en, Lang.EN, en = e.en, ko = e.ko); ko(e.ko); if (e.why.isNotBlank()) ko(e.why) }
         for (pr in g.prompts) { if (timeUp()) break; quiz("Translate the Korean sentence into natural English using today's grammar (${g.title})", pr.answer, pr.ko, pr.answer, "", koreanPrompt = true) }
         if (g.title !in p.grammar) p.grammar += g.title
         p.save()
     }
 
     private suspend fun segExpressions(l: Lesson) {
-        ko("실전 표현입니다. 원어민 속도, 천천히, 다시 원어민 속도로 들려드릴게요.")
+        ko("실전 표현입니다. 뜻과 왜 그렇게 말하는지 설명하고, 따라 말해 볼게요.")
         for (x in l.expressions) {
             if (timeUp()) break
             say(x.en, Lang.EN, 1f, en = x.en, ko = x.ko)
             ko(x.ko)
-            en(x.en, 0.65f)
-            en(x.en, 1f)
-            repeatDrill(x.en, x.ko)
+            repeatDrill(x.en, x.ko, x.why)
         }
     }
 
@@ -641,13 +646,14 @@ Return JSON: {"ok":true if understandable English,"fix":"a more natural English 
         // 오늘 수업을 이미 다 끝냈으면 다음 수업을 처음부터 (중간에 멈춘 수업은 이어서)
         if (plan == Plan.Today && (p.doneToday().containsAll((0..4).toList()) || p.doneLesson != p.cur)) p.doneByDay.remove(p.today())
         if (plan == Plan.Today) p.doneLesson = p.cur
-        ko("드라이브 잉글리시 시작합니다. 안전 운전하세요.")
+        val hello = com.driveenglish.ai.data.Personal.split(p.nameKo).first.ifBlank { p.nameKo }
+        ko(if (hello.isNotBlank()) "${hello}님, 드라이브 잉글리시 시작합니다. 안전 운전하세요." else "드라이브 잉글리시 시작합니다. 안전 운전하세요.")
         val index = if (plan is Plan.Lesson) plan.index else p.cur
         val dp = Curriculum.day(index)
         val topic = when (plan) { is Plan.Course -> plan.topic; is Plan.Free -> plan.topic; else -> null }
         useTeacher(if (topic != null) Teachers.forRole(topic, if (plan is Plan.Free) Teachers.JAKE else Teachers.EMMA) else Teachers.byId(dp.week.teacher))
         // 자유 회화는 주제만 있으면 되므로 수업을 새로 만들지 않는다 (기다림 없음)
-        val lesson = if (plan is Plan.Free) Content.fallback(p.level) else lessonFor(if (plan is Plan.Course) plan.topic else null, index)
+        val lesson = if (plan is Plan.Free) com.driveenglish.ai.data.Personal.apply(Content.fallback(p.level), p) else lessonFor(if (plan is Plan.Course) plan.topic else null, index)
         _state.update { it.copy(lessonTitle = if (topic != null) topic else "${dp.week.n}주 ${dp.day}일 · ${dp.week.title}") }
         if (plan is Plan.Course) ko("오늘의 주제는 ${plan.topic} 입니다.")
         else if (plan == Plan.Today || plan is Plan.Lesson) {

@@ -5,31 +5,36 @@
    "en": "reception",
    "ko": "접수처, 안내 데스크",
    "ex": "Please wait at reception for a moment.",
-   "exKo": "안내 데스크에서 잠시 기다려 주세요."
+   "exKo": "안내 데스크에서 잠시 기다려 주세요.",
+   "exWhyKo": "플리즈 웨이트로 정중하게 부탁해요. 장소 앞에는 앳을 써요."
   },
   {
    "en": "show around",
    "ko": "둘러보도록 안내하다",
    "ex": "I'd be happy to show you around.",
-   "exKo": "기꺼이 안내해 드릴게요."
+   "exKo": "기꺼이 안내해 드릴게요.",
+   "exWhyKo": "아이드 비 해피 투는 기꺼이 해 드릴게요라는 정중한 표현이에요. 쇼 유 어라운드는 안내한다는 뜻이에요."
   },
   {
    "en": "conference room",
    "ko": "회의실",
    "ex": "The meeting is in conference room B.",
-   "exKo": "회의는 B 회의실에서 해요."
+   "exKo": "회의는 B 회의실에서 해요.",
+   "exWhyKo": "회의 장소를 말할 땐 인을 써요. 회의실 이름은 뒤에 붙여요."
   },
   {
    "en": "showroom",
    "ko": "전시장, 쇼룸",
    "ex": "Our new models are in the showroom.",
-   "exKo": "신모델은 쇼룸에 있어요."
+   "exKo": "신모델은 쇼룸에 있어요.",
+   "exWhyKo": "무엇이 어디에 있는지 말할 땐 아 인 다음에 장소를 써요."
   },
   {
    "en": "refreshments",
    "ko": "다과",
    "ex": "Would you like some refreshments?",
-   "exKo": "다과 좀 드시겠어요?"
+   "exKo": "다과 좀 드시겠어요?",
+   "exWhyKo": "우드 유 라이크는 원하세요를 정중하게 묻는 말이에요. 두 유 원트보다 훨씬 공손해요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "Let me take your coat.",
-    "ko": "코트 받아 드릴게요."
+    "ko": "코트 받아 드릴게요.",
+    "whyKo": "렛 미 다음에 동사를 붙이면 제가 해 드릴게요라는 뜻이에요. 공손하게 도움을 제안해요."
    },
    {
     "en": "I'll get you some coffee.",
-    "ko": "커피 갖다 드릴게요."
+    "ko": "커피 갖다 드릴게요.",
+    "whyKo": "아일 겟 유 다음에 물건을 붙이면 가져다 드릴게요가 돼요. 지금 막 정한 일이라 윌을 써요."
    },
    {
     "en": "Let me introduce you to our team.",
-    "ko": "저희 팀을 소개해 드릴게요."
+    "ko": "저희 팀을 소개해 드릴게요.",
+    "whyKo": "소개할 땐 인트로듀스 유 투 다음에 사람을 붙여요. 투를 빼먹지 마세요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "Thank you for coming. Let me show you around.",
-   "ko": "와 주셔서 감사해요. 안내해 드릴게요."
+   "ko": "와 주셔서 감사해요. 안내해 드릴게요.",
+   "whyKo": "먼저 땡큐 포 커밍으로 감사를 전하고 렛 미로 안내를 시작해요."
   },
   {
    "en": "Did you find us all right?",
-   "ko": "찾아오시는 데 어렵지 않으셨어요?"
+   "ko": "찾아오시는 데 어렵지 않으셨어요?",
+   "whyKo": "찾아오느라 힘들지 않았는지 묻는 인사예요. 올 라잇은 무사히라는 느낌이에요."
   },
   {
    "en": "How was your flight?",
-   "ko": "비행은 어떠셨어요?"
+   "ko": "비행은 어떠셨어요?",
+   "whyKo": "비행이 어땠는지 물을 땐 하우 워즈를 써요. 이미 끝난 일이라 과거형이에요."
   },
   {
    "en": "Please make yourself at home.",
-   "ko": "편하게 계세요."
+   "ko": "편하게 계세요.",
+   "whyKo": "메이크 유어셀프 앳 홈은 집처럼 편하게 있으라는 뜻이에요. 손님 맞이에 딱 좋아요."
   },
   {
    "en": "Can I get you something to drink?",
-   "ko": "마실 것 좀 드릴까요?"
+   "ko": "마실 것 좀 드릴까요?",
+   "whyKo": "캔 아이 겟 유는 뭘 가져다 드릴까요라는 친절한 제안이에요."
   }
  ],
  "scene": {

@@ -5,31 +5,36 @@
    "en": "industry",
    "ko": "업계",
    "ex": "How long have you been in this industry?",
-   "exKo": "이 업계에 계신 지 얼마나 됐어요?"
+   "exKo": "이 업계에 계신 지 얼마나 됐어요?",
+   "exWhyKo": "지금까지 이어진 기간이라 해브 유 빈을 써요. 하우 롱으로 기간을 물어요."
   },
   {
    "en": "keynote",
    "ko": "기조연설",
    "ex": "The keynote was really inspiring.",
-   "exKo": "기조연설이 정말 인상 깊었어요."
+   "exKo": "기조연설이 정말 인상 깊었어요.",
+   "exWhyKo": "인스파이어링은 영감을 주는, 감동적이라는 뜻이에요. 리얼리로 강조해요."
   },
   {
    "en": "trade show",
    "ko": "무역 박람회",
    "ex": "We met at a trade show last year.",
-   "exKo": "작년에 박람회에서 만났죠."
+   "exKo": "작년에 박람회에서 만났죠.",
+   "exWhyKo": "지난 일이라 멧을 써요. 행사 앞에는 앳을 붙여요."
   },
   {
    "en": "insight",
    "ko": "통찰, 식견",
    "ex": "Thanks for sharing your insights.",
-   "exKo": "좋은 생각 나눠 주셔서 감사해요."
+   "exKo": "좋은 생각 나눠 주셔서 감사해요.",
+   "exWhyKo": "땡스 포 다음에 셰어링처럼 잉 형태를 써요. 인사이츠는 통찰이에요."
   },
   {
    "en": "catch up",
    "ko": "근황을 나누다",
    "ex": "Let's catch up over coffee soon.",
-   "exKo": "조만간 커피 마시면서 얘기 나눠요."
+   "exKo": "조만간 커피 마시면서 얘기 나눠요.",
+   "exWhyKo": "캐치 업은 근황을 나눈다는 뜻이에요. 오버 커피는 커피 마시며라는 뜻이에요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "If I were you, I'd visit our Seoul office.",
-    "ko": "제가 당신이라면 서울 사무실에 가 보겠어요."
+    "ko": "제가 당신이라면 서울 사무실에 가 보겠어요.",
+    "whyKo": "사실이 아닌 가정이라 이프 아이 워를 써요. 아이라도 워즈가 아니라 워예요."
    },
    {
     "en": "I wish I had more time here.",
-    "ko": "여기 시간이 더 있으면 좋겠어요."
+    "ko": "여기 시간이 더 있으면 좋겠어요.",
+    "whyKo": "아이 위시 다음엔 과거형을 써요. 현실과 다른 바람이라서예요."
    },
    {
     "en": "If I were in charge, I'd change the schedule.",
-    "ko": "제가 책임자라면 일정을 바꾸겠어요."
+    "ko": "제가 책임자라면 일정을 바꾸겠어요.",
+    "whyKo": "이프 아이 워 다음엔 아이드로 이어요. 그랬다면 했을 거라는 뜻이에요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "It was great talking to you. Let's keep in touch.",
-   "ko": "이야기 즐거웠어요. 계속 연락해요."
+   "ko": "이야기 즐거웠어요. 계속 연락해요.",
+   "whyKo": "토킹 투 유로 대화가 즐거웠다고 해요. 킵 인 터치는 계속 연락하자는 뜻이에요."
   },
   {
    "en": "Mind if I join you?",
-   "ko": "같이 있어도 될까요?"
+   "ko": "같이 있어도 될까요?",
+   "whyKo": "두 유 마인드 이프 아이에서 앞부분을 줄인 말이에요. 파티에서 자연스럽게 써요."
   },
   {
    "en": "What brings you to the event?",
-   "ko": "이 행사엔 어떻게 오셨어요?"
+   "ko": "이 행사엔 어떻게 오셨어요?",
+   "whyKo": "왓 브링스 유는 무엇이 당신을 여기 데려왔나, 즉 어쩐 일로 오셨는지 묻는 말이에요."
   },
   {
    "en": "Here's my card. Let's connect online.",
-   "ko": "제 명함이에요. 온라인으로도 연결해요."
+   "ko": "제 명함이에요. 온라인으로도 연결해요.",
+   "whyKo": "렛츠 커넥트는 온라인에서도 연결하자는 뜻이에요. 명함 건넬 때 함께 써요."
   },
   {
    "en": "I should let you go. Enjoy the rest of the event.",
-   "ko": "이만 보내 드릴게요. 남은 행사 즐기세요."
+   "ko": "이만 보내 드릴게요. 남은 행사 즐기세요.",
+   "whyKo": "아이 슈드 렛 유 고는 상대 시간을 배려하며 대화를 끝내는 세련된 표현이에요."
   }
  ],
  "scene": {

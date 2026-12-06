@@ -5,31 +5,36 @@
    "en": "so far",
    "ko": "지금까지",
    "ex": "So far, I love it here.",
-   "exKo": "지금까지는 여기가 정말 좋아요."
+   "exKo": "지금까지는 여기가 정말 좋아요.",
+   "exWhyKo": "소 파는 지금까지는이라는 뜻이에요. 러브 잇 히얼은 여기가 정말 좋다는 말이에요."
   },
   {
    "en": "must-see",
    "ko": "꼭 봐야 할 것",
    "ex": "What's a must-see in this city?",
-   "exKo": "이 도시에서 꼭 봐야 할 게 뭐예요?"
+   "exKo": "이 도시에서 꼭 봐야 할 게 뭐예요?",
+   "exWhyKo": "머스트 씨는 꼭 봐야 할 곳이에요. 현지인에게 추천을 받을 때 써요."
   },
   {
    "en": "jet lag",
    "ko": "시차 적응 피로",
    "ex": "I still have jet lag.",
-   "exKo": "아직 시차 적응이 안 됐어요."
+   "exKo": "아직 시차 적응이 안 됐어요.",
+   "exWhyKo": "스틸은 아직도라는 뜻이에요. 시차가 아직 남아 있다는 느낌이에요."
   },
   {
    "en": "neighborhood",
    "ko": "동네",
    "ex": "This neighborhood is so lovely.",
-   "exKo": "이 동네 정말 예뻐요."
+   "exKo": "이 동네 정말 예뻐요.",
+   "exWhyKo": "네이버후드는 동네예요. 소 러블리로 정말 예쁘다고 감탄해요."
   },
   {
    "en": "highlight",
    "ko": "가장 좋았던 것",
    "ex": "The highlight was the beach.",
-   "exKo": "제일 좋았던 건 해변이었어요."
+   "exKo": "제일 좋았던 건 해변이었어요.",
+   "exWhyKo": "하이라이트는 가장 좋았던 부분이에요. 과거형 워즈로 여행을 돌아봐요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I've been here for three days.",
-    "ko": "여기 온 지 사흘 됐어요."
+    "ko": "여기 온 지 사흘 됐어요.",
+    "whyKo": "아이브 빈 포 뒤에 기간을 붙이면 지금까지 얼마 동안인지가 돼요. 포는 기간이에요."
    },
    {
     "en": "I've been in Sydney since Monday.",
-    "ko": "월요일부터 시드니에 있었어요."
+    "ko": "월요일부터 시드니에 있었어요.",
+    "whyKo": "신스 뒤에는 시작한 때를 붙여요. 월요일부터 지금까지라는 뜻이에요."
    },
    {
     "en": "I've been traveling for two weeks.",
-    "ko": "2주째 여행 중이에요."
+    "ko": "2주째 여행 중이에요.",
+    "whyKo": "아이브 빈 트래블링은 지금까지 계속 여행 중이라는 뜻이에요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I've been here for three days. I love it.",
-   "ko": "여기 온 지 사흘 됐어요. 정말 좋아요."
+   "ko": "여기 온 지 사흘 됐어요. 정말 좋아요.",
+   "whyKo": "아이브 빈 히얼 포는 와서 지금까지 얼마나 있었는지 말해요. 기간 앞엔 포예요."
   },
   {
    "en": "Are you from around here?",
-   "ko": "이 동네 분이세요?"
+   "ko": "이 동네 분이세요?",
+   "whyKo": "프롬 어라운드 히얼은 이 근처 출신이라는 뜻이에요. 현지인인지 물을 때 써요."
   },
   {
    "en": "How long have you lived here?",
-   "ko": "여기 사신 지 얼마나 됐어요?"
+   "ko": "여기 사신 지 얼마나 됐어요?",
+   "whyKo": "하우 롱 해브 유 리브드는 지금까지 얼마나 살았는지 묻는 현재완료예요."
   },
   {
    "en": "Any tips for a first-timer?",
-   "ko": "처음 온 사람한테 팁 있어요?"
+   "ko": "처음 온 사람한테 팁 있어요?",
+   "whyKo": "애니 팁스 포는 조언 있냐는 가벼운 말이에요. 처음 온 사람은 퍼스트 타이머예요."
   },
   {
    "en": "It was lovely chatting with you.",
-   "ko": "이야기 나눠서 즐거웠어요."
+   "ko": "이야기 나눠서 즐거웠어요.",
+   "whyKo": "헤어질 때는 잇 워즈 러블리로 즐거웠다고 과거형으로 말해요."
   }
  ],
  "scene": {

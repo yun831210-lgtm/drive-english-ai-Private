@@ -5,31 +5,36 @@
    "en": "booking",
    "ko": "예약",
    "ex": "I made a booking online.",
-   "exKo": "온라인으로 예약했어요."
+   "exKo": "온라인으로 예약했어요.",
+   "exWhyKo": "메이드 어 부킹은 예약을 했다는 과거형이에요. 온라인은 앞에 전치사 없이 그대로 붙여요."
   },
   {
    "en": "deposit",
    "ko": "보증금",
    "ex": "There's a small deposit for the room.",
-   "exKo": "방 보증금이 조금 있어요."
+   "exKo": "방 보증금이 조금 있어요.",
+   "exWhyKo": "데어즈는 있다는 뜻으로 새로운 정보를 꺼낼 때 써요. 디파짓은 보증금이에요."
   },
   {
    "en": "key card",
    "ko": "카드 키",
    "ex": "Here's your key card.",
-   "exKo": "카드 키 여기 있어요."
+   "exKo": "카드 키 여기 있어요.",
+   "exWhyKo": "히얼즈 유어는 건네줄 때 쓰는 말이에요. 호텔 키는 보통 키 카드라고 해요."
   },
   {
    "en": "wake-up call",
    "ko": "모닝콜",
    "ex": "Could I have a wake-up call at six?",
-   "exKo": "6시에 모닝콜 해 주실 수 있나요?"
+   "exKo": "6시에 모닝콜 해 주실 수 있나요?",
+   "exWhyKo": "모닝콜은 영어로 웨이크 업 콜이에요. 모닝콜이라고 하면 잘 안 통해요."
   },
   {
    "en": "late checkout",
    "ko": "늦은 체크아웃",
    "ex": "Is a late checkout possible?",
-   "exKo": "체크아웃 늦게 할 수 있나요?"
+   "exKo": "체크아웃 늦게 할 수 있나요?",
+   "exWhyKo": "이즈 파서블로 가능한지 물어요. 늦은 체크아웃은 레이트 체크아웃이에요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I have a reservation under Kim.",
-    "ko": "김으로 예약했어요."
+    "ko": "김으로 예약했어요.",
+    "whyKo": "아이 해브 어 레저베이션 언더 뒤에 이름을 말해요. 이름 앞에 포가 아니라 언더예요."
    },
    {
     "en": "I've booked a room for three nights.",
-    "ko": "3박으로 방을 예약했어요."
+    "ko": "3박으로 방을 예약했어요.",
+    "whyKo": "아이브 북트는 이미 예약해 둔 상태라는 뜻이에요. 기간은 포 뒤에 붙여요."
    },
    {
     "en": "I've already paid online.",
-    "ko": "이미 온라인으로 결제했어요."
+    "ko": "이미 온라인으로 결제했어요.",
+    "whyKo": "아이브 올레디 페이드는 이미 냈다는 걸 강조해요. 올레디는 해브와 동사 사이에 넣어요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I have a reservation under Kim.",
-   "ko": "김으로 예약했어요."
+   "ko": "김으로 예약했어요.",
+   "whyKo": "예약자 이름을 말할 땐 언더를 써요. 이름 아래로 예약됐다는 느낌이에요."
   },
   {
    "en": "What time is breakfast served?",
-   "ko": "조식은 몇 시에 나와요?"
+   "ko": "조식은 몇 시에 나와요?",
+   "whyKo": "서브드는 제공된다는 수동형이에요. 아침 식사가 몇 시에 나오는지 묻는 말이에요."
   },
   {
    "en": "Could I leave my bags here?",
-   "ko": "짐을 여기 맡겨도 될까요?"
+   "ko": "짐을 여기 맡겨도 될까요?",
+   "whyKo": "쿠드 아이 리브는 맡겨도 될까요라는 공손한 부탁이에요. 리브는 두고 간다는 뜻이에요."
   },
   {
    "en": "I'd like to check out, please.",
-   "ko": "체크아웃할게요."
+   "ko": "체크아웃할게요.",
+   "whyKo": "아이드 라이크 투로 공손하게 말해요. 체크아웃할 때 첫마디로 딱이에요."
   },
   {
    "en": "Could I get a receipt, please?",
-   "ko": "영수증 받을 수 있을까요?"
+   "ko": "영수증 받을 수 있을까요?",
+   "whyKo": "영수증은 리시트예요. 쿠드 아이 겟에 플리즈를 붙이면 공손해요."
   }
  ],
  "scene": {

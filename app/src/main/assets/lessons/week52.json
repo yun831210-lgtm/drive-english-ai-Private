@@ -5,31 +5,36 @@
    "en": "headquarters",
    "ko": "본사",
    "ex": "Our headquarters is just outside Seoul.",
-   "exKo": "저희 본사는 서울 바로 외곽에 있어요."
+   "exKo": "저희 본사는 서울 바로 외곽에 있어요.",
+   "exWhyKo": "저스트 아웃사이드는 바로 외곽이라는 뜻이에요. 헤드쿼터스는 이즈로 받아요."
   },
   {
    "en": "feature",
    "ko": "기능",
    "ex": "Let me show you the main feature.",
-   "exKo": "핵심 기능을 보여 드릴게요."
+   "exKo": "핵심 기능을 보여 드릴게요.",
+   "exWhyKo": "렛 미 쇼 유로 보여 드린다는 정중한 제안을 해요. 메인 피처는 핵심 기능이에요."
   },
   {
    "en": "lead time",
    "ko": "납기, 소요 기간",
    "ex": "Our lead time is about three weeks.",
-   "exKo": "저희 납기는 3주 정도예요."
+   "exKo": "저희 납기는 3주 정도예요.",
+   "exWhyKo": "리드 타임은 납기예요. 어바웃으로 대략 기간을 말해요."
   },
   {
    "en": "reschedule",
    "ko": "일정을 다시 잡다",
    "ex": "We may need to reschedule the visit.",
-   "exKo": "방문 일정을 다시 잡아야 할 수도 있어요."
+   "exKo": "방문 일정을 다시 잡아야 할 수도 있어요.",
+   "exWhyKo": "메이 니드 투는 해야 할 수도 있다는 뜻이에요. 확정이 아니라 부드럽게 들려요."
   },
   {
    "en": "industry",
    "ko": "업계",
    "ex": "It's a fast-changing industry.",
-   "exKo": "빠르게 변하는 업계예요."
+   "exKo": "빠르게 변하는 업계예요.",
+   "exWhyKo": "패스트 체인징처럼 두 단어를 이어 형용사로 써요. 빠르게 변하는이라는 뜻이에요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I'm in charge of overseas sales.",
-    "ko": "저는 해외 영업을 맡고 있어요."
+    "ko": "저는 해외 영업을 맡고 있어요.",
+    "whyKo": "인 차지 오브 다음에 업무를 붙여 내가 맡은 일을 말해요."
    },
    {
     "en": "If you order more, we can lower the price.",
-    "ko": "더 주문하시면 가격을 낮춰 드릴 수 있어요."
+    "ko": "더 주문하시면 가격을 낮춰 드릴 수 있어요.",
+    "whyKo": "조건인 이프 절엔 현재형을 써요. 뒤에 위 캔으로 혜택을 제안해요."
    },
    {
     "en": "Would Thursday morning work for you?",
-    "ko": "목요일 오전 괜찮으세요?"
+    "ko": "목요일 오전 괜찮으세요?",
+    "whyKo": "우드 무엇 워크 포 유로 시간을 정중하게 제안해요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "Thank you for coming. Let me show you around.",
-   "ko": "와 주셔서 감사해요. 안내해 드릴게요."
+   "ko": "와 주셔서 감사해요. 안내해 드릴게요.",
+   "whyKo": "감사 인사 다음에 렛 미 쇼 유 어라운드로 안내를 시작해요. 손님맞이 기본이에요."
   },
   {
    "en": "Let me walk you through our proposal.",
-   "ko": "저희 제안을 차근차근 설명해 드릴게요."
+   "ko": "저희 제안을 차근차근 설명해 드릴게요.",
+   "whyKo": "워크 유 쓰루는 차근차근 설명한다는 뜻이에요. 제안 발표에 딱 좋아요."
   },
   {
    "en": "I see your point, but we need to consider the cost.",
-   "ko": "무슨 말씀인지 알지만 비용도 생각해야 해요."
+   "ko": "무슨 말씀인지 알지만 비용도 생각해야 해요.",
+   "whyKo": "먼저 상대 말을 인정하고 벗 다음에 내 걱정을 말해요. 정중한 반대 방식이에요."
   },
   {
    "en": "Is there any flexibility on the price?",
-   "ko": "가격 조정 여지가 있을까요?"
+   "ko": "가격 조정 여지가 있을까요?",
+   "whyKo": "플렉서빌리티는 조정 여지예요. 직접 깎아 달라는 것보다 부드럽게 들려요."
   },
   {
    "en": "It was great working with you. Let's keep in touch.",
-   "ko": "함께 일해서 즐거웠어요. 계속 연락해요."
+   "ko": "함께 일해서 즐거웠어요. 계속 연락해요.",
+   "whyKo": "워킹 위드 유로 함께 일해서 즐거웠다고 해요. 킵 인 터치로 관계를 이어가요."
   }
  ],
  "scene": {

@@ -5,31 +5,36 @@
    "en": "reschedule",
    "ko": "일정을 다시 잡다",
    "ex": "Could we reschedule our meeting?",
-   "exKo": "미팅 일정을 다시 잡을 수 있을까요?"
+   "exKo": "미팅 일정을 다시 잡을 수 있을까요?",
+   "exWhyKo": "쿠드 위로 물으면 정중한 부탁이 돼요. 리스케줄은 일정을 다시 잡는다는 뜻이에요."
   },
   {
    "en": "availability",
    "ko": "가능한 시간",
    "ex": "Could you send me your availability?",
-   "exKo": "가능한 시간을 보내 주실래요?"
+   "exKo": "가능한 시간을 보내 주실래요?",
+   "exWhyKo": "어베일러빌리티는 가능한 시간이라는 뜻이에요. 일정 잡을 때 자주 써요."
   },
   {
    "en": "postpone",
    "ko": "미루다, 연기하다",
    "ex": "We have to postpone the launch.",
-   "exKo": "출시를 미뤄야 해요."
+   "exKo": "출시를 미뤄야 해요.",
+   "exWhyKo": "해브 투는 꼭 해야 한다는 뜻이에요. 포스트폰은 뒤로 미룬다는 뜻이에요."
   },
   {
    "en": "calendar invite",
    "ko": "일정 초대",
    "ex": "I'll send you a calendar invite.",
-   "exKo": "일정 초대 보내 드릴게요."
+   "exKo": "일정 초대 보내 드릴게요.",
+   "exWhyKo": "캘린더 인바이트는 일정 초대라는 뜻이에요. 지금 정한 일이라 아일을 써요."
   },
   {
    "en": "time zone",
    "ko": "시간대",
    "ex": "What time is it in your time zone?",
-   "exKo": "그쪽 시간대로는 몇 시예요?"
+   "exKo": "그쪽 시간대로는 몇 시예요?",
+   "exWhyKo": "시간대를 말할 땐 인 유어 타임 존이라고 해요. 인을 꼭 넣어요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "Would Tuesday afternoon work for you?",
-    "ko": "화요일 오후 괜찮으세요?"
+    "ko": "화요일 오후 괜찮으세요?",
+    "whyKo": "우드로 물으면 캔보다 훨씬 부드러워요. 워크 포 유는 괜찮으세요라는 뜻이에요."
    },
    {
     "en": "Would ten o'clock work better?",
-    "ko": "10시가 더 나으세요?"
+    "ko": "10시가 더 나으세요?",
+    "whyKo": "워크 베터는 더 나은지 묻는 말이에요. 다른 시간을 제안할 때 써요."
    },
    {
     "en": "Could we reschedule to Thursday?",
-    "ko": "목요일로 일정을 바꿀 수 있을까요?"
+    "ko": "목요일로 일정을 바꿀 수 있을까요?",
+    "whyKo": "바꿀 날짜 앞에는 투를 붙여요. 쿠드 위로 정중하게 물어요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "Would Tuesday afternoon work for you?",
-   "ko": "화요일 오후 괜찮으세요?"
+   "ko": "화요일 오후 괜찮으세요?",
+   "whyKo": "우드 무엇 워크 포 유는 이 시간 괜찮으세요라는 정중한 질문이에요. 워크는 괜찮다는 뜻이에요."
   },
   {
    "en": "Let me check my schedule.",
-   "ko": "제 일정 확인해 볼게요."
+   "ko": "제 일정 확인해 볼게요.",
+   "whyKo": "렛 미 체크로 확인해 보겠다고 하면 바로 답하지 않아도 돼요."
   },
   {
    "en": "I'm afraid I'm tied up on Monday.",
-   "ko": "죄송하지만 월요일은 일정이 꽉 찼어요."
+   "ko": "죄송하지만 월요일은 일정이 꽉 찼어요.",
+   "whyKo": "아임 어프레이드는 아쉽지만이라는 정중한 말이에요. 타이드 업은 꽉 묶여 바쁘다는 뜻이에요."
   },
   {
    "en": "Something came up, so I need to reschedule.",
-   "ko": "일이 생겨서 일정을 바꿔야 해요."
+   "ko": "일이 생겨서 일정을 바꿔야 해요.",
+   "whyKo": "섬띵 케임 업은 일이 생겼다는 뜻이에요. 이유를 자세히 말하지 않아도 돼서 편해요."
   },
   {
    "en": "Let's pencil it in for Friday.",
-   "ko": "일단 금요일로 잡아 두죠."
+   "ko": "일단 금요일로 잡아 두죠.",
+   "whyKo": "펜슬 인은 연필로 적듯 일단 잡아 둔다는 뜻이에요. 확정 전에 써요."
   }
  ],
  "scene": {

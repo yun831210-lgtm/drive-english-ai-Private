@@ -1,0 +1,154 @@
+package com.driveenglish.ai.voice
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.media.audiofx.AutomaticGainControl
+import android.media.audiofx.NoiseSuppressor
+import com.driveenglish.ai.data.Progress
+import com.driveenglish.ai.engine.Ears
+import com.openai.client.OpenAIClient
+import com.openai.client.okhttp.OpenAIOkHttpClient
+import com.openai.models.audio.AudioModel
+import com.openai.models.audio.transcriptions.TranscriptionCreateParams
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.coroutines.coroutineContext
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sqrt
+
+/**
+ * 원거리 음성 인식 (AI 음성 인식).
+ *  - 마이크 소리를 직접 녹음하면서 자동 음량 조절·잡음 제거를 켜고, 작게 들어온 목소리는 소프트웨어로 키운다.
+ *  - 주변 소음 크기를 계속 재서 그보다 확실히 큰 소리가 나면 "말 시작", 2초 조용하면 "말 끝"으로 본다.
+ *  - 녹음한 문장을 OpenAI 음성 인식(gpt-4o-mini-transcribe)으로 글자로 바꾼다. 한국식 발음·먼 거리에 강하다.
+ *  - 키가 없거나, 꺼져 있거나, 실패하면 휴대폰 기본 음성 인식(fallback)을 그대로 쓴다.
+ */
+class AiEars(private val context: Context, private val p: Progress, private val fallback: Ears, private val onPartial: (String) -> Unit) : Ears {
+    @Volatile private var stop = false
+    private var clientKey = ""
+    private var client: OpenAIClient? = null
+    @Volatile private var failures = 0
+
+    private fun enabled() = p.sttEngine == "openai" && p.openaiKey.isNotBlank() && failures < 3
+
+    private fun client(): OpenAIClient {
+        if (clientKey != p.openaiKey || client == null) {
+            clientKey = p.openaiKey
+            client = OpenAIOkHttpClient.builder().apiKey(p.openaiKey.trim()).maxRetries(1).timeout(java.time.Duration.ofSeconds(20)).build()
+        }
+        return client!!
+    }
+
+    override suspend fun listen(maxWaitMs: Long): String? = listen(maxWaitMs, "")
+
+    override suspend fun listen(maxWaitMs: Long, expect: String): String? {
+        if (!enabled()) return fallback.listen(maxWaitMs, expect)
+        stop = false
+        val pcm = withContext(Dispatchers.IO) { record(maxWaitMs) } ?: return null   // 마이크 권한 없음
+        if (pcm.isEmpty() || stop) return ""
+        onPartial("…")
+        val text = withContext(Dispatchers.IO) {
+            runCatching {
+                val f = File(context.cacheDir, "utterance.wav")
+                f.writeBytes(wav(boost(pcm)))
+                val params = TranscriptionCreateParams.builder()
+                    .file(f.toPath())
+                    .model(AudioModel.GPT_4O_MINI_TRANSCRIBE)
+                    .prompt("A Korean adult practicing English while driving. Usually English with a Korean accent, sometimes Korean.")
+                    .build()
+                client().audio().transcriptions().create(params).transcription().map { it.text() }.orElse("").trim()
+            }.onFailure { failures++ }.getOrNull()
+        }
+        if (text == null) return fallback.listen(maxWaitMs, expect)   // 인터넷 문제 등: 이번엔 휴대폰 음성 인식으로
+        failures = 0
+        if (text.isNotBlank()) onPartial(text)
+        return text
+    }
+
+    override fun cancel() { stop = true; fallback.cancel() }
+
+    // ---------------- 녹음 + 말 시작/끝 감지 ----------------
+    /** 말한 부분만 잘라서 16kHz 모노 PCM 으로 돌려준다. 말이 없으면 빈 배열, 마이크를 못 쓰면 null. */
+    @SuppressLint("MissingPermission")
+    private suspend fun record(maxWaitMs: Long): ShortArray? {
+        val rate = 16_000
+        val frame = rate / 50   // 20ms
+        val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        val rec = runCatching {
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuf, frame * 20))
+        }.getOrNull() ?: return null
+        if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
+        val agc = if (AutomaticGainControl.isAvailable()) runCatching { AutomaticGainControl.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
+        val ns = if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
+        val out = ShortArrayBuilder()
+        val pre = ArrayDeque<ShortArray>()        // 말 시작 직전 0.4초도 함께 (첫 소리가 잘리지 않게)
+        try {
+            rec.startRecording()
+            val buf = ShortArray(frame)
+            val t0 = System.currentTimeMillis()
+            var floor = -1.0                       // 주변 소음 크기
+            var speechFrames = 0; var talking = false; var quiet = 0; var spokenMs = 0
+            while (coroutineContext.isActive && !stop) {
+                val n = rec.read(buf, 0, frame)
+                if (n <= 0) continue
+                val chunk = buf.copyOf(n)
+                val r = rms(chunk)
+                val now = System.currentTimeMillis() - t0
+                if (floor < 0) floor = r
+                // 조용할 때 천천히 소음 크기를 따라간다 (차 소음, 에어컨)
+                if (!talking || r < floor * 2) floor = if (r < floor) floor * 0.9 + r * 0.1 else floor * 0.995 + r * 0.005
+                val loud = r > max(floor * 2.6, 120.0)
+                if (!talking) {
+                    pre.addLast(chunk); if (pre.size > 20) pre.removeFirst()
+                    speechFrames = if (loud) speechFrames + 1 else max(0, speechFrames - 1)
+                    if (speechFrames >= 6) { talking = true; pre.forEach { out.add(it) }; pre.clear(); quiet = 0 }   // 0.12초 이상 소리 → 말 시작
+                    else if (now > maxWaitMs) break
+                } else {
+                    out.add(chunk); spokenMs += 20
+                    quiet = if (loud) 0 else quiet + 1
+                    if (quiet >= 100 || spokenMs > 30_000) break   // 2초 조용하면 끝, 최대 30초
+                }
+            }
+            if (!talking || spokenMs < 300) return ShortArray(0)
+            return out.build()
+        } finally {
+            runCatching { rec.stop() }; rec.release(); agc?.release(); ns?.release()
+        }
+    }
+
+    private fun rms(a: ShortArray): Double { var s = 0.0; for (v in a) s += v.toDouble() * v; return sqrt(s / max(1, a.size)) }
+
+    /** 멀리서 말해 작게 녹음된 소리를 키운다 (최대 12배, 가장 큰 소리가 꽉 차지 않게). */
+    private fun boost(a: ShortArray): ShortArray {
+        var peak = 1
+        for (v in a) peak = max(peak, abs(v.toInt()))
+        val g = min(12.0, 26000.0 / peak)
+        if (g <= 1.05) return a
+        return ShortArray(a.size) { (a[it] * g).toInt().coerceIn(-32768, 32767).toShort() }
+    }
+
+    private fun wav(pcm: ShortArray, rate: Int = 16_000): ByteArray {
+        val data = ByteBuffer.allocate(pcm.size * 2).order(ByteOrder.LITTLE_ENDIAN).apply { pcm.forEach { putShort(it) } }.array()
+        val h = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+        h.put("RIFF".toByteArray()).putInt(36 + data.size).put("WAVE".toByteArray())
+        h.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(rate).putInt(rate * 2).putShort(2).putShort(16)
+        h.put("data".toByteArray()).putInt(data.size)
+        return ByteArrayOutputStream().apply { write(h.array()); write(data) }.toByteArray()
+    }
+
+    private class ShortArrayBuilder {
+        private var a = ShortArray(16_000 * 4); private var n = 0
+        fun add(c: ShortArray) { if (n + c.size > a.size) a = a.copyOf(max(a.size * 2, n + c.size)); c.copyInto(a, n); n += c.size }
+        fun build() = a.copyOf(n)
+    }
+}

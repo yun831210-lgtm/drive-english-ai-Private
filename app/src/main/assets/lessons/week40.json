@@ -5,31 +5,36 @@
    "en": "overseas",
    "ko": "해외의",
    "ex": "I handle our overseas customers.",
-   "exKo": "저는 해외 고객을 담당해요."
+   "exKo": "저는 해외 고객을 담당해요.",
+   "exWhyKo": "맡은 일을 짧게 말할 땐 아이 핸들 다음에 대상을 붙여요. 처리한다는 느낌이 분명해요."
   },
   {
    "en": "department",
    "ko": "부서",
    "ex": "I work in the marketing department.",
-   "exKo": "저는 마케팅 부서에서 일해요."
+   "exKo": "저는 마케팅 부서에서 일해요.",
+   "exWhyKo": "부서 안에서 일할 때는 워크 인 더 다음에 부서 이름을 써요. 인을 빼먹지 마세요."
   },
   {
    "en": "headquarters",
    "ko": "본사",
    "ex": "Our headquarters is in Seoul.",
-   "exKo": "저희 본사는 서울에 있어요."
+   "exKo": "저희 본사는 서울에 있어요.",
+   "exWhyKo": "본사는 하나의 조직이라 헤드쿼터스 뒤에 이즈를 써요. 끝에 에스가 붙어도 단수 취급해요."
   },
   {
    "en": "report to",
    "ko": "직속 상사로 두다, 보고하다",
    "ex": "I report directly to the sales director.",
-   "exKo": "저는 영업 이사님께 직접 보고해요."
+   "exKo": "저는 영업 이사님께 직접 보고해요.",
+   "exWhyKo": "보고 대상 앞에는 투를 붙여요. 다이렉틀리를 넣으면 바로 위 상사라는 뜻이 돼요."
   },
   {
    "en": "based in",
    "ko": "어디에서 근무하는",
    "ex": "I'm based in our Busan office.",
-   "exKo": "저는 부산 사무소에서 근무해요."
+   "exKo": "저는 부산 사무소에서 근무해요.",
+   "exWhyKo": "근무지를 말할 때 아임 베이스드 인을 쓰면 자연스러워요. 원어민이 아주 자주 써요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I'm in charge of overseas sales.",
-    "ko": "저는 해외 영업을 맡고 있어요."
+    "ko": "저는 해외 영업을 맡고 있어요.",
+    "whyKo": "아임 인 차지 오브는 그 일을 책임지고 맡고 있다는 뜻이에요. 뒤에 업무 이름을 붙여요."
    },
    {
     "en": "I'm responsible for managing our key accounts.",
-    "ko": "저는 주요 거래처 관리를 책임지고 있어요."
+    "ko": "저는 주요 거래처 관리를 책임지고 있어요.",
+    "whyKo": "리스판서블 포 뒤에 동사를 쓸 때는 잉을 붙여요. 매니징처럼요."
    },
    {
     "en": "She's in charge of the new project.",
-    "ko": "그분이 새 프로젝트를 맡고 있어요."
+    "ko": "그분이 새 프로젝트를 맡고 있어요.",
+    "whyKo": "다른 사람이 맡을 때도 똑같이 쉬즈 인 차지 오브로 말하면 돼요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "It's a pleasure to meet you.",
-   "ko": "만나 뵙게 되어 반갑습니다."
+   "ko": "만나 뵙게 되어 반갑습니다.",
+   "whyKo": "나이스 투 밋 유보다 한 단계 격식 있는 인사예요. 비즈니스 첫 만남에 딱 좋아요."
   },
   {
    "en": "Here's my business card.",
-   "ko": "제 명함입니다."
+   "ko": "제 명함입니다.",
+   "whyKo": "무언가를 건넬 때는 히어즈로 시작해요. 이걸 받으세요라는 느낌이 자연스럽게 담겨요."
   },
   {
    "en": "I'm in charge of overseas sales.",
-   "ko": "저는 해외 영업을 맡고 있어요."
+   "ko": "저는 해외 영업을 맡고 있어요.",
+   "whyKo": "맡고 있다고 할 때 인 차지 오브 다음에 업무를 붙여요. 오브를 빼먹지 마세요."
   },
   {
    "en": "I've been with the company for eight years.",
-   "ko": "이 회사에서 8년째 일하고 있어요."
+   "ko": "이 회사에서 8년째 일하고 있어요.",
+   "whyKo": "과거부터 지금까지 이어지니 아이브 빈을 써요. 기간 앞에는 포를 붙여요."
   },
   {
    "en": "I've heard a lot about your company.",
-   "ko": "귀사에 대해 많이 들었어요."
+   "ko": "귀사에 대해 많이 들었어요.",
+   "whyKo": "들어 온 일이 지금까지 이어지니 아이브 허드를 써요. 상대 회사를 칭찬하는 인사말이에요."
   }
  ],
  "scene": {

@@ -5,31 +5,36 @@
    "en": "plan",
    "ko": "계획",
    "ex": "What's your plan?",
-   "exKo": "계획이 뭐예요?"
+   "exKo": "계획이 뭐예요?",
+   "exWhyKo": "계획을 물을 때는 왓츠 유어 플랜이에요. 짧고 자연스러워요."
   },
   {
    "en": "visit",
    "ko": "방문하다, 찾아가다",
    "ex": "I'm going to visit Busan.",
-   "exKo": "부산에 갈 거예요."
+   "exKo": "부산에 갈 거예요.",
+   "exWhyKo": "미리 정한 계획은 아임 고잉 투 다음에 동사를 붙여요. 비지트는 방문한다는 뜻이에요."
   },
   {
    "en": "parents",
    "ko": "부모님",
    "ex": "My parents live in Daegu.",
-   "exKo": "부모님은 대구에 사세요."
+   "exKo": "부모님은 대구에 사세요.",
+   "exWhyKo": "부모님은 여러 명이라 리브에 에스를 붙이지 않아요. 도시 앞에는 인을 써요."
   },
   {
    "en": "next week",
    "ko": "다음 주",
    "ex": "I'm going to be busy next week.",
-   "exKo": "다음 주에는 바쁠 거예요."
+   "exKo": "다음 주에는 바쁠 거예요.",
+   "exWhyKo": "앞으로의 상태도 고잉 투 비로 말해요. 바쁠 거라는 예상을 전해요."
   },
   {
    "en": "tomorrow",
    "ko": "내일",
    "ex": "See you tomorrow.",
-   "exKo": "내일 봐요."
+   "exKo": "내일 봐요.",
+   "exWhyKo": "씨 유 투모로는 내일 보자는 인사예요. 아일을 빼고 짧게 말해요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I'm going to visit my parents this weekend.",
-    "ko": "이번 주말에 부모님 댁에 갈 거예요."
+    "ko": "이번 주말에 부모님 댁에 갈 거예요.",
+    "whyKo": "미리 정한 계획은 아임 고잉 투 다음에 동사를 붙여요. 동사는 원래 모양이에요."
    },
    {
     "en": "Are you going to work tomorrow?",
-    "ko": "내일 출근할 거예요?"
+    "ko": "내일 출근할 거예요?",
+    "whyKo": "질문은 아 유를 앞으로 보내요. 내일 출근은 워크 투모로로 말해요."
    },
    {
     "en": "We're going to eat out.",
-    "ko": "우리는 외식할 거예요."
+    "ko": "우리는 외식할 거예요.",
+    "whyKo": "주어가 위면 위아 고잉 투예요. 외식은 이트 아웃이에요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I'm going to visit my parents this weekend.",
-   "ko": "이번 주말에 부모님을 뵈러 갈 거예요."
+   "ko": "이번 주말에 부모님을 뵈러 갈 거예요.",
+   "whyKo": "정해 둔 계획이라 고잉 투를 써요. 고잉 투 뒤에는 동사 원래 모양이 와요."
   },
   {
    "en": "Any plans for the weekend?",
-   "ko": "주말에 계획 있어요?"
+   "ko": "주말에 계획 있어요?",
+   "whyKo": "애니 플랜즈는 계획 있냐고 가볍게 묻는 말이에요. 앞부분을 빼고 짧게 말해요."
   },
   {
    "en": "Nothing yet.",
-   "ko": "아직 없어요."
+   "ko": "아직 없어요.",
+   "whyKo": "아직 없다는 나띵 옛이에요. 옛은 아직이라는 뜻으로 끝에 와요."
   },
   {
    "en": "That sounds nice.",
-   "ko": "좋겠네요."
+   "ko": "좋겠네요.",
+   "whyKo": "댓 사운즈 나이스는 들어 보니 좋겠다는 맞장구예요. 상대 계획에 반응할 때 써요."
   },
   {
    "en": "Have a good weekend!",
-   "ko": "주말 잘 보내요!"
+   "ko": "주말 잘 보내요!",
+   "whyKo": "헤브 어 굿 위켄드는 금요일 작별 인사예요. 동사로 시작해서 바라는 마음을 전해요."
   }
  ],
  "scene": {

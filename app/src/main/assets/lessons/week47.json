@@ -5,31 +5,36 @@
    "en": "discount",
    "ko": "할인",
    "ex": "We can offer a ten percent discount.",
-   "exKo": "10퍼센트 할인해 드릴 수 있어요."
+   "exKo": "10퍼센트 할인해 드릴 수 있어요.",
+   "exWhyKo": "위 캔 오퍼는 해 드릴 수 있다는 정중한 제안이에요. 할인은 디스카운트예요."
   },
   {
    "en": "unit",
    "ko": "개, 단위",
    "ex": "What's the price per unit?",
-   "exKo": "개당 가격이 얼마예요?"
+   "exKo": "개당 가격이 얼마예요?",
+   "exWhyKo": "퍼 유닛은 개당이라는 뜻이에요. 가격 협상에서 꼭 쓰는 말이에요."
   },
   {
    "en": "payment terms",
    "ko": "결제 조건",
    "ex": "Our payment terms are thirty days.",
-   "exKo": "저희 결제 조건은 30일이에요."
+   "exKo": "저희 결제 조건은 30일이에요.",
+   "exWhyKo": "페이먼트 텀즈는 결제 조건이에요. 텀즈처럼 복수로 써요."
   },
   {
    "en": "bulk order",
    "ko": "대량 주문",
    "ex": "We give better prices on bulk orders.",
-   "exKo": "대량 주문에는 더 좋은 가격을 드려요."
+   "exKo": "대량 주문에는 더 좋은 가격을 드려요.",
+   "exWhyKo": "벌크 오더는 대량 주문이에요. 무엇에 대해서인지는 온으로 이어요."
   },
   {
    "en": "lead time",
    "ko": "납기, 소요 기간",
    "ex": "The lead time is about four weeks.",
-   "exKo": "납기는 4주 정도예요."
+   "exKo": "납기는 4주 정도예요.",
+   "exWhyKo": "리드 타임은 주문부터 납품까지 걸리는 시간이에요. 어바웃으로 대략을 말해요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "If you order five hundred units, we can offer a discount.",
-    "ko": "500개 주문하시면 할인해 드릴 수 있어요."
+    "ko": "500개 주문하시면 할인해 드릴 수 있어요.",
+    "whyKo": "조건을 말하는 이프 절에는 현재형을 써요. 뒤에 위 캔으로 혜택을 말해요."
    },
    {
     "en": "If you pay in advance, we can ship faster.",
-    "ko": "선불로 하시면 더 빨리 보내 드릴 수 있어요."
+    "ko": "선불로 하시면 더 빨리 보내 드릴 수 있어요.",
+    "whyKo": "인 어드밴스는 미리라는 뜻이에요. 이프 유 페이로 조건을 걸어요."
    },
    {
     "en": "If you sign today, we can include free shipping.",
-    "ko": "오늘 계약하시면 무료 배송을 넣어 드릴 수 있어요."
+    "ko": "오늘 계약하시면 무료 배송을 넣어 드릴 수 있어요.",
+    "whyKo": "이프 유 사인 투데이로 조건을 걸고 위 캔으로 혜택을 말해요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "If you order five hundred units, we can offer a discount.",
-   "ko": "500개 주문하시면 할인해 드릴 수 있어요."
+   "ko": "500개 주문하시면 할인해 드릴 수 있어요.",
+   "whyKo": "이프 다음엔 현재형을 써요. 앞으로 일이라도 윌 오더라고 하지 않아요."
   },
   {
    "en": "Is there any flexibility on the price?",
-   "ko": "가격 조정 여지가 있을까요?"
+   "ko": "가격 조정 여지가 있을까요?",
+   "whyKo": "플렉서빌리티는 조정 여지라는 뜻이에요. 깎아 달라고 직접 말하는 것보다 부드러워요."
   },
   {
    "en": "That's the best we can do.",
-   "ko": "그게 저희가 해 드릴 수 있는 최선이에요."
+   "ko": "그게 저희가 해 드릴 수 있는 최선이에요.",
+   "whyKo": "더 베스트 위 캔 두는 이게 최선이라는 단호하지만 정중한 표현이에요."
   },
   {
    "en": "Let's meet in the middle.",
-   "ko": "중간에서 맞추죠."
+   "ko": "중간에서 맞추죠.",
+   "whyKo": "밋 인 더 미들은 중간에서 만나자, 즉 서로 양보하자는 뜻이에요."
   },
   {
    "en": "I'll need to check with my manager.",
-   "ko": "팀장님께 확인해 봐야 해요."
+   "ko": "팀장님께 확인해 봐야 해요.",
+   "whyKo": "아일 니드 투 체크로 바로 결정하지 않고 시간을 벌 수 있어요."
   }
  ],
  "scene": {

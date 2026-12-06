@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,7 +75,10 @@ private val CardShape = RoundedCornerShape(20.dp)
 private val TileShape = RoundedCornerShape(14.dp)
 private val ButtonShape = RoundedCornerShape(16.dp)
 
-enum class Screen { HOME, TRAVEL, BUSINESS, TALK, RECORDS, COACHING, SAVED, SETTINGS, CURRICULUM, TEACHERS }
+enum class Screen { TRAVEL, BUSINESS, TALK, CURRICULUM }
+
+/** 아래 탭 (펼친 폴드에서는 왼쪽 세로 탭). */
+enum class Tab(val label: String, val mark: String) { HOME("홈", "⌂"), LEARN("배우기", "▶"), RECORDS("기록", "▤"), TEACHERS("선생님", "☺"), SETTINGS("설정", "⚙") }
 
 /** res/drawable(-nodpi) 에 이름이 [name] 인 그림이 있으면 그 id, 없으면 0. (선생님 사진 등 선택 이미지용) */
 @Suppress("DiscouragedApi")
@@ -138,7 +142,8 @@ fun DriveEnglishApp(m: AppModel) {
     )
     MaterialTheme(colorScheme = scheme) {
         val state by m.coach.state.collectAsState()
-        var screen by remember { mutableStateOf(Screen.HOME) }
+        var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+        var sub by remember { mutableStateOf<Screen?>(null) }
         var showCoaching by remember { mutableStateOf(false) }
         LaunchedEffect(state.running) { if (!state.running && state.coaching.isNotEmpty()) showCoaching = true }
         // 차에서 앱이 열리면(모드 및 루틴) 5초 뒤 자동 출발. 화면을 누르면 취소.
@@ -160,21 +165,81 @@ fun DriveEnglishApp(m: AppModel) {
             when {
                 state.running -> DriveScreen(m)
                 showCoaching -> { BackHandler { showCoaching = false }; CoachingScreen(state.coaching) { showCoaching = false } }
-                else -> {
-                    BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
-                    when (screen) {
-                        Screen.HOME -> HomeScreen(m) { screen = it }
-                        Screen.TRAVEL -> TopicScreen("해외여행 영어", "AI가 공항·호텔·식당 직원이나 현지인 역할을 맡아요. 약 10분: 표현 → 롤플레이 → 프리토킹.", Content.TRAVEL, { screen = Screen.HOME }) { m.start(Plan.Course("$it (해외여행)")) }
-                        Screen.BUSINESS -> TopicScreen("비즈니스 영어", "정중한 표현과 원어민이 실제로 쓰는 표현을 함께 배워요.", Content.BUSINESS, { screen = Screen.HOME }) { m.start(Plan.Course("$it (비즈니스)")) }
-                        Screen.TALK -> TopicScreen("AI 자유 회화", "주제를 고르면 AI가 외국인 친구처럼 10분 동안 대화해요. 모르면 한국어로 말해도 돼요.", Content.TALK, { screen = Screen.HOME }) { m.start(Plan.Free(it)) }
-                        Screen.RECORDS -> RecordsScreen(m) { screen = Screen.HOME }
-                        Screen.COACHING -> CoachingScreen(m.progress.lastCoaching) { screen = Screen.HOME }
-                        Screen.SAVED -> SavedScreen(m) { screen = Screen.HOME }
-                        Screen.SETTINGS -> SettingsScreen(m) { screen = Screen.HOME }
-                        Screen.CURRICULUM -> CurriculumScreen(m) { screen = Screen.HOME }
-                        Screen.TEACHERS -> TeachersScreen(m) { screen = Screen.HOME }
+                else -> MainTabs(m, tab, { tab = it }, sub, { sub = it })
+            }
+        }
+    }
+}
+
+/** 탭 + (배우기 탭 안의) 하위 화면. 좁은 화면은 아래 탭, 펼친 폴드는 왼쪽 세로 탭. */
+@Composable
+private fun MainTabs(m: AppModel, tab: Tab, setTab: (Tab) -> Unit, sub: Screen?, setSub: (Screen?) -> Unit) {
+    BackHandler(enabled = sub != null || tab != Tab.HOME) { if (sub != null) setSub(null) else setTab(Tab.HOME) }
+    val body = @Composable { mod: Modifier ->
+        Box(mod) {
+            when (tab) {
+                Tab.HOME -> HomeScreen(m) { setTab(it) }
+                Tab.LEARN -> when (sub) {
+                    null -> LearnScreen(m) { setSub(it) }
+                    Screen.TRAVEL -> TopicScreen("해외여행 영어", "AI가 공항·호텔·식당 직원이나 현지인 역할을 맡아요. 약 10분: 표현 → 롤플레이 → 프리토킹.", Content.TRAVEL, { setSub(null) }) { m.start(Plan.Course("$it (해외여행)")) }
+                    Screen.BUSINESS -> TopicScreen("비즈니스 영어", "정중한 표현과 원어민이 실제로 쓰는 표현을 함께 배워요.", Content.BUSINESS, { setSub(null) }) { m.start(Plan.Course("$it (비즈니스)")) }
+                    Screen.TALK -> TopicScreen("AI 자유 회화", "주제를 고르면 AI가 외국인 친구처럼 10분 동안 대화해요. 모르면 한국어로 말해도 돼요.", Content.TALK, { setSub(null) }) { m.start(Plan.Free(it)) }
+                    Screen.CURRICULUM -> CurriculumScreen(m) { setSub(null) }
+                }
+                Tab.RECORDS -> RecordsTabs(m)
+                Tab.TEACHERS -> TeachersScreen(m, null)
+                Tab.SETTINGS -> SettingsScreen(m)
+            }
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxWidth > 700.dp) {
+            Row(Modifier.fillMaxSize()) {
+                NavigationRail(Modifier.fillMaxHeight(), containerColor = MaterialTheme.colorScheme.surface) {
+                    Spacer(Modifier.height(12.dp))
+                    Tab.entries.forEach { t ->
+                        NavigationRailItem(selected = tab == t, onClick = { setSub(null); setTab(t) },
+                            icon = { Text(t.mark, fontSize = 20.sp) }, label = { Text(t.label, fontSize = 13.sp) })
                     }
                 }
+                body(Modifier.weight(1f).fillMaxHeight())
+            }
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                body(Modifier.weight(1f).fillMaxWidth())
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 3.dp) {
+                    Tab.entries.forEach { t ->
+                        NavigationBarItem(selected = tab == t, onClick = { setSub(null); setTab(t) },
+                            icon = { Text(t.mark, fontSize = 20.sp) }, label = { Text(t.label, fontSize = 12.sp, maxLines = 1) })
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** 화면 위쪽 탭 (기록·설정 안의 작은 구역 나누기). */
+@Composable
+private fun TopTabs(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    ScrollableTabRow(selectedTabIndex = selected, edgePadding = 12.dp, containerColor = MaterialTheme.colorScheme.background,
+        modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+        items.forEachIndexed { i, t ->
+            Tab(selected = selected == i, onClick = { onSelect(i) }, modifier = Modifier.heightIn(min = 52.dp),
+                text = { Text(t, fontSize = 15.sp, fontWeight = if (selected == i) FontWeight.Bold else FontWeight.Medium) })
+        }
+    }
+}
+
+@Composable
+private fun RecordsTabs(m: AppModel) {
+    var i by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize()) {
+        TopTabs(listOf("학습 기록", "코칭 정리", "저장한 표현"), i) { i = it }
+        Box(Modifier.weight(1f)) {
+            when (i) {
+                0 -> RecordsScreen(m, null)
+                1 -> CoachingScreen(m.progress.lastCoaching, null)
+                else -> SavedScreen(m, null)
             }
         }
     }
@@ -185,18 +250,18 @@ fun DriveEnglishApp(m: AppModel) {
 /** 화면 틀: (뒤로) + 큰 제목 + 설명 + 내용. 펼친 폴드에서도 너무 넓어지지 않게 가운데 정렬. */
 @Composable
 private fun Page(title: String, onBack: (() -> Unit)?, subtitle: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 1100.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
             if (onBack != null) TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 4.dp)) {
-                Text("← 홈", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text("← 뒤로", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
             Text(title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(top = if (onBack == null) 8.dp else 0.dp, bottom = if (subtitle == null) 12.dp else 4.dp))
             if (subtitle != null) Text(subtitle, fontSize = 15.sp, lineHeight = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
             content()
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(20.dp))
         }
     }
 }
@@ -297,15 +362,15 @@ private fun Hint(text: String, modifier: Modifier = Modifier) {
     Text(text, fontSize = 13.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
 }
 
-// ---------------- 홈 ----------------
+// ---------------- 홈 (한 화면: 인사 + 오늘의 수업 + 출발) ----------------
 @Composable
-fun HomeScreen(m: AppModel, go: (Screen) -> Unit) {
+fun HomeScreen(m: AppModel, go: (Tab) -> Unit) {
     val v by m.version.collectAsState()
     val p = m.progress
     key(v) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wide = maxWidth > 700.dp   // 폴드 펼친 화면
-            Page("DRIVE ENGLISH AI", null) {
+            val wide = maxWidth > 700.dp
+            Page(if (p.nameKo.isNotBlank()) "${com.driveenglish.ai.data.Personal.split(p.nameKo).first.ifBlank { p.nameKo }}님, 안녕하세요" else "DRIVE ENGLISH AI", null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(Sign.copy(alpha = .1f)).padding(start = 6.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)) {
@@ -314,19 +379,44 @@ fun HomeScreen(m: AppModel, go: (Screen) -> Unit) {
                             fontSize = 14.sp, modifier = Modifier.padding(start = 6.dp))
                     }
                     Spacer(Modifier.width(8.dp))
-                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50)).clickable { go(Screen.SETTINGS) }, contentAlignment = Alignment.Center) {
+                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50)).clickable { go(Tab.SETTINGS) }, contentAlignment = Alignment.Center) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp)) {
-                            Box(Modifier.size(8.dp).clip(CircleShape).background(if (m.hasAi) Good else Bad))
-                            Text(if (m.hasAi) (if (p.provider == "openai") "ChatGPT 연결됨" else "Claude 연결됨") else "AI 키 없음 · 설정에서 연결",
-                                color = if (m.hasAi) Good else Bad, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(if (m.hasAi) Good else Warn))
+                            Text(if (m.hasAi) (if (p.provider == "openai") "ChatGPT 연결됨" else "Claude 연결됨") else "내장 수업으로 진행",
+                                color = if (m.hasAi) Good else warnText(), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
                         }
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-                val hero = @Composable { mod: Modifier -> TodayCard(m, mod, wide) }
-                val menu = @Composable { mod: Modifier -> Menu(mod, go, m) }
-                if (wide) Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) { hero(Modifier.weight(1f)); menu(Modifier.weight(1f)) }
-                else { hero(Modifier.fillMaxWidth()); Spacer(Modifier.height(24.dp)); menu(Modifier.fillMaxWidth()) }
+                Spacer(Modifier.height(12.dp))
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    TodayCard(m, Modifier.widthIn(max = 720.dp).fillMaxWidth(), wide)
+                }
+            }
+        }
+    }
+}
+
+// ---------------- 배우기 탭 ----------------
+@Composable
+fun LearnScreen(m: AppModel, open: (Screen) -> Unit) {
+    val items = listOf(
+        MenuItem("단어 공부", "새 단어 + 틀린 표현 복습", "W", Good, 0) { m.start(Plan.Words) },
+        MenuItem("문법 공부", "회화에 쓰는 문법 하나씩", "G", Warn, 0) { m.start(Plan.GrammarOnly) },
+        MenuItem("여행 영어", "공항·호텔·식당 등 상황별", "Tr", Sky, 0) { open(Screen.TRAVEL) },
+        MenuItem("비즈니스 영어", "회의·전화·협상·이메일", "Biz", Slate, 0) { open(Screen.BUSINESS) },
+        MenuItem("AI 자유 회화", "외국인 친구처럼 10분 대화", "AI", Pink, 0) { open(Screen.TALK) },
+        MenuItem("1년 커리큘럼", "52주 260수업 · 지금 ${m.progress.weekNumber()}주차", "52", Sign, 0) { open(Screen.CURRICULUM) },
+    )
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val cols = if (maxWidth > 700.dp) 3 else 2
+        Page("배우기", null, subtitle = "오늘의 수업 말고 따로 연습하고 싶은 것을 골라요.") {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items.chunked(cols).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
+                        row.forEach { MenuTile(it, Modifier.weight(1f).fillMaxHeight()) }
+                        repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
             }
         }
     }
@@ -345,7 +435,7 @@ private fun TodayCard(m: AppModel, modifier: Modifier, wide: Boolean = false) {
         val heroId = drawableId("home_hero")
         if (heroId != 0) {
             Image(painterResource(heroId), contentDescription = null, contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().height(if (wide) 170.dp else 128.dp).clip(RoundedCornerShape(18.dp)))
+                modifier = Modifier.fillMaxWidth().height(if (wide) 150.dp else 110.dp).clip(RoundedCornerShape(18.dp)))
             Spacer(Modifier.height(16.dp))
         }
         val today = p.dayPlan()
@@ -407,39 +497,6 @@ private fun TodayCard(m: AppModel, modifier: Modifier, wide: Boolean = false) {
 }
 
 private data class MenuItem(val title: String, val desc: String, val mark: String, val color: Color, val group: Int, val action: () -> Unit)
-
-@Composable
-private fun Menu(modifier: Modifier, go: (Screen) -> Unit, m: AppModel) {
-    // group: 0 = 배우기, 1 = 복습·기록, 2 = 운전 모드·설정
-    val items = listOf(
-        MenuItem("1년 커리큘럼", "52주 260수업 · 지금 ${m.progress.weekNumber()}주차", "52", Sign, 0) { go(Screen.CURRICULUM) },
-        MenuItem("선생님 소개", "상황별 원어민 선생님 7명", "T", Purple, 0) { go(Screen.TEACHERS) },
-        MenuItem("여행 영어", "공항·호텔·식당 등 12가지 상황", "Tr", Sky, 0) { go(Screen.TRAVEL) },
-        MenuItem("비즈니스 영어", "회의·전화·협상·이메일", "Biz", Slate, 0) { go(Screen.BUSINESS) },
-        MenuItem("AI 자유 회화", "외국인 친구처럼 10분 대화", "AI", Pink, 0) { go(Screen.TALK) },
-        MenuItem("단어 공부", "새 단어 + 틀린 표현 복습", "W", Good, 0) { m.start(Plan.Words) },
-        MenuItem("문법 공부", "회화에 쓰는 문법 하나씩", "G", Warn, 1) { m.start(Plan.GrammarOnly) },
-        MenuItem("나의 학습 기록", "실력 레이더·정답률·약한 표현", "%", Sign, 1) { go(Screen.RECORDS) },
-        MenuItem("코칭 정리", "지난 학습에서 고친 문장", "✓", Good, 1) { go(Screen.COACHING) },
-        MenuItem("저장한 표현", "말로 \"저장\"한 표현 모음", "★", Warn, 1) { go(Screen.SAVED) },
-        MenuItem("운전 모드", "화면 없이 말로만 20분", "▶", Lane, 2) { m.start(Plan.Today) },
-        MenuItem("설정", "AI 연결·레벨·속도·한국어 설명", "≡", Slate, 2) { go(Screen.SETTINGS) },
-    )
-    Column(modifier) {
-        listOf(0 to "배우기", 1 to "복습하고 기록 보기", 2 to "운전 · 설정").forEach { (g, header) ->
-            Text(header, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier.padding(top = if (g == 0) 0.dp else 18.dp, bottom = 10.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items.filter { it.group == g }.chunked(2).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
-                        row.forEach { item -> MenuTile(item, Modifier.weight(1f).fillMaxHeight()) }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable
 private fun MenuTile(item: MenuItem, modifier: Modifier) {
@@ -554,7 +611,7 @@ fun DriveScreen(m: AppModel) {
 
 // ---------------- 코칭 정리 (내 문장 vs 교정 문장) ----------------
 @Composable
-fun CoachingScreen(items: List<CoachItem>, done: () -> Unit) {
+fun CoachingScreen(items: List<CoachItem>, done: (() -> Unit)?) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > 700.dp
         Page("코칭 정리", null, subtitle = "이번 학습에서 말한 문장이에요. 빨간 단어는 고칠 부분, 초록 단어는 바뀐 표현이에요.") {
@@ -574,7 +631,7 @@ fun CoachingScreen(items: List<CoachItem>, done: () -> Unit) {
                 }
             } else items.forEach { CoachCard(it, Modifier.fillMaxWidth()); Spacer(Modifier.height(14.dp)) }
             Spacer(Modifier.height(6.dp))
-            Button(onClick = done, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = ButtonShape) { Text("코칭 완료하기", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+            if (done != null) Button(onClick = done, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = ButtonShape) { Text("코칭 완료하기", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -632,7 +689,7 @@ private fun CoachCard(c: CoachItem, modifier: Modifier = Modifier) {
 
 // ---------------- 기록 + 실력 레이더 ----------------
 @Composable
-fun RecordsScreen(m: AppModel, back: () -> Unit) {
+fun RecordsScreen(m: AppModel, back: (() -> Unit)?) {
     val p = m.progress
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > 700.dp
@@ -773,7 +830,7 @@ private fun Radar(before: List<Int?>?, after: List<Int?>, modifier: Modifier) {
 
 // ---------------- 저장한 표현 ----------------
 @Composable
-fun SavedScreen(m: AppModel, back: () -> Unit) {
+fun SavedScreen(m: AppModel, back: (() -> Unit)?) {
     var tick by remember { mutableIntStateOf(0) }
     Page("저장한 표현", back, subtitle = "학습 중에 \"저장\" 또는 \"save\" 라고 말하면 방금 들은 표현이 여기에 모여요.") {
         key(tick) {
@@ -796,10 +853,15 @@ fun SavedScreen(m: AppModel, back: () -> Unit) {
     }
 }
 
-// ---------------- 설정 ----------------
+// ---------------- 설정 (위쪽 탭으로 구역 나눔, 바꾸면 바로 저장) ----------------
 @Composable
-fun SettingsScreen(m: AppModel, back: () -> Unit) {
+fun SettingsScreen(m: AppModel) {
     val p = m.progress
+    var section by rememberSaveable { mutableIntStateOf(0) }
+    var nameKo by remember { mutableStateOf(p.nameKo) }
+    var nameEn by remember { mutableStateOf(p.nameEn) }
+    var surnameEn by remember { mutableStateOf(p.surnameEn) }
+    var gender by remember { mutableStateOf(p.gender) }
     var provider by remember { mutableStateOf(p.provider) }
     var claudeKey by remember { mutableStateOf(p.claudeKey) }
     var claudeModel by remember { mutableStateOf(p.claudeModel) }
@@ -813,38 +875,66 @@ fun SettingsScreen(m: AppModel, back: () -> Unit) {
     var call by remember { mutableStateOf(p.pauseOnCall) }
     var autoStart by remember { mutableStateOf(p.autoStart) }
     var engine by remember { mutableStateOf(p.voiceEngine) }
+    var stt by remember { mutableStateOf(p.sttEngine) }
     var carMic by remember { mutableStateOf(p.carMic) }
     var gap by remember { mutableFloatStateOf(p.gapMs / 1000f) }
     fun save() {
         if (level != p.level) p.jumpToLevel(level)
+        p.nameKo = nameKo.trim(); p.nameEn = nameEn.trim(); p.surnameEn = surnameEn.trim(); p.gender = gender
         p.provider = provider; p.claudeKey = claudeKey.trim(); p.claudeModel = claudeModel; p.openaiKey = openaiKey.trim(); p.openaiModel = openaiModel.trim()
-        p.voiceEngine = engine; p.autoLevel = auto; p.rate = rate; p.waitSec = wait.toInt(); p.koreanHelp = help; p.pauseOnCall = call; p.autoStart = autoStart
+        p.voiceEngine = engine; p.sttEngine = stt; p.autoLevel = auto; p.rate = rate; p.waitSec = wait.toInt(); p.koreanHelp = help; p.pauseOnCall = call; p.autoStart = autoStart
         p.carMic = carMic; p.gapMs = (gap * 1000).toInt()
         m.touch()
     }
+    // 무엇이든 바꾸면 곧바로 저장 (저장 버튼 없이)
+    LaunchedEffect(nameKo, nameEn, surnameEn, gender, provider, claudeKey, claudeModel, openaiKey, openaiModel, level, auto, help, call, autoStart, engine, stt, carMic) { save() }
     DisposableEffect(Unit) { onDispose { save() } }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val wide = maxWidth > 700.dp
-        Page("설정", { save(); back() }) {
-            val aiGroup = @Composable { mod: Modifier ->
-                Column(mod) {
-                    SectionHeader("AI 선생님")
+    val keyField = @Composable { value: String, label: String, onChange: (String) -> Unit ->
+        OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            shape = TileShape, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+    }
+    val chips = @Composable { options: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit ->
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            options.forEach { (k, t) ->
+                val on = selected == k
+                Box(Modifier.weight(1f).heightIn(min = 52.dp).clip(TileShape)
+                    .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable { onPick(k) }, contentAlignment = Alignment.Center) {
+                    Text(t, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+    val sliderRow = @Composable { label: String, shown: String ->
+        Row(Modifier.padding(top = 6.dp)) { Text(label, fontSize = 15.sp, modifier = Modifier.weight(1f)); Text(shown, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
+    }
+    Column(Modifier.fillMaxSize()) {
+        TopTabs(listOf("내 정보", "AI 연결", "목소리·듣기", "학습"), section) { save(); section = it }
+        Box(Modifier.weight(1f)) {
+            when (section) {
+                0 -> Page("내 정보", null, subtitle = "이름과 성별을 넣으면 수업의 예문·상황극이 내 이름으로 바뀌고, 남자·여자에 맞는 표현으로 연습해요.") {
                     Panel(Modifier.fillMaxWidth()) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            listOf("claude" to "Claude", "openai" to "ChatGPT").forEach { (k, t) ->
-                                val on = provider == k
-                                Box(Modifier.weight(1f).heightIn(min = 52.dp).clip(TileShape)
-                                    .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                                    .clickable { provider = k }, contentAlignment = Alignment.Center) {
-                                    Text(t, fontSize = 17.sp, fontWeight = FontWeight.Bold,
-                                        color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
+                        OutlinedTextField(nameKo, { v ->
+                            nameKo = v
+                            val (_, en, sur) = com.driveenglish.ai.data.Personal.split(v)
+                            nameEn = en; surnameEn = sur
+                        }, label = { Text("내 이름 (예: 김윤호)") }, singleLine = true, shape = TileShape, modifier = Modifier.fillMaxWidth())
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 8.dp)) {
+                            OutlinedTextField(nameEn, { nameEn = it }, label = { Text("영어 이름") }, singleLine = true, shape = TileShape, modifier = Modifier.weight(1f))
+                            OutlinedTextField(surnameEn, { surnameEn = it }, label = { Text("영어 성") }, singleLine = true, shape = TileShape, modifier = Modifier.weight(1f))
                         }
-                        Spacer(Modifier.height(14.dp))
+                        Hint("영어 이름은 자동으로 채워져요. 여권이나 명함에 쓰는 표기가 다르면 고쳐 주세요. 원어민 선생님이 이 이름으로 불러요.", Modifier.padding(top = 6.dp))
+                        Text("성별", fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+                        chips(listOf("m" to "남자", "f" to "여자"), gender) { gender = it }
+                        Hint("상황극에서 Mr. / Ms. 로 부르는 것, my wife / my husband 같은 표현이 성별에 맞게 바뀌어요.", Modifier.padding(top = 8.dp))
+                    }
+                }
+                1 -> Page("AI 연결", null, subtitle = "키가 없어도 1년 내장 수업으로 공부할 수 있어요. 키를 넣으면 매일 새 수업, AI 채점, 자유 대화가 돼요.") {
+                    Panel(Modifier.fillMaxWidth()) {
+                        chips(listOf("claude" to "Claude", "openai" to "ChatGPT"), provider) { provider = it }
+                        Spacer(Modifier.height(8.dp))
                         if (provider == "claude") {
-                            OutlinedTextField(claudeKey, { claudeKey = it }, label = { Text("Claude API 키 (sk-ant-...)") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                                shape = TileShape, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                            keyField(claudeKey, "Claude API 키 (sk-ant-...)") { claudeKey = it }
                             Text("모델", fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp))
                             ClaudeTutor.MODELS.forEach { mdl ->
                                 RadioRow(claudeModel == mdl, { claudeModel = mdl }) {
@@ -856,83 +946,69 @@ fun SettingsScreen(m: AppModel, back: () -> Unit) {
                             }
                             Hint("키 발급: console.anthropic.com → API Keys", Modifier.padding(top = 4.dp))
                         } else {
-                            OutlinedTextField(openaiKey, { openaiKey = it }, label = { Text("OpenAI API 키 (sk-...)") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                                shape = TileShape, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                            keyField(openaiKey, "OpenAI API 키 (sk-...)") { openaiKey = it }
                             OutlinedTextField(openaiModel, { openaiModel = it }, label = { Text("모델 이름") }, singleLine = true, shape = TileShape,
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-                            Hint("키 발급: platform.openai.com → API keys. 모델 이름은 OpenAI에서 쓰는 이름을 그대로 넣어 주세요.", Modifier.padding(top = 6.dp))
+                            Hint("키 발급: platform.openai.com → API keys", Modifier.padding(top = 6.dp))
                         }
                         Hint("키는 이 휴대폰 안에만 저장되고, 선택한 AI 회사로만 전송돼요. 사용한 만큼 그 회사에 요금이 나가요.", Modifier.padding(top = 6.dp))
                     }
-
-                    SectionHeader("음성 엔진 (선생님 목소리)")
+                }
+                2 -> Page("목소리·듣기", null) {
                     Panel(Modifier.fillMaxWidth()) {
+                        Text("선생님 목소리", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         listOf("device" to "휴대폰 기본 음성 (무료)", "openai" to "OpenAI 원어민 음성 (가장 자연스러움, 유료)").forEach { (k, t) ->
                             RadioRow(engine == k, { engine = k }) { Text(t, fontSize = 15.sp) }
                         }
-                        if (engine == "openai") {
-                            if (provider == "claude") OutlinedTextField(openaiKey, { openaiKey = it }, label = { Text("OpenAI API 키 (음성용)") }, singleLine = true,
-                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp), shape = TileShape,
-                                visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
-                            Hint("선생님마다 다른 원어민 목소리와 말투로 읽어 줘요. Claude 로 수업하면서 목소리만 OpenAI 로 쓸 수도 있어요. 같은 문장은 휴대폰에 저장해서 다시 요금이 나가지 않아요. 인터넷이 안 되면 자동으로 기본 음성으로 바뀌어요.",
-                                Modifier.padding(top = 6.dp))
-                        } else Hint("미국·영국·호주 억양 음성이 깔려 있으면 선생님마다 다른 억양으로 들려요. 설정 → 일반 → 글자 읽어주기 → Google 음성 엔진 → 음성 데이터 설치에서 영어(미국/영국/호주)를 받아 두세요.",
-                            Modifier.padding(top = 6.dp))
+                        Text("내 목소리 알아듣기", fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.padding(top = 12.dp))
+                        listOf("device" to "휴대폰 음성 인식 (무료)", "openai" to "AI 음성 인식 · 멀리서도 잘 들림 (OpenAI 키, 유료)").forEach { (k, t) ->
+                            RadioRow(stt == k, { stt = k }) { Text(t, fontSize = 15.sp) }
+                        }
+                        if ((engine == "openai" || stt == "openai")) {
+                            keyField(openaiKey, "OpenAI API 키 (목소리·듣기용)") { openaiKey = it }
+                            Hint(if (stt == "openai") "AI 음성 인식: 휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄여서 보내요. 거치대에 둔 채로 평소 목소리로 말해도 잘 알아들어요. 한 문장에 1원도 안 들어요."
+                                else "선생님마다 다른 원어민 목소리로 읽어 줘요. 같은 문장은 저장해 두고 다시 요금이 나가지 않아요.", Modifier.padding(top = 6.dp))
+                        }
+                        HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                        SwitchRow("차량 마이크로 듣기 (블루투스 핸즈프리, 시험 기능)", carMic) { carMic = it }
+                        Hint("휴대폰 음성 인식을 쓸 때, 대답을 듣는 동안만 운전석 가까이 있는 차 마이크를 써요. 차에 따라 소리가 통화처럼 바뀌거나 잘 안 될 수 있어요.")
                     }
-
-                }
-            }
-            val learnGroup = @Composable { mod: Modifier ->
-                Column(mod) {
-                    SectionHeader("레벨 (1년 과정 시작 위치)")
+                    Spacer(Modifier.height(14.dp))
                     Panel(Modifier.fillMaxWidth()) {
-                        Hint("다른 단계를 고르면 그 단계 첫 주부터 시작해요. 같은 단계면 지금 진도를 그대로 유지해요.", Modifier.padding(bottom = 6.dp))
+                        sliderRow("영어 속도", "${"%.2f".format(rate)}x")
+                        Slider(rate, { rate = it }, onValueChangeFinished = { save() }, valueRange = 0.6f..1.1f)
+                        sliderRow("대답 기다리는 시간", "${wait.toInt()}초")
+                        Slider(wait, { wait = it }, onValueChangeFinished = { save() }, valueRange = 6f..25f)
+                        sliderRow("문장 사이 쉬는 시간", "${"%.1f".format(gap)}초")
+                        Slider(gap, { gap = it }, onValueChangeFinished = { save() }, valueRange = 0.2f..2f)
+                        Hint("목소리가 기계 같으면: 휴대폰 설정 → 일반 → 글자 읽어주기 → 기본 엔진을 Google 음성 인식 및 합성으로 바꾸고 영어 음성 데이터를 설치해 주세요.")
+                    }
+                }
+                else -> Page("학습", null) {
+                    Panel(Modifier.fillMaxWidth()) {
+                        Text("레벨 (1년 과정 시작 위치)", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         Content.LEVELS.forEach { lv ->
                             RadioRow(level == lv.n, { level = lv.n }) {
-                                Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+                                Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
                                     Text("${lv.n}단계 · ${lv.name}", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                                     Hint(lv.desc)
                                 }
-                                LevelBadge(lv.n, 40.dp)
+                                LevelBadge(lv.n, 36.dp)
                             }
                         }
-                        HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                        SwitchRow("실력에 맞춰 진도 자동 조정 (아주 잘하면 다음 주로, 어려워하면 지난주로)", auto) { auto = it }
+                        SwitchRow("실력에 맞춰 진도 자동 조정", auto) { auto = it }
                     }
-
-                    SectionHeader("한국어 설명")
+                    Spacer(Modifier.height(14.dp))
                     Panel(Modifier.fillMaxWidth()) {
+                        Text("한국어 설명", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         KoreanHelp.entries.forEach { h -> RadioRow(help == h, { help = h }) { Text(h.label, fontSize = 15.sp) } }
-                        Hint("항상: AI가 영어로 물어본 뒤 바로 한국어로 뜻을 설명해요.", Modifier.padding(top = 4.dp))
-                    }
-
-                    SectionHeader("소리")
-                    Panel(Modifier.fillMaxWidth()) {
-                        Row { Text("영어 속도", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${"%.2f".format(rate)}x", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
-                        Slider(rate, { rate = it }, valueRange = 0.6f..1.1f)
-                        Row { Text("대답 기다리는 시간", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${wait.toInt()}초", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
-                        Slider(wait, { wait = it }, valueRange = 6f..25f)
-                        Row { Text("문장 사이 쉬는 시간", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${"%.1f".format(gap)}초", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
-                        Slider(gap, { gap = it }, valueRange = 0.2f..2f)
-                        HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                        SwitchRow("차량 마이크로 듣기 (블루투스 핸즈프리, 시험 기능)", carMic) { carMic = it }
-                        Hint("휴대폰이 멀어서 목소리를 잘 못 알아들으면 켜 보세요. 대답을 듣는 동안만 운전석 가까이 있는 차 마이크를 써요. 차에 따라 소리가 통화처럼 바뀌거나 잘 안 될 수 있어요.", Modifier.padding(top = 4.dp))
-                        Hint("목소리가 기계 같으면: 휴대폰 설정 → 일반 → 글자 읽어주기(TTS) → 기본 엔진을 Google 음성 인식 및 합성으로, 영어 음성 데이터 설치. 더 자연스러운 원어민 목소리는 위의 OpenAI 음성을 고르세요.", Modifier.padding(top = 4.dp))
                         HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
                         SwitchRow("전화가 오면 자동 일시정지, 끊으면 다시 시작", call) { call = it }
-                    }
-
-                    SectionHeader("차에 타면 자동으로 켜기")
-                    Panel(Modifier.fillMaxWidth()) {
                         SwitchRow("앱을 열면 5초 뒤 자동으로 출발", autoStart) { autoStart = it }
-                        Hint("설정 → 모드 및 루틴 → 루틴 → + → 조건: 블루투스 기기 연결(내 차) → 실행: 앱 열기(DRIVE ENGLISH AI). 차에 타면 앱이 열리고 5초 뒤 화면을 만지지 않아도 학습이 시작돼요.")
+                        Hint("차에 타면 자동으로 켜기: 휴대폰 설정 → 모드 및 루틴 → 루틴 → + → 조건: 블루투스 기기 연결(내 차) → 실행: 앱 열기(DRIVE ENGLISH AI).")
                     }
                 }
             }
-            if (wide) Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) { aiGroup(Modifier.weight(1f)); learnGroup(Modifier.weight(1f)) }
-            else { aiGroup(Modifier.fillMaxWidth()); learnGroup(Modifier.fillMaxWidth()) }
-            Spacer(Modifier.height(24.dp))
-            Button(onClick = { save(); back() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = ButtonShape) { Text("저장", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -1032,7 +1108,7 @@ fun CurriculumScreen(m: AppModel, back: () -> Unit) {
 
 // ---------------- 선생님 소개 ----------------
 @Composable
-fun TeachersScreen(m: AppModel, back: () -> Unit) {
+fun TeachersScreen(m: AppModel, back: (() -> Unit)?) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val cols = if (maxWidth > 700.dp) 2 else 1
         Page("선생님 소개", back, subtitle = "상황에 맞춰 선생님이 바뀌어요. 한국어 설명은 늘 하나 쌤이 맡고, 영어는 그 상황의 원어민 선생님이 말해요. 누르면 목소리를 들어 볼 수 있어요.") {

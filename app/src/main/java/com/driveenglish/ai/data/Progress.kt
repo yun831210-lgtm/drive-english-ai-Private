@@ -36,6 +36,11 @@ class Progress(private val kv: KeyValue) {
     var autoLevel = true
     var rate = 0.8f                    // 영어 말하기 속도 (초보는 천천히)
     var waitSec = 12                   // 대답 기다리는 시간
+    var nameKo = ""                    // 내 이름 (한글, 예: 김윤호)
+    var nameEn = ""                    // 영어로 부를 이름 (예: Yunho)
+    var surnameEn = ""                 // 영어 성 (예: Kim) — Mr./Ms. 로 부를 때
+    var gender = ""                    // "m" 남자, "f" 여자, "" 미정
+    var sttEngine = "device"           // 음성 인식: "device" (휴대폰) 또는 "openai" (AI 음성 인식, 멀리서도 잘 들림)
     var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
     var gapMs = 700                    // 문장 사이 쉬는 시간 (천천히 진행)
     var koreanHelp = KoreanHelp.ALWAYS
@@ -81,6 +86,8 @@ class Progress(private val kv: KeyValue) {
             rate = o.optDouble("rate", 0.8).toFloat()
             waitSec = o.optInt("waitSec", 12)
             carMic = o.optBoolean("carMic", false)
+            sttEngine = o.optString("sttEngine", "device")
+            nameKo = o.optString("nameKo", ""); nameEn = o.optString("nameEn", ""); surnameEn = o.optString("surnameEn", ""); gender = o.optString("gender", "")
             gapMs = o.optInt("gapMs", 700)
             // 설정 2판: 첫 테스트에서 "진행이 빠르다"는 의견 → 예전 기본값(0.9배속, 8초)을 쓰던 사람은 더 느긋하게
             if (o.optInt("settingsVer", 1) < 2) { if (rate >= 0.9f) rate = 0.8f; if (waitSec <= 8) waitSec = 12 }
@@ -135,7 +142,8 @@ class Progress(private val kv: KeyValue) {
         o.put("provider", provider).put("claudeKey", claudeKey).put("claudeModel", claudeModel)
         o.put("openaiKey", openaiKey).put("openaiModel", openaiModel)
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
-        o.put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 2)
+        o.put("nameKo", nameKo).put("nameEn", nameEn).put("surnameEn", surnameEn).put("gender", gender)
+        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 2)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
         o.put("sec", JSONObject(secByDay as Map<*, *>))

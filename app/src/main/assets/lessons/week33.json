@@ -5,31 +5,36 @@
    "en": "fare",
    "ko": "요금",
    "ex": "How much is the fare?",
-   "exKo": "요금이 얼마예요?"
+   "exKo": "요금이 얼마예요?",
+   "exWhyKo": "페어는 택시나 버스 요금이에요. 하우 머치 이즈로 물어요."
   },
   {
    "en": "meter",
    "ko": "미터기",
    "ex": "Could you turn on the meter?",
-   "exKo": "미터기 좀 켜 주실래요?"
+   "exKo": "미터기 좀 켜 주실래요?",
+   "exWhyKo": "턴 온은 켠다는 뜻이에요. 미터기를 켜 달라고 공손하게 쿠드 유로 부탁해요."
   },
   {
    "en": "rush hour",
    "ko": "출퇴근 혼잡 시간",
    "ex": "Traffic is heavy at rush hour.",
-   "exKo": "출퇴근 시간엔 차가 많이 막혀요."
+   "exKo": "출퇴근 시간엔 차가 많이 막혀요.",
+   "exWhyKo": "트래픽 이즈 헤비는 차가 많이 막힌다는 뜻이에요. 차가 막힐 땐 헤비를 써요."
   },
   {
    "en": "drop off",
    "ko": "내려 주다",
    "ex": "Could you drop me off here?",
-   "exKo": "여기서 내려 주실래요?"
+   "exKo": "여기서 내려 주실래요?",
+   "exWhyKo": "드롭 미 오프는 나를 내려 달라는 뜻이에요. 미를 가운데에 넣어요."
   },
   {
    "en": "toll",
    "ko": "통행료",
    "ex": "Is the toll included?",
-   "exKo": "통행료 포함인가요?"
+   "exKo": "통행료 포함인가요?",
+   "exWhyKo": "톨은 통행료예요. 인클루디드로 요금에 포함됐는지 물어요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "How long does it take to get there?",
-    "ko": "거기까지 얼마나 걸려요?"
+    "ko": "거기까지 얼마나 걸려요?",
+    "whyKo": "시간이 얼마나 걸리는지 물을 땐 잇을 주어로 써요. 하우 롱 더즈 잇 테이크로 외우세요."
    },
    {
     "en": "It takes about twenty minutes.",
-    "ko": "20분쯤 걸려요."
+    "ko": "20분쯤 걸려요.",
+    "whyKo": "대답할 때도 잇 테익스로 해요. 대략은 어바웃을 붙여요."
    },
    {
     "en": "It takes longer at rush hour.",
-    "ko": "출퇴근 시간엔 더 오래 걸려요."
+    "ko": "출퇴근 시간엔 더 오래 걸려요.",
+    "whyKo": "롱거는 더 오래라는 뜻이에요. 앳 러시 아워는 출퇴근 시간에라는 뜻이에요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "How long does it take to get to the airport?",
-   "ko": "공항까지 얼마나 걸려요?"
+   "ko": "공항까지 얼마나 걸려요?",
+   "whyKo": "하우 롱 더즈 잇 테이크 투 뒤에 동사를 붙여 걸리는 시간을 물어요. 잇이 주어예요."
   },
   {
    "en": "Could you take me to this address?",
-   "ko": "이 주소로 가 주실래요?"
+   "ko": "이 주소로 가 주실래요?",
+   "whyKo": "테이크 미 투 뒤에 목적지를 말해요. 주소를 보여 주며 말하면 편해요."
   },
   {
    "en": "About how much will it be?",
-   "ko": "대략 얼마 정도 나올까요?"
+   "ko": "대략 얼마 정도 나올까요?",
+   "whyKo": "어바웃은 대략이라는 뜻이에요. 정확하지 않아도 되니 대충 얼마냐는 느낌이에요."
   },
   {
    "en": "Just here is fine, thanks.",
-   "ko": "여기서 내려 주시면 돼요, 고마워요."
+   "ko": "여기서 내려 주시면 돼요, 고마워요.",
+   "whyKo": "저스트 히얼 이즈 파인은 여기서 내려 주시면 돼요라는 자연스러운 말이에요."
   },
   {
    "en": "Can I pay by card?",
-   "ko": "카드로 계산해도 돼요?"
+   "ko": "카드로 계산해도 돼요?",
+   "whyKo": "카드로 낼 땐 페이 바이 카드라고 해요. 결제 수단 앞에는 바이를 써요."
   }
  ],
  "scene": {

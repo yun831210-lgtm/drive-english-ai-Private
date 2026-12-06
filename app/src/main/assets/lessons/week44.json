@@ -5,31 +5,36 @@
    "en": "mute",
    "ko": "음소거",
    "ex": "I think you're on mute.",
-   "exKo": "음소거 상태이신 것 같아요."
+   "exKo": "음소거 상태이신 것 같아요.",
+   "exWhyKo": "아이 띵크로 시작하면 확인하듯 부드럽게 알려줄 수 있어요. 음소거는 온 뮤트라고 해요."
   },
   {
    "en": "connection",
    "ko": "연결 상태",
    "ex": "The connection is a bit weak today.",
-   "exKo": "오늘 연결 상태가 좀 약해요."
+   "exKo": "오늘 연결 상태가 좀 약해요.",
+   "exWhyKo": "어 빗은 조금이라는 뜻이에요. 위크 앞에 붙여 표현을 부드럽게 해요."
   },
   {
    "en": "share my screen",
    "ko": "화면을 공유하다",
    "ex": "Let me share my screen.",
-   "exKo": "제 화면을 공유할게요."
+   "exKo": "제 화면을 공유할게요.",
+   "exWhyKo": "화면 공유는 셰어 마이 스크린이라고 해요. 렛 미로 제가 할게요라는 느낌을 줘요."
   },
   {
    "en": "lag",
    "ko": "지연",
    "ex": "There's a slight lag on the line.",
-   "exKo": "통화에 약간 지연이 있어요."
+   "exKo": "통화에 약간 지연이 있어요.",
+   "exWhyKo": "데얼즈는 무엇이 있다는 뜻이에요. 슬라이트는 약간이라는 뜻이에요."
   },
   {
    "en": "recap",
    "ko": "요약, 정리",
    "ex": "Let me give you a quick recap.",
-   "exKo": "간단히 정리해 드릴게요."
+   "exKo": "간단히 정리해 드릴게요.",
+   "exWhyKo": "리캡은 요약 정리라는 뜻이에요. 렛 미 기브 유로 해 드릴게요라는 느낌을 줘요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "Could you repeat the last part?",
-    "ko": "마지막 부분 다시 말씀해 주실래요?"
+    "ko": "마지막 부분 다시 말씀해 주실래요?",
+    "whyKo": "쿠드 유는 캔 유보다 더 정중한 부탁이에요. 리피트 다음에 다시 듣고 싶은 부분을 붙여요."
    },
    {
     "en": "Just to confirm, the deadline is Friday.",
-    "ko": "확인차 말씀드리면 마감은 금요일이에요."
+    "ko": "확인차 말씀드리면 마감은 금요일이에요.",
+    "whyKo": "저스트 투 컨펌은 확인차 말씀드리면이라는 뜻이에요. 오해를 막는 좋은 습관이에요."
    },
    {
     "en": "Could you speak a little more slowly?",
-    "ko": "조금만 천천히 말씀해 주실래요?"
+    "ko": "조금만 천천히 말씀해 주실래요?",
+    "whyKo": "모어 슬로울리 앞에 어 리틀을 붙이면 부탁이 더 부드러워져요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "Sorry, you're breaking up. Could you say that again?",
-   "ko": "죄송해요, 소리가 끊겨요. 다시 말씀해 주실래요?"
+   "ko": "죄송해요, 소리가 끊겨요. 다시 말씀해 주실래요?",
+   "whyKo": "소리가 끊길 때 유어 브레이킹 업이라고 해요. 바로 다시 말해 달라고 부탁해요."
   },
   {
    "en": "Can everyone hear me okay?",
-   "ko": "다들 제 말 잘 들리세요?"
+   "ko": "다들 제 말 잘 들리세요?",
+   "whyKo": "하우 아 유가 아니라 캔 에브리원 히어 미로 다들 잘 들리는지 확인해요."
   },
   {
    "en": "You're on mute.",
-   "ko": "음소거 되어 있어요."
+   "ko": "음소거 되어 있어요.",
+   "whyKo": "상대가 음소거 상태일 때 이렇게 짧게 알려줘요. 온 뮤트로 상태를 말해요."
   },
   {
    "en": "Sorry, could you repeat the number?",
-   "ko": "죄송한데 숫자 다시 말씀해 주실래요?"
+   "ko": "죄송한데 숫자 다시 말씀해 주실래요?",
+   "whyKo": "숫자를 놓쳤을 때 쏘리로 시작해서 정중하게 다시 물어요."
   },
   {
    "en": "Thanks, everyone. Let's wrap up here.",
-   "ko": "다들 감사해요. 여기서 마무리하죠."
+   "ko": "다들 감사해요. 여기서 마무리하죠.",
+   "whyKo": "렛츠 랩 업은 마무리하자는 뜻이에요. 회의 끝에 자주 써요."
   }
  ],
  "scene": {

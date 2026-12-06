@@ -5,31 +5,36 @@
    "en": "refund",
    "ko": "환불",
    "ex": "Can I get a refund?",
-   "exKo": "환불받을 수 있을까요?"
+   "exKo": "환불받을 수 있을까요?",
+   "exWhyKo": "환불은 리펀드예요. 캔 아이 겟으로 받을 수 있냐고 물어요."
   },
   {
    "en": "exchange",
    "ko": "교환하다",
    "ex": "Could I exchange this for a medium?",
-   "exKo": "이거 미디엄으로 교환할 수 있을까요?"
+   "exKo": "이거 미디엄으로 교환할 수 있을까요?",
+   "exWhyKo": "익스체인지 디스 포는 이걸 무엇으로 바꾸다는 뜻이에요. 바꿀 것은 포 뒤에 붙여요."
   },
   {
    "en": "receipt",
    "ko": "영수증",
    "ex": "I still have the receipt.",
-   "exKo": "영수증 아직 있어요."
+   "exKo": "영수증 아직 있어요.",
+   "exWhyKo": "스틸은 아직이라는 뜻이에요. 영수증이 아직 있다고 강조할 때 써요."
   },
   {
    "en": "faulty",
    "ko": "결함이 있는",
    "ex": "This zip is faulty.",
-   "exKo": "이 지퍼가 불량이에요."
+   "exKo": "이 지퍼가 불량이에요.",
+   "exWhyKo": "폴티는 결함이 있다는 뜻이에요. 지퍼가 고장 났을 때 이렇게 말해요."
   },
   {
    "en": "store credit",
    "ko": "매장 적립금",
    "ex": "We can give you store credit.",
-   "exKo": "매장 적립금으로 드릴 수 있어요."
+   "exKo": "매장 적립금으로 드릴 수 있어요.",
+   "exWhyKo": "스토어 크레딧은 환불 대신 주는 적립금이에요. 가게에서 자주 듣는 말이에요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "It's too small for me.",
-    "ko": "저한테 너무 작아요."
+    "ko": "저한테 너무 작아요.",
+    "whyKo": "투는 너무라는 뜻으로 불편함을 나타내요. 포 미를 붙이면 나에게는 이라는 뜻이에요."
    },
    {
     "en": "I'd like to return this because it's damaged.",
-    "ko": "손상돼서 반품하고 싶어요."
+    "ko": "손상돼서 반품하고 싶어요.",
+    "whyKo": "비코즈 뒤에 이유를 문장으로 붙여요. 반품 이유를 말할 때 딱이에요."
    },
    {
     "en": "It's too expensive, so I'll leave it.",
-    "ko": "너무 비싸서 안 살게요."
+    "ko": "너무 비싸서 안 살게요.",
+    "whyKo": "투로 이유를 말하고 소로 결과를 이어요. 리브 잇은 안 살게요라는 뜻이에요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I'd like to return this. It's too small.",
-   "ko": "이거 반품하고 싶어요. 너무 작아요."
+   "ko": "이거 반품하고 싶어요. 너무 작아요.",
+   "whyKo": "먼저 리턴하고 싶다고 말한 뒤 이유를 투 스몰로 덧붙여요. 투는 너무라는 뜻이에요."
   },
   {
    "en": "Can I exchange this for a bigger size?",
-   "ko": "더 큰 사이즈로 교환할 수 있어요?"
+   "ko": "더 큰 사이즈로 교환할 수 있어요?",
+   "whyKo": "익스체인지 디스 포 뒤에 원하는 사이즈를 말해요. 더 큰 건 비거예요."
   },
   {
    "en": "Here's my receipt.",
-   "ko": "영수증 여기 있어요."
+   "ko": "영수증 여기 있어요.",
+   "whyKo": "히얼즈 마이로 영수증을 건네요. 교환이나 환불 때 꼭 필요해요."
   },
   {
    "en": "It doesn't fit me.",
-   "ko": "저한테 안 맞아요."
+   "ko": "저한테 안 맞아요.",
+   "whyKo": "핏은 사이즈가 몸에 맞는다는 뜻이에요. 맞지 않을 땐 더즌트 핏이에요."
   },
   {
    "en": "Can I get my money back?",
-   "ko": "돈으로 돌려받을 수 있어요?"
+   "ko": "돈으로 돌려받을 수 있어요?",
+   "whyKo": "겟 마이 머니 백은 돈을 돌려받는다는 쉬운 말이에요. 리펀드와 같은 뜻이에요."
   }
  ],
  "scene": {

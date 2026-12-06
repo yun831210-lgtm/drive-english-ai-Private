@@ -5,31 +5,36 @@
    "en": "leak",
    "ko": "새다",
    "ex": "The tap is leaking.",
-   "exKo": "수도꼭지에서 물이 새요."
+   "exKo": "수도꼭지에서 물이 새요.",
+   "exWhyKo": "수도꼭지는 탭이에요. 이즈 리킹은 지금 새고 있다는 진행형이에요."
   },
   {
    "en": "lost property",
    "ko": "분실물 보관소",
    "ex": "Let's check lost property.",
-   "exKo": "분실물 보관소를 확인해 볼게요."
+   "exKo": "분실물 보관소를 확인해 볼게요.",
+   "exWhyKo": "로스트 프로퍼티는 분실물 센터예요. 렛츠로 같이 가 보자고 해요."
   },
   {
    "en": "replace",
    "ko": "교체하다",
    "ex": "Could you replace the light bulb?",
-   "exKo": "전구 좀 갈아 주실래요?"
+   "exKo": "전구 좀 갈아 주실래요?",
+   "exWhyKo": "리플레이스는 새것으로 바꾼다는 뜻이에요. 전구는 라이트 벌브예요."
   },
   {
    "en": "heating",
    "ko": "난방",
    "ex": "The heating doesn't work.",
-   "exKo": "난방이 안 돼요."
+   "exKo": "난방이 안 돼요.",
+   "exWhyKo": "고장 나서 안 될 땐 더즌트 워크를 써요. 난방은 히팅이에요."
   },
   {
    "en": "noisy",
    "ko": "시끄러운",
    "ex": "My room is very noisy.",
-   "exKo": "제 방이 너무 시끄러워요."
+   "exKo": "제 방이 너무 시끄러워요.",
+   "exWhyKo": "방이 시끄러울 땐 노이지를 써요. 베리를 붙여 정도를 강조해요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "I've lost my room key.",
-    "ko": "방 열쇠를 잃어버렸어요."
+    "ko": "방 열쇠를 잃어버렸어요.",
+    "whyKo": "아이브 로스트는 잃어버려서 지금도 없다는 뜻이에요. 지금 곤란하다는 느낌을 줘요."
    },
    {
     "en": "The shower doesn't work.",
-    "ko": "샤워기가 안 돼요."
+    "ko": "샤워기가 안 돼요.",
+    "whyKo": "기계가 안 될 땐 더즌트 워크를 써요. 샤워기가 주어라 더즌트예요."
    },
    {
     "en": "I left my phone in the taxi.",
-    "ko": "택시에 휴대폰을 두고 내렸어요."
+    "ko": "택시에 휴대폰을 두고 내렸어요.",
+    "whyKo": "레프트는 두고 왔다는 과거형이에요. 택시 안이라 인 더 택시예요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I think I've lost my wallet.",
-   "ko": "지갑을 잃어버린 것 같아요."
+   "ko": "지갑을 잃어버린 것 같아요.",
+   "whyKo": "아이브 로스트는 잃어버려서 지금 없다는 뜻이에요. 아이 띵크로 시작하면 부드러워요."
   },
   {
    "en": "There's a problem with my room.",
-   "ko": "방에 문제가 있어요."
+   "ko": "방에 문제가 있어요.",
+   "whyKo": "데어즈 어 프라블럼 위드로 문제를 꺼내요. 위드 뒤에 대상을 붙여요."
   },
   {
    "en": "The Wi-Fi keeps cutting out.",
-   "ko": "와이파이가 자꾸 끊겨요."
+   "ko": "와이파이가 자꾸 끊겨요.",
+   "whyKo": "킵스 커팅 아웃은 자꾸 끊긴다는 뜻이에요. 킵스 뒤에 잉 동사를 써요."
   },
   {
    "en": "Could you send someone up?",
-   "ko": "사람 좀 올려 보내 주실래요?"
+   "ko": "사람 좀 올려 보내 주실래요?",
+   "whyKo": "센드 썸원 업은 위층으로 사람을 보내 달라는 말이에요. 호텔에서 자주 써요."
   },
   {
    "en": "Could I change rooms, please?",
-   "ko": "방을 바꿀 수 있을까요?"
+   "ko": "방을 바꿀 수 있을까요?",
+   "whyKo": "방을 바꿀 땐 체인지 룸즈라고 복수로 말해요. 방 두 개가 오가니까요."
   }
  ],
  "scene": {

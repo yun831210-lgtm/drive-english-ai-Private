@@ -5,31 +5,36 @@
    "en": "manufacture",
    "ko": "제조하다",
    "ex": "We manufacture brake systems for cars.",
-   "exKo": "저희는 자동차 브레이크 시스템을 만들어요."
+   "exKo": "저희는 자동차 브레이크 시스템을 만들어요.",
+   "exWhyKo": "우리가 직접 만드는 거라 위 매뉴팩처처럼 능동태로 말해요. 제품 이름이 바로 뒤에 와요."
   },
   {
    "en": "founded",
    "ko": "설립된",
    "ex": "The company was founded in 1998.",
-   "exKo": "회사는 1998년에 설립됐어요."
+   "exKo": "회사는 1998년에 설립됐어요.",
+   "exWhyKo": "회사는 누군가가 세운 거라 워즈 파운디드로 수동태를 써요. 연도 앞엔 인을 붙여요."
   },
   {
    "en": "facility",
    "ko": "시설, 공장",
    "ex": "Our main facility is in Ulsan.",
-   "exKo": "저희 주요 공장은 울산에 있어요."
+   "exKo": "저희 주요 공장은 울산에 있어요.",
+   "exWhyKo": "공장은 퍼실리티라고도 해요. 도시 이름 앞에는 인을 붙여요."
   },
   {
    "en": "export",
    "ko": "수출하다",
    "ex": "We export to over thirty countries.",
-   "exKo": "저희는 30개국 넘게 수출해요."
+   "exKo": "저희는 30개국 넘게 수출해요.",
+   "exWhyKo": "수출 대상 앞에는 투를 써요. 오버는 넘게라는 뜻이에요."
   },
   {
    "en": "supplier",
    "ko": "공급업체",
    "ex": "We're a key supplier to major carmakers.",
-   "exKo": "저희는 주요 자동차 회사의 핵심 공급업체예요."
+   "exKo": "저희는 주요 자동차 회사의 핵심 공급업체예요.",
+   "exWhyKo": "누구에게 납품하는지 말할 땐 서플라이어 투를 써요. 키는 핵심이라는 뜻이에요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "Our products are made in Korea.",
-    "ko": "저희 제품은 한국에서 만들어져요."
+    "ko": "저희 제품은 한국에서 만들어져요.",
+    "whyKo": "제품은 만들어지는 대상이라 아 메이드로 수동태를 써요. 장소 앞엔 인을 붙여요."
    },
    {
     "en": "These parts are used in electric cars.",
-    "ko": "이 부품들은 전기차에 쓰여요."
+    "ko": "이 부품들은 전기차에 쓰여요.",
+    "whyKo": "부품이 사용되는 거라 아 유즈드를 써요. 어디에 쓰이는지는 인으로 이어요."
    },
    {
     "en": "We specialize in auto parts.",
-    "ko": "저희는 자동차 부품 전문이에요."
+    "ko": "저희는 자동차 부품 전문이에요.",
+    "whyKo": "스페셜라이즈 인은 능동태로 써요. 위 아 스페셜라이즈라고 하지 않아요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "Our company specializes in auto parts.",
-   "ko": "저희 회사는 자동차 부품 전문이에요."
+   "ko": "저희 회사는 자동차 부품 전문이에요.",
+   "whyKo": "스페셜라이즈 다음엔 꼭 인을 붙여요. 전문 분야를 말하는 기본 틀이에요."
   },
   {
    "en": "Let me tell you a bit about our company.",
-   "ko": "저희 회사를 간단히 소개해 드릴게요."
+   "ko": "저희 회사를 간단히 소개해 드릴게요.",
+   "whyKo": "렛 미 텔 유는 제가 말씀드릴게요라는 정중한 시작이에요. 어 빗을 넣으면 간단히라는 느낌이에요."
   },
   {
    "en": "We have about five hundred employees.",
-   "ko": "직원은 약 오백 명이에요."
+   "ko": "직원은 약 오백 명이에요.",
+   "whyKo": "직원 수는 위 해브로 말해요. 어바웃을 넣으면 대략이라는 뜻이 돼요."
   },
   {
    "en": "Our main customers are in Europe and Asia.",
-   "ko": "주요 고객은 유럽과 아시아에 있어요."
+   "ko": "주요 고객은 유럽과 아시아에 있어요.",
+   "whyKo": "고객이 있는 지역을 말할 땐 아 인 다음에 지역을 붙여요."
   },
   {
    "en": "We're best known for our quality.",
-   "ko": "저희는 품질로 가장 잘 알려져 있어요."
+   "ko": "저희는 품질로 가장 잘 알려져 있어요.",
+   "whyKo": "무엇으로 유명한지 말할 땐 노운 포를 써요. 베스트를 넣으면 가장이라는 뜻이에요."
   }
  ],
  "scene": {

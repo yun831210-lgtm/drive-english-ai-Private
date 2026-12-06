@@ -5,31 +5,36 @@
    "en": "symptom",
    "ko": "증상",
    "ex": "What are your symptoms?",
-   "exKo": "증상이 어떠세요?"
+   "exKo": "증상이 어떠세요?",
+   "exWhyKo": "심텀즈는 증상이에요. 의사가 어디가 아픈지 물을 때 이렇게 말해요."
   },
   {
    "en": "fever",
    "ko": "열",
    "ex": "I've had a fever since last night.",
-   "exKo": "어젯밤부터 열이 나요."
+   "exKo": "어젯밤부터 열이 나요.",
+   "exWhyKo": "아이브 해드 신스는 그때부터 지금까지 계속이라는 뜻이에요. 열은 피버예요."
   },
   {
    "en": "dizzy",
    "ko": "어지러운",
    "ex": "I feel dizzy.",
-   "exKo": "어지러워요."
+   "exKo": "어지러워요.",
+   "exWhyKo": "필 디지는 어지럽다는 뜻이에요. 몸 상태는 아이 필 뒤에 붙여요."
   },
   {
    "en": "prescription",
    "ko": "처방전",
    "ex": "Do you need a prescription for this?",
-   "exKo": "이거 처방전이 필요한가요?"
+   "exKo": "이거 처방전이 필요한가요?",
+   "exWhyKo": "처방전은 프리스크립션이에요. 두 유 니드로 필요한지 물어요."
   },
   {
    "en": "ambulance",
    "ko": "구급차",
    "ex": "Please call an ambulance.",
-   "exKo": "구급차 좀 불러 주세요."
+   "exKo": "구급차 좀 불러 주세요.",
+   "exWhyKo": "급할 땐 플리즈 콜로 바로 부탁해요. 구급차는 앰뷸런스예요."
   }
  ],
  "grammar": {
@@ -38,15 +43,18 @@
   "examples": [
    {
     "en": "Should I go to the hospital?",
-    "ko": "병원에 가야 할까요?"
+    "ko": "병원에 가야 할까요?",
+    "whyKo": "슈드 아이는 제가 해야 할까요라고 조언을 구하는 말이에요. 뒤에 동사를 붙여요."
    },
    {
     "en": "You should rest for a few days.",
-    "ko": "며칠 쉬는 게 좋겠어요."
+    "ko": "며칠 쉬는 게 좋겠어요.",
+    "whyKo": "유 슈드는 하는 게 좋겠다는 부드러운 조언이에요. 머스트보다 훨씬 부드러워요."
    },
    {
     "en": "I need help right away.",
-    "ko": "지금 바로 도움이 필요해요."
+    "ko": "지금 바로 도움이 필요해요.",
+    "whyKo": "롸잇 어웨이는 지금 당장이라는 뜻이에요. 급하다는 걸 분명히 전해요."
    }
   ],
   "prompts": [
@@ -67,23 +75,28 @@
  "expressions": [
   {
    "en": "I need a doctor. Should I go to the hospital?",
-   "ko": "의사가 필요해요. 병원에 가야 할까요?"
+   "ko": "의사가 필요해요. 병원에 가야 할까요?",
+   "whyKo": "먼저 아이 니드 어 닥터로 상황을 말하고 슈드 아이로 어떻게 할지 물어요."
   },
   {
    "en": "Can you call an ambulance?",
-   "ko": "구급차 불러 주실 수 있어요?"
+   "ko": "구급차 불러 주실 수 있어요?",
+   "whyKo": "캔 유 콜로 전화해 달라고 부탁해요. 급할 땐 짧고 분명하게 말해요."
   },
   {
    "en": "I don't feel well.",
-   "ko": "몸이 안 좋아요."
+   "ko": "몸이 안 좋아요.",
+   "whyKo": "아이 돈트 필 웰은 몸이 안 좋다는 가장 기본 표현이에요."
   },
   {
    "en": "It hurts right here.",
-   "ko": "바로 여기가 아파요."
+   "ko": "바로 여기가 아파요.",
+   "whyKo": "잇 허츠는 아프다는 뜻이에요. 롸잇 히얼은 바로 여기라고 위치를 짚어 줘요."
   },
   {
    "en": "How often should I take this?",
-   "ko": "이거 얼마나 자주 먹어야 해요?"
+   "ko": "이거 얼마나 자주 먹어야 해요?",
+   "whyKo": "하우 오픈은 얼마나 자주냐는 뜻이에요. 약을 먹는 횟수를 물을 때 써요."
   }
  ],
  "scene": {
