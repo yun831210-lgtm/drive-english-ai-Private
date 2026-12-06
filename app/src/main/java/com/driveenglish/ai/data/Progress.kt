@@ -34,8 +34,10 @@ class Progress(private val kv: KeyValue) {
     var openaiModel = "gpt-5-mini"
     var level = 1
     var autoLevel = true
-    var rate = 0.9f                    // 영어 말하기 속도
-    var waitSec = 8                    // 대답 기다리는 시간
+    var rate = 0.8f                    // 영어 말하기 속도 (초보는 천천히)
+    var waitSec = 12                   // 대답 기다리는 시간
+    var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
+    var gapMs = 700                    // 문장 사이 쉬는 시간 (천천히 진행)
     var koreanHelp = KoreanHelp.ALWAYS
     var pauseOnCall = true
     var autoStart = true               // 앱을 열면 몇 초 뒤 자동으로 출발
@@ -76,8 +78,12 @@ class Progress(private val kv: KeyValue) {
             openaiModel = o.optString("openaiModel", openaiModel)
             level = o.optInt("level", 1)
             autoLevel = o.optBoolean("autoLevel", true)
-            rate = o.optDouble("rate", 0.9).toFloat()
-            waitSec = o.optInt("waitSec", 8)
+            rate = o.optDouble("rate", 0.8).toFloat()
+            waitSec = o.optInt("waitSec", 12)
+            carMic = o.optBoolean("carMic", false)
+            gapMs = o.optInt("gapMs", 700)
+            // 설정 2판: 첫 테스트에서 "진행이 빠르다"는 의견 → 예전 기본값(0.9배속, 8초)을 쓰던 사람은 더 느긋하게
+            if (o.optInt("settingsVer", 1) < 2) { if (rate >= 0.9f) rate = 0.8f; if (waitSec <= 8) waitSec = 12 }
             koreanHelp = runCatching { KoreanHelp.valueOf(o.optString("koreanHelp")) }.getOrDefault(KoreanHelp.ALWAYS)
             pauseOnCall = o.optBoolean("pauseOnCall", true)
             autoStart = o.optBoolean("autoStart", true)
@@ -129,6 +135,7 @@ class Progress(private val kv: KeyValue) {
         o.put("provider", provider).put("claudeKey", claudeKey).put("claudeModel", claudeModel)
         o.put("openaiKey", openaiKey).put("openaiModel", openaiModel)
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
+        o.put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 2)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
         o.put("sec", JSONObject(secByDay as Map<*, *>))

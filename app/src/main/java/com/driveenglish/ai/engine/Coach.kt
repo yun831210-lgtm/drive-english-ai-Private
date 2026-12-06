@@ -38,6 +38,8 @@ interface Voice {
 /** 듣기 (안드로이드 SpeechRecognizer 가 구현). 말이 없으면 "", 마이크를 못 쓰면 null. */
 interface Ears {
     suspend fun listen(maxWaitMs: Long): String?
+    /** 따라 말하기처럼 기대하는 문장이 있을 때: 인식 후보 여러 개 중 그 문장에 가장 가까운 것을 고른다. */
+    suspend fun listen(maxWaitMs: Long, expect: String): String? = listen(maxWaitMs)
     fun cancel()
 }
 
@@ -178,24 +180,25 @@ class Coach(
         _state.update { it.copy(teacherId = if (lang == Lang.EN) teacher.id else Teachers.HANA.id) }
         // 건너뛰기/다시 버튼이 눌렸으면 남은 말은 생략하고 바로 처리하러 간다
         if (pending == Cmd.SKIP || pending == Cmd.REPEAT) return
-        val r = rate ?: (if (lang == Lang.EN) p.rate else 1.0f)
+        val r = rate ?: (if (lang == Lang.EN) p.rate else 0.95f)
         val who = if (lang == Lang.EN) teacher else Teachers.HANA
         voice.say(text, lang, r, who)
         if (paused.value) { gate(); if (pending == null) voice.say(text, lang, r, who) }   // 멈췄던 문장은 다시 들려준다
         gate()
+        if (pending == null) delay(p.gapMs.toLong())   // 문장 사이에 숨 돌릴 틈 (너무 빠르지 않게)
     }
 
     private suspend fun ko(text: String) = say(text, Lang.KO)
     private suspend fun en(text: String, rate: Float? = null) = say(text, Lang.EN, rate)
 
     /** 듣기. 음성 명령이면 pending 에 넣고 "" 를 돌려준다. 마이크가 없으면 null. */
-    private suspend fun listen(maxMs: Long = p.waitSec * 1000L): String? {
+    private suspend fun listen(maxMs: Long = p.waitSec * 1000L, expect: String = ""): String? {
         gate()
         if (pending != null) return ""          // 이미 눌린 버튼 명령부터 처리
-        delay(250)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게
+        delay(500)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게
         voice.beep()
         _state.update { it.copy(status = Status.LISTENING, heard = "") }
-        val said = ears.listen(maxMs)
+        val said = if (expect.isBlank()) ears.listen(maxMs) else ears.listen(maxMs, expect)
         if (pending == Cmd.STOP) throw Stop()
         if (paused.value) { gate(); if (pending == null) pending = Cmd.REPEAT; return "" }   // 멈춤은 틀린 걸로 치지 않고 다시 묻기
         if (said == null) {
@@ -237,13 +240,33 @@ class Coach(
     private val wantKorean get() = p.koreanHelp == KoreanHelp.ALWAYS || (p.koreanHelp == KoreanHelp.SMART && p.level <= 2)
 
     // ---------------- 유사도 (따라 말하기 채점) ----------------
-    private fun toks(s: String) = s.lowercase().replace('’', '\'').replace(Regex("[^a-z0-9' ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }
+    /** 단어로 나누기. I'm / I am 처럼 줄임말은 풀어서 비교한다 (음성 인식이 어느 쪽으로 적을지 모르므로). */
+    private fun toks(s: String) = s.lowercase().replace('’', '\'')
+        .replace("won't", "will not").replace("can't", "can not").replace("cannot", "can not").replace("n't", " not")
+        .replace("'m", " am").replace("'re", " are").replace("'ll", " will").replace("'ve", " have").replace("'d", " would")
+        .replace(Regex("[^a-z0-9 ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }
+
+    /** 발음 때문에 한두 글자 다르게 인식된 단어도 맞은 걸로 본다 (coffee/copy 는 아니지만 coffee/coffees, bought/boat 정도). */
+    private fun near(a: String, b: String): Boolean {
+        if (a == b) return true
+        val n = minOf(a.length, b.length)
+        if (n < 4) return false
+        val d = edit(a, b)
+        return d <= 1 || (n >= 7 && d <= 2)
+    }
+    private fun edit(a: String, b: String): Int {
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1); cur[0] = i
+            for (j in 1..b.length) cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+            prev = cur
+        }
+        return prev[b.length]
+    }
+    /** target 단어 중 said 에서 찾은 비율 (조금 다르게 인식된 단어도 인정). */
     private fun sim(a: String, b: String): Double {
         val bb = toks(b); if (bb.isEmpty()) return 0.0
-        val pool = toks(a).groupingBy { it }.eachCount().toMutableMap()
-        var hit = 0
-        for (t in bb) { val n = pool[t] ?: 0; if (n > 0) { hit++; pool[t] = n - 1 } }
-        return hit.toDouble() / bb.size
+        return (bb.size - missing(a, b).size).toDouble() / bb.size
     }
 
     // ---------------- AI ----------------
@@ -298,8 +321,13 @@ Return JSON exactly in this shape:
     // ---------------- 학습 단계 ----------------
     /** 정답 문장 중 사용자가 말하지 않은 단어들 (발음/누락 피드백용). */
     private fun missing(said: String, target: String): List<String> {
-        val pool = toks(said).groupingBy { it }.eachCount().toMutableMap()
-        return toks(target).filter { t -> val n = pool[t] ?: 0; if (n > 0) { pool[t] = n - 1; false } else true }
+        val pool = toks(said).toMutableList()
+        val miss = mutableListOf<String>()
+        for (t in toks(target)) {
+            val i = pool.indexOf(t).takeIf { it >= 0 } ?: pool.indexOfFirst { near(it, t) }
+            if (i >= 0) pool.removeAt(i) else miss += t
+        }
+        return miss
     }
 
     private fun record(item: com.driveenglish.ai.data.CoachItem) {
@@ -311,23 +339,24 @@ Return JSON exactly in this shape:
         var tries = 0
         var rounds = 0
         while (tries < 2 && rounds++ < 6) {
-            say("Repeat after me.", Lang.EN, 1f, en = enText, ko = koText)
+            say("Repeat after me.", Lang.EN, 0.9f, en = enText, ko = koText)
             en(enText)
-            val said = listen() ?: run { en(enText, (p.rate + 0.15f).coerceAtMost(1.1f)); return }
+            // 따라 말하기는 문장이 길수록 더 오래 기다린다 (단어당 0.7초 더)
+            val said = listen(p.waitSec * 1000L + toks(enText).size * 700L, expect = enText) ?: run { en(enText, (p.rate + 0.15f).coerceAtMost(1.1f)); return }
             val pc = pending
             if (pc != null) { if (handle(pc)) continue else return }
-            if (said.isBlank()) { tries++; if (tries < 2) ko("잘 안 들렸어요. 한 번 더 따라 해 보세요."); continue }
+            if (said.isBlank()) { tries++; if (tries < 2) ko("잘 안 들렸어요. 조금 더 크게, 천천히 따라 해 보세요."); continue }
             val s = sim(said, enText)
             val score = (s * 100).toInt()
             p.pron += score; p.addSkill(0, score)
-            if (s >= 0.95) { en("Perfect!", 1f); return }
+            if (s >= 0.95) { en(listOf("Perfect!", "Great!", "Very good!").random(), 1f); return }
             val miss = missing(said, enText)
             if (s >= 0.7 && miss.size <= 1) {
                 if (miss.isEmpty()) { en("Good!", 1f); return }
                 _state.update { it.copy(fix = "‘${miss[0]}’ 부분이 잘 안 들렸어요") }
                 say("좋아요! ${miss[0]} 부분이 잘 안 들렸어요. 그 부분만 다시 말해 볼까요?", Lang.KO)
                 en(miss[0], p.rate - 0.15f)
-                val again = listen() ?: return
+                val again = listen(expect = miss[0]) ?: return
                 pending = null
                 if (sim(again, miss[0]) >= 1.0) en("Perfect!", 1f) else { en(miss[0], p.rate - 0.2f); en("Good. Let's keep going.", 1f) }
                 return
@@ -447,30 +476,58 @@ Return JSON:
         else Grade(local >= 0.6, if (local >= 0.6) "" else model, "", if (local >= 0.6) "Good job!" else "", "", "", null, null, null)
     }
 
+    /**
+     * 단어 먼저: 오늘 단어를 하나씩 천천히 → 뜻 → 단어만 따라 말하기 → 예문 → 예문 따라 말하기.
+     * 다 배우면 한국어 뜻을 듣고 영어 단어를 말하는 확인 퀴즈. 단어는 시간이 다 돼도 끝까지 한다.
+     */
     private suspend fun segWords(l: Lesson) {
-        ko("오늘의 단어입니다.")
+        val slow = (p.rate - 0.15f).coerceAtLeast(0.6f)
         val due = p.dueReviews(3)
         if (due.isNotEmpty()) {
             ko("먼저 지난번에 어려웠던 표현을 복습해요.")
             for (r in due) {
                 if (timeUp()) break
                 say(r.ko, Lang.KO, en = "?", ko = r.ko); ko("영어로 말해 보세요.")
-                val said = listen()
+                val said = listen(expect = r.en)
                 val rc = pending
                 if (rc != null) { if (rc == Cmd.SKIP) { pending = null; continue } else handle(rc) }
                 if (said != null && said.isNotBlank() && sim(said, r.en) >= 0.65) { p.passReview(r); en("Great!", 1f) }
-                else { say(r.en, Lang.EN, en = r.en, ko = r.ko); en(r.en, p.rate - 0.1f); if (said != null) listen() }
+                else { say(r.en, Lang.EN, en = r.en, ko = r.ko); en(r.en, slow); if (said != null) listen(expect = r.en) }
                 pending = null
             }
         }
-        for (w in l.words) {
-            if (timeUp()) break
-            say(w.en, Lang.EN, p.rate - 0.1f, en = w.en, ko = w.ko)
+        if (l.words.isEmpty()) return
+        ko("오늘의 단어 ${l.words.size}개를 먼저 익혀 볼게요. 단어를 천천히 들려드릴게요. 삐 소리가 나면 따라 말해 보세요.")
+        for ((i, w) in l.words.withIndex()) {
+            ko("${i + 1}번째 단어.")
+            say(w.en, Lang.EN, slow, en = w.en, ko = w.ko)
             ko(w.ko)
-            say(w.ex, Lang.EN, en = w.ex, ko = w.exKo)
-            ko(w.exKo)
-            repeatDrill(w.ex, w.exKo)
+            repeatDrill(w.en, w.ko)
+            if (pending == Cmd.STOP) throw Stop()
+            if (w.ex.isNotBlank()) {
+                ko("예문으로 들어 볼게요.")
+                say(w.ex, Lang.EN, slow, en = w.ex, ko = w.exKo)
+                ko(w.exKo)
+                repeatDrill(w.ex, w.exKo)
+            }
             p.words.putIfAbsent(w.en, w.ko); p.save()
+        }
+        // 확인 퀴즈: 뜻 → 영어 단어
+        ko("잘했어요. 방금 배운 단어를 확인해 볼게요. 한국어 뜻을 듣고 영어 단어를 말해 보세요.")
+        for (w in l.words) {
+            say(w.ko, Lang.KO, en = "?", ko = w.ko)
+            val said = listen(expect = w.en)
+            val rc = pending
+            if (rc != null) { pending = null; if (rc == Cmd.STOP) throw Stop(); if (rc == Cmd.PAUSE) handle(rc) }
+            if (said == null) { say(w.en, Lang.EN, slow, en = w.en, ko = w.ko); continue }
+            if (said.isNotBlank() && sim(said, w.en) >= 0.5) { en("Right! ${w.en}.", 1f); p.addSkill(1, 100) }
+            else {
+                p.addSkill(1, 40)
+                ko("정답은")
+                say(w.en, Lang.EN, slow, en = w.en, ko = w.ko)
+                en(w.en, slow)
+                p.addReview(w.en, w.ko)
+            }
         }
     }
 

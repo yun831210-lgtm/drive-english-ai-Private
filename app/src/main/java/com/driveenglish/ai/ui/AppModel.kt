@@ -37,7 +37,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     val voice = TeacherVoice(app, AndroidVoice(app), progress)
     val partial = MutableStateFlow("")
-    val ears = AndroidEars(app) { partial.value = it }
+    val ears = AndroidEars(app, { progress.carMic }) { partial.value = it }
 
     private var cachedKey = ""
     private var cachedTutor: Tutor? = null

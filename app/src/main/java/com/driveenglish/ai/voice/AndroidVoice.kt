@@ -22,7 +22,8 @@ import kotlin.coroutines.resume
 
 /**
  * 안드로이드 TextToSpeech 로 영어/한국어를 말한다. 차량 블루투스에서 음악처럼 나오도록 USAGE_MEDIA 로 재생.
- * 가능하면 네트워크(고품질) 음성을 고른다. 삼성 기기는 설정 > 일반 > 글자 읽어주기 에서 Google 음성 엔진을 권장.
+ * 삼성 기본 음성 엔진은 영어가 기계음처럼 들려서, Google 음성 엔진이 설치돼 있으면 그것을 쓴다 (없으면 기본 엔진).
+ * 높낮이를 인위로 바꾸면 로봇처럼 들리므로 높낮이는 그대로 두고, 선생님마다 다른 음성을 배정해서 구분한다.
  */
 class AndroidVoice(context: Context) : Voice {
     private val ready = CompletableDeferred<Boolean>()
@@ -33,9 +34,9 @@ class AndroidVoice(context: Context) : Voice {
     private var koVoice: TtsVoice? = null
     private val tone = runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 70) }.getOrNull()
 
-    private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
+    private val tts: TextToSpeech = TextToSpeech(context.applicationContext, { status ->
         ready.complete(status == TextToSpeech.SUCCESS)
-    }
+    }, if (installed(context, GOOGLE_TTS)) GOOGLE_TTS else null)
 
     init {
         tts.setAudioAttributes(
@@ -60,7 +61,8 @@ class AndroidVoice(context: Context) : Voice {
         picked = true
         fun list(lang: String, country: String) = all
             .filter { it.locale.language == lang && (country.isEmpty() || it.locale.country == country) }
-            .sortedWith(compareByDescending<TtsVoice> { it.quality }.thenBy { it.latency }.thenBy { it.name })
+            .filter { !it.name.contains("legacy", true) }
+            .sortedWith(compareByDescending<TtsVoice> { it.quality }.thenBy { it.isNetworkConnectionRequired }.thenBy { it.latency }.thenBy { it.name })
         val us = list("en", "US").ifEmpty { list("en", "") }
         enVoices["US"] = us
         enVoices["GB"] = list("en", "GB").ifEmpty { us }
@@ -87,7 +89,8 @@ class AndroidVoice(context: Context) : Voice {
             val v = if (lang == Lang.EN) voiceFor(who) else koVoice
             if (v != null) tts.setVoice(v)
             else tts.setLanguage(if (lang == Lang.KO) Locale.KOREA else when (who.accent) { "GB" -> Locale.UK; "AU" -> Locale("en", "AU"); else -> Locale.US })
-            tts.setPitch(who.pitch)
+            // 높낮이는 아주 조금만 (많이 바꾸면 기계음처럼 들림)
+            tts.setPitch(1f + (who.pitch - 1f) * 0.25f)
             tts.setSpeechRate(rate.coerceIn(0.5f, 1.5f))
             if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id)
         }
@@ -104,4 +107,9 @@ class AndroidVoice(context: Context) : Voice {
     }
 
     fun shutdown() { stop(); tts.shutdown(); tone?.release() }
+
+    companion object {
+        const val GOOGLE_TTS = "com.google.android.tts"
+        fun installed(c: Context, pkg: String) = runCatching { c.packageManager.getPackageInfo(pkg, 0); true }.getOrDefault(false)
+    }
 }

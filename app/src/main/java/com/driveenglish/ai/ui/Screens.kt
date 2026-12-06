@@ -813,10 +813,13 @@ fun SettingsScreen(m: AppModel, back: () -> Unit) {
     var call by remember { mutableStateOf(p.pauseOnCall) }
     var autoStart by remember { mutableStateOf(p.autoStart) }
     var engine by remember { mutableStateOf(p.voiceEngine) }
+    var carMic by remember { mutableStateOf(p.carMic) }
+    var gap by remember { mutableFloatStateOf(p.gapMs / 1000f) }
     fun save() {
         if (level != p.level) p.jumpToLevel(level)
         p.provider = provider; p.claudeKey = claudeKey.trim(); p.claudeModel = claudeModel; p.openaiKey = openaiKey.trim(); p.openaiModel = openaiModel.trim()
         p.voiceEngine = engine; p.autoLevel = auto; p.rate = rate; p.waitSec = wait.toInt(); p.koreanHelp = help; p.pauseOnCall = call; p.autoStart = autoStart
+        p.carMic = carMic; p.gapMs = (gap * 1000).toInt()
         m.touch()
     }
     DisposableEffect(Unit) { onDispose { save() } }
@@ -908,7 +911,13 @@ fun SettingsScreen(m: AppModel, back: () -> Unit) {
                         Row { Text("영어 속도", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${"%.2f".format(rate)}x", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
                         Slider(rate, { rate = it }, valueRange = 0.6f..1.1f)
                         Row { Text("대답 기다리는 시간", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${wait.toInt()}초", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
-                        Slider(wait, { wait = it }, valueRange = 4f..15f)
+                        Slider(wait, { wait = it }, valueRange = 6f..25f)
+                        Row { Text("문장 사이 쉬는 시간", fontSize = 15.sp, modifier = Modifier.weight(1f)); Text("${"%.1f".format(gap)}초", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
+                        Slider(gap, { gap = it }, valueRange = 0.2f..2f)
+                        HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                        SwitchRow("차량 마이크로 듣기 (블루투스 핸즈프리, 시험 기능)", carMic) { carMic = it }
+                        Hint("휴대폰이 멀어서 목소리를 잘 못 알아들으면 켜 보세요. 대답을 듣는 동안만 운전석 가까이 있는 차 마이크를 써요. 차에 따라 소리가 통화처럼 바뀌거나 잘 안 될 수 있어요.", Modifier.padding(top = 4.dp))
+                        Hint("목소리가 기계 같으면: 휴대폰 설정 → 일반 → 글자 읽어주기(TTS) → 기본 엔진을 Google 음성 인식 및 합성으로, 영어 음성 데이터 설치. 더 자연스러운 원어민 목소리는 위의 OpenAI 음성을 고르세요.", Modifier.padding(top = 4.dp))
                         HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
                         SwitchRow("전화가 오면 자동 일시정지, 끊으면 다시 시작", call) { call = it }
                     }

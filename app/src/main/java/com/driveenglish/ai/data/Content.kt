@@ -19,7 +19,7 @@ object Content {
 
     /** 하루 20분: 단어 3, 문법 3, 표현 4, 상황 회화 5, 프리토킹 5. */
     data class Seg(val key: String, val name: String, val minutes: Int)
-    val SEGMENTS = listOf(Seg("w", "오늘의 단어", 3), Seg("g", "핵심 문법", 3), Seg("e", "실전 표현", 4), Seg("c", "상황 회화", 5), Seg("f", "AI 프리토킹", 5))
+    val SEGMENTS = listOf(Seg("w", "오늘의 단어", 6), Seg("g", "핵심 문법", 3), Seg("e", "실전 표현", 3), Seg("c", "상황 회화", 5), Seg("f", "AI 프리토킹", 3))
 
     private fun w(en: String, ko: String, ex: String, exKo: String) = Word(en, ko, ex, exKo)
     private fun l(en: String, ko: String) = Line(en, ko)
