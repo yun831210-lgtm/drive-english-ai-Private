@@ -39,12 +39,12 @@ class AiEars(private val context: Context, private val p: Progress, private val 
     private var client: OpenAIClient? = null
     @Volatile private var failures = 0
 
-    private fun enabled() = p.sttEngine == "openai" && p.openaiKey.isNotBlank() && failures < 3
+    private fun enabled() = p.sttEngine == "openai" && p.openaiKeyEff().isNotBlank() && failures < 3
 
     private fun client(): OpenAIClient {
-        if (clientKey != p.openaiKey || client == null) {
-            clientKey = p.openaiKey
-            client = OpenAIOkHttpClient.builder().apiKey(p.openaiKey.trim()).maxRetries(1).timeout(java.time.Duration.ofSeconds(20)).build()
+        if (clientKey != p.openaiKeyEff() || client == null) {
+            clientKey = p.openaiKeyEff()
+            client = OpenAIOkHttpClient.builder().apiKey(p.openaiKeyEff().trim()).maxRetries(1).timeout(java.time.Duration.ofSeconds(20)).build()
         }
         return client!!
     }

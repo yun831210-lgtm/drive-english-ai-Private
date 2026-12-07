@@ -13,6 +13,8 @@ import com.driveenglish.ai.data.Progress
 import com.driveenglish.ai.data.extractJson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -32,8 +34,27 @@ enum class Lang { EN, KO }
 interface Voice {
     suspend fun say(text: String, lang: Lang, rate: Float, who: Teacher)
     suspend fun beep()
+    /** 맞힘(띵동) / 틀림(낮은 소리) 효과음. */
+    suspend fun chime(good: Boolean) {}
     fun stop()
 }
+
+/** "10분", "삼십 분", "한 시간", "twenty minutes" → 분. 못 알아들으면 null. */
+fun parseMinutes(raw: String): Int? {
+    val s = raw.lowercase().replace(" ", "")
+    listOf("두시간" to 120, "2시간" to 120, "한시간반" to 90, "1시간반" to 90, "한시간" to 60, "1시간" to 60, "반시간" to 30,
+        "twohours" to 120, "anhourandahalf" to 90, "onehourandahalf" to 90, "halfanhour" to 30, "anhour" to 60, "onehour" to 60, "hour" to 60)
+        .firstOrNull { it.first in s }?.let { return it.second }
+    Regex("(\\d+)(시간|hours?)").find(s)?.let { return (it.groupValues[1].toInt() * 60).coerceIn(5, 180) }
+    Regex("(\\d+)").find(s)?.let { return it.groupValues[1].toInt().coerceIn(3, 180) }
+    listOf("육십" to 60, "오십" to 50, "사십" to 40, "삼십오" to 35, "삼십" to 30, "이십오" to 25, "이십" to 20, "십오" to 15, "십" to 10, "오분" to 5,
+        "마흔" to 40, "서른" to 30, "스무" to 20, "스물" to 20, "열다섯" to 15, "열" to 10, "다섯" to 5,
+        "sixty" to 60, "fifty" to 50, "forty" to 40, "thirty" to 30, "twenty" to 20, "fifteen" to 15, "ten" to 10, "five" to 5)
+        .firstOrNull { it.first in s }?.let { return it.second }
+    return null
+}
+
+fun minutesKo(m: Int) = when { m == 60 -> "한 시간"; m == 120 -> "두 시간"; m > 60 && m % 60 == 0 -> "${m / 60}시간"; m > 60 -> "${m / 60}시간 ${m % 60}분"; else -> "${m}분" }
 
 /** 듣기 (안드로이드 SpeechRecognizer 가 구현). 말이 없으면 "", 마이크를 못 쓰면 null. */
 interface Ears {
@@ -60,6 +81,10 @@ data class CoachState(
     val coaching: List<com.driveenglish.ai.data.CoachItem> = emptyList(),
     val teacherId: String = "hana",
     val lessonTitle: String = "",
+    /** 이번 학습이 끝나는 시각 (0 이면 정해지지 않음). */
+    val endsAt: Long = 0L,
+    val xp: Int = 0,
+    val combo: Int = 0,
 )
 
 sealed class Plan(val kind: String) {
@@ -118,12 +143,16 @@ class Coach(
     private var gen = 0
     private var micWarned = false
 
-    fun start(plan: Plan) {
+    private var requestedMinutes: Int? = null
+
+    /** minutes: 화면에서 고른 학습 시간. null 이면 오늘의 수업은 시작할 때 말로 물어본다. */
+    fun start(plan: Plan, minutes: Int? = null) {
         if (job?.isActive == true && _state.value.running) return
         job?.cancel(); ticker?.cancel()
         val my = ++gen
         pending = null; paused.value = false; micWarned = false
-        _state.value = CoachState(running = true, status = Status.PREPARING)
+        requestedMinutes = minutes
+        _state.value = CoachState(running = true, status = Status.PREPARING, xp = p.xp)
         ticker = scope.launch {
             while (isActive && gen == my) {
                 delay(1000)
@@ -281,7 +310,7 @@ Learner level ${lv.n} of 4 (${lv.name}): ${lv.desc}. Keep each English sentence 
 Teach natural spoken English that Americans and Britons really use, not textbook phrases. For lower levels use easy words; for higher levels use natural native expressions and polite business phrasing where it fits.
 Korean must be natural spoken Korean in 해요체, short and friendly, and explain meaning or nuance simply.
 English lines are spoken by ${teacher.name} (${teacher.accent} English): ${teacher.persona} Use spelling and words natural for that accent.
-When asked for JSON, reply with one JSON object only, no code fences.${com.driveenglish.ai.data.Personal.describe(p).let { if (it.isBlank()) "" else "\n$it" }}${learnerNotes(p.level).let { if (it.isBlank()) "" else "\nTypical mistakes of Korean learners at this level; when you see one, name it kindly in the Korean tip:\n$it" }}"""
+When asked for JSON, reply with one JSON object only, no code fences.${if (p.memory.isNotBlank()) "\nWhat you remember about this learner from earlier lessons (use it to personalize, never read it out): ${p.memory}" else ""}${com.driveenglish.ai.data.Personal.describe(p).let { if (it.isBlank()) "" else "\n$it" }}${learnerNotes(p.level).let { if (it.isBlank()) "" else "\nTypical mistakes of Korean learners at this level; when you see one, name it kindly in the Korean tip:\n$it" }}"""
     }
 
     private suspend fun ask(prompt: String, depth: Depth = Depth.FAST, history: List<Turn> = emptyList()): JSONObject? {
@@ -356,16 +385,16 @@ Every "why" field (exWhyKo, whyKo) is one or two short spoken Korean sentences i
             val s = sim(said, enText)
             val score = (s * 100).toInt()
             p.pron += score; p.addSkill(0, score)
-            if (s >= 0.95) { en(listOf("Perfect!", "Great!", "Very good!").random(), 1f); return }
+            if (s >= 0.95) { reward(true); en(listOf("Perfect!", "Great!", "Very good!").random(), 1f); return }
             val miss = missing(said, enText)
             if (s >= 0.7 && miss.size <= 1) {
-                if (miss.isEmpty()) { en("Good!", 1f); return }
+                if (miss.isEmpty()) { reward(true); en("Good!", 1f); return }
                 _state.update { it.copy(fix = "‘${miss[0]}’ 부분이 잘 안 들렸어요") }
                 say("좋아요! ${miss[0]} 부분이 잘 안 들렸어요. 그 부분만 다시 말해 볼까요?", Lang.KO)
                 en(miss[0], p.rate - 0.15f)
                 val again = listen(expect = miss[0]) ?: return
                 pending = null
-                if (sim(again, miss[0]) >= 1.0) en("Perfect!", 1f) else { en(miss[0], p.rate - 0.2f); en("Good. Let's keep going.", 1f) }
+                if (sim(again, miss[0]) >= 1.0) { reward(true); en("Perfect!", 1f) } else { en(miss[0], p.rate - 0.2f); en("Good. Let's keep going.", 1f) }
                 return
             }
             if (miss.isNotEmpty()) _state.update { it.copy(fix = "안 들린 부분: " + miss.take(4).joinToString(", ")) }
@@ -373,7 +402,7 @@ Every "why" field (exWhyKo, whyKo) is one or two short spoken Korean sentences i
                 if (miss.size in 1..3) ko(miss.joinToString(", ") + " 부분이 잘 안 들렸어요. 천천히 한 번 더 들어 보세요.")
                 else en("Almost. Listen once more.", 1f)
                 en(enText, p.rate - 0.15f)
-            } else { p.addReview(enText, koText); en("Okay, let's keep going.", 1f) }
+            } else { p.addReview(enText, koText); reward(false); en("Okay, let's keep going.", 1f) }
             tries++
         }
     }
@@ -420,7 +449,7 @@ Every "why" field (exWhyKo, whyKo) is one or two short spoken Korean sentences i
             skills(g, said, model, hinted || attempt > 0)
             record(com.driveenglish.ai.data.CoachItem(if (koreanPrompt) qKo else q, said, g.ok, g.natural, g.naturalKo, g.goodKo, g.tipKo))
             if (g.ok) {
-                p.correct += 1; p.save()
+                p.correct += 1; p.save(); reward(true)
                 if (g.natural.isNotBlank() && sim(g.natural, said) < 0.85) {
                     _state.update { it.copy(fix = "더 자연스럽게: ${g.natural}") }
                     en("${g.feedback.ifBlank { "Great!" }} You can also say,", 1f)
@@ -430,6 +459,7 @@ Every "why" field (exWhyKo, whyKo) is one or two short spoken Korean sentences i
                 return
             }
             p.addReview(model, qKo.ifBlank { q })
+            reward(false)
             val fix = g.natural.ifBlank { model }
             _state.update { it.copy(fix = "이렇게 바꿔 보세요: $fix") }
             if (g.goodKo.isNotBlank()) ko("잘한 점. ${g.goodKo}")
@@ -498,7 +528,7 @@ Return JSON:
                 val said = listen(expect = r.en)
                 val rc = pending
                 if (rc != null) { if (rc == Cmd.SKIP) { pending = null; continue } else handle(rc) }
-                if (said != null && said.isNotBlank() && sim(said, r.en) >= 0.65) { p.passReview(r); en("Great!", 1f) }
+                if (said != null && said.isNotBlank() && sim(said, r.en) >= 0.65) { p.passReview(r); reward(true); en("Great!", 1f) }
                 else { say(r.en, Lang.EN, en = r.en, ko = r.ko); en(r.en, slow); if (said != null) listen(expect = r.en) }
                 pending = null
             }
@@ -506,6 +536,7 @@ Return JSON:
         if (l.words.isEmpty()) return
         ko("오늘의 단어 ${l.words.size}개를 먼저 익혀 볼게요. 단어를 천천히 들려드릴게요. 삐 소리가 나면 따라 말해 보세요.")
         for ((i, w) in l.words.withIndex()) {
+            if (sessionOver()) break
             ko("${i + 1}번째 단어.")
             say(w.en, Lang.EN, slow, en = w.en, ko = w.ko)
             ko(w.ko)
@@ -520,16 +551,18 @@ Return JSON:
             p.words.putIfAbsent(w.en, w.ko); p.save()
         }
         // 확인 퀴즈: 뜻 → 영어 단어
+        if (sessionOver()) return
         ko("잘했어요. 방금 배운 단어를 확인해 볼게요. 한국어 뜻을 듣고 영어 단어를 말해 보세요.")
         for (w in l.words) {
+            if (sessionOver()) break
             say(w.ko, Lang.KO, en = "?", ko = w.ko)
             val said = listen(expect = w.en)
             val rc = pending
             if (rc != null) { pending = null; if (rc == Cmd.STOP) throw Stop(); if (rc == Cmd.PAUSE) handle(rc) }
             if (said == null) { say(w.en, Lang.EN, slow, en = w.en, ko = w.ko); continue }
-            if (said.isNotBlank() && sim(said, w.en) >= 0.5) { en("Right! ${w.en}.", 1f); p.addSkill(1, 100) }
+            if (said.isNotBlank() && sim(said, w.en) >= 0.5) { reward(true); en("Right! ${w.en}.", 1f); p.addSkill(1, 100) }
             else {
-                p.addSkill(1, 40)
+                p.addSkill(1, 40); reward(false)
                 ko("정답은")
                 say(w.en, Lang.EN, slow, en = w.en, ko = w.ko)
                 en(w.en, slow)
@@ -633,77 +666,270 @@ Return JSON: {"ok":true if understandable English,"fix":"a more natural English 
         en("That was a great chat!", 1f)
     }
 
+    // ---------------- 재미: 점수·콤보·등급 ----------------
+    private var combo = 0
+    private var xpStart = 0
+
+    /** 맞히면 +10점, 3연속부터는 +15점. 효과음, 콤보·등급 상승 축하. */
+    private suspend fun reward(good: Boolean) {
+        if (!good) { combo = 0; _state.update { it.copy(combo = 0) }; voice.chime(false); return }
+        combo++
+        val before = p.rank()
+        p.xp += if (combo >= 3) 15 else 10
+        _state.update { it.copy(xp = p.xp, combo = combo) }
+        voice.chime(true)
+        if (combo == 3 || combo == 5 || (combo >= 10 && combo % 5 == 0)) ko("${combo}연속 정답! 콤보 보너스예요!")
+        val after = p.rank()
+        if (after != before) ko("축하해요! 등급이 올라서 이제 $after 등급이에요!")
+    }
+
+    // ---------------- 학습 시간 ----------------
+    private var sessionEnd = Long.MAX_VALUE
+    private val wrapMs = 60_000L                         // 마무리(회상·피드백)에 남겨 두는 시간
+    private fun sessionLeft() = sessionEnd - System.currentTimeMillis()
+    private fun sessionOver() = sessionLeft() < wrapMs
+
+    private suspend fun askMinutes(): Int {
+        val def = p.lastMinutes.coerceIn(5, 120)
+        ko("오늘은 몇 분 공부할까요? 5분, 10분, 20분, 30분, 한 시간처럼 말해 주세요. 말하지 않으면 ${minutesKo(def)}으로 할게요.")
+        val said = listen(9_000)
+        val c = pending
+        if (c != null) { pending = null; if (c == Cmd.STOP) throw Stop() }
+        return said?.let { parseMinutes(it) } ?: def
+    }
+
+    // ---------------- 워밍업 퀴즈 (지난 내용 빨리 떠올리기) ----------------
+    private data class QuickQ(val qKo: String, val answer: String)
+
+    private suspend fun warmUp() {
+        segEnd = System.currentTimeMillis() + minOf(150_000L, sessionLeft() - wrapMs)
+        _state.update { it.copy(segIndex = -1, segName = "워밍업 퀴즈", fix = "", heard = "") }
+        ko("워밍업 퀴즈부터 할게요! 지난번에 배운 걸 빨리 떠올려 봐요. 맞힐 때마다 점수가 오르고, 연속으로 맞히면 보너스예요.")
+        val local = (p.dueReviews(2).map { QuickQ("${it.ko}. 영어로 뭐라고 할까요?", it.en) } +
+            p.words.entries.toList().takeLast(40).shuffled().take(4).map { QuickQ("${it.value}. 영어로 뭐라고 할까요?", it.key) }).take(4)
+        val fromAi = if (tutorProvider() != null) ask("""Make a quick, fun warm-up quiz game for the start of a driving lesson.
+Use things the learner learned recently: ${p.words.keys.toList().takeLast(30).joinToString(", ").ifBlank { "basic greetings" }}
+Things they found hard: ${p.review.take(8).joinToString(", ") { it.en }.ifBlank { "none" }}
+Mix styles: Korean situation to English, finish the sentence, which word fits. Keep answers short (1 to 6 words).
+Return JSON {"items":[{"qKo":"short fun spoken Korean question, e.g. 카페에서 물 좀 달라고 할 때 뭐라고 할까요?","answer":"short English answer"}]} with exactly 4 items.""")
+            ?.optJSONArray("items")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { QuickQ(it.optString("qKo"), it.optString("answer")) }.filter { it.qKo.isNotBlank() && it.answer.isNotBlank() } }
+        else null
+        val qs = fromAi?.takeIf { it.size >= 2 } ?: local
+        for (q in qs) {
+            if (timeUp()) break
+            say(q.qKo, Lang.KO, en = "?", ko = q.qKo)
+            val said = listen(expect = q.answer)
+            val c = pending
+            if (c != null) { pending = null; if (c == Cmd.STOP) throw Stop(); if (c == Cmd.SKIP) continue; if (c == Cmd.PAUSE) handle(c) }
+            if (said != null && said.isNotBlank() && sim(said, q.answer) >= 0.6) { reward(true); en("Correct! ${q.answer}", 1f) }
+            else { reward(false); ko("정답은"); say(q.answer, Lang.EN, en = q.answer, ko = q.qKo) }
+        }
+        ko("워밍업 끝! 지금까지 ${p.xp - xpStart}점이에요.")
+    }
+
+    // ---------------- 미니 드라마 (AI 가 매번 이어 쓰는 짧은 이야기, 내가 주인공) ----------------
+    private suspend fun segStory(weekTitle: String) {
+        if (tutorProvider() == null) return
+        segEnd = System.currentTimeMillis() + minOf(6 * 60_000L, sessionLeft() - wrapMs)
+        _state.update { it.copy(segName = "미니 드라마", fix = "", heard = "") }
+        ko("보너스 코너, 미니 드라마! 주인공은 바로 여러분이에요. 잠깐만 기다려 주세요.")
+        val o = ask("""Write the next episode of an ongoing light, funny audio drama where the learner is the main character.
+Story so far: ${p.story.ifBlank { "nothing yet. Start a new story: the learner meets the cast during everyday life." }}
+Cast: Jake (laid-back barista friend), Mia (bubbly Australian traveler), Daniel (business coach), Grace (British hotel staff), Emma (cheerful teacher).
+Tie it to this week's theme: $weekTitle. Keep the English at the learner's level. Small twists and humor are great.
+Return JSON {"titleKo":"short Korean episode title","introKo":"1 or 2 short Korean sentences setting the scene",
+"lines":[{"who":"jake|mia|daniel|grace|emma","line":"what that character says to the learner","lineKo":"Korean meaning","model":"natural short answer the learner could say","hintKo":"short Korean hint"}] (exactly 3),
+"endingKo":"1 or 2 short Korean sentences ending with a funny cliffhanger","summary":"2 English sentences summarizing the whole story so far, for next time"}""", Depth.CAREFUL)
+        if (o == null) return
+        val before = teacher
+        say("${o.optString("titleKo")}. ${o.optString("introKo")}", Lang.KO, en = o.optString("titleKo"), ko = o.optString("introKo"))
+        val lines = o.optJSONArray("lines")
+        for (k in 0 until (lines?.length() ?: 0)) {
+            if (timeUp()) break
+            val ln = lines!!.optJSONObject(k) ?: continue
+            useTeacher(Teachers.byId(ln.optString("who")))
+            quiz("Answer naturally in the drama scene", ln.optString("line"), ln.optString("lineKo"), ln.optString("model"), ln.optString("hintKo"), koreanPrompt = false)
+        }
+        useTeacher(before)
+        o.optString("endingKo").takeIf { it.isNotBlank() }?.let { say(it, Lang.KO, ko = it) }
+        o.optString("summary").takeIf { it.isNotBlank() }?.let { p.story = it.take(800); p.save() }
+    }
+
+    // ---------------- AI: 시작 인사, 마무리 피드백 + 기억 ----------------
+    private suspend fun aiOpener(index: Int, minutes: Int): String? {
+        if (tutorProvider() == null) return null
+        val dp = Curriculum.day(index)
+        return ask("""Open today's $minutes-minute driving lesson. In 2 short spoken Korean sentences (해요체): greet the learner warmly, mention one concrete thing you remember (a past mistake to watch, an interest, or progress), and tease today's theme "${dp.week.title}" in a fun way. A small joke is welcome.
+Recent corrections: ${p.lastCoaching.takeLast(3).joinToString("; ") { it.said + " -> " + it.natural }.ifBlank { "none" }}
+Streak: ${p.streak()} days. Rank: ${p.rank()}.
+Return JSON {"ko":"..."}""")?.optString("ko")?.takeIf { it.isNotBlank() }
+    }
+
+    private suspend fun aiFeedback(minutes: Int, acc: Int?) {
+        if (tutorProvider() == null) return
+        val items = _state.value.coaching.takeLast(12).joinToString("\n") { "Q: ${it.prompt} | said: ${it.said} | ok: ${it.ok} | better: ${it.natural}" }
+        _state.update { it.copy(status = Status.THINKING) }
+        val o = ask("""The lesson just ended ($minutes minutes, accuracy ${acc ?: "unknown"} percent). What the learner said today:
+${items.ifBlank { "only repeat drills today" }}
+Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific praise, the single most useful fix (write English in Hangul pronunciation), and a tiny fun mission to try before the next lesson",
+"memory":"updated notes about this learner in English, max 600 characters: level, strengths, recurring mistakes, interests, what to review next. Merge with what you already remembered."}""") ?: return
+        o.optString("ko").takeIf { it.isNotBlank() }?.let { say(it, Lang.KO, en = "Teacher's note", ko = it) }
+        o.optString("memory").takeIf { it.isNotBlank() }?.let { p.memory = it.take(800); p.save() }
+    }
+
+    /** 수업 하나를 다 끝냈을 때: 정답률로 진도 판정. 할 말을 돌려준다. */
+    private fun finishLesson(aL: Double, cL: Double, aF: Double, cF: Double): String {
+        val asked = p.asked - aL
+        val acc = if (asked >= 1) (((p.correct - cL) / asked) * 100).toInt().coerceIn(0, 100) else null
+        // 진도 판정은 채점이 엄격한 앞 구간(문법·상황 회화) 위주로. 프리토킹은 너그러워서 제외.
+        val structured = (if (aF >= 0) aF else p.asked) - aL
+        val passAcc = if (structured >= 3) ((((if (aF >= 0) cF else p.correct) - cL) / structured) * 100).toInt().coerceIn(0, 100) else acc
+        p.day++
+        p.doneLesson = -1
+        if (asked < 3) return "채점된 대답이 적어서 이 수업은 한 번 더 할게요."
+        val before = p.cur
+        val msg = p.advance(passAcc).orEmpty()
+        val lv = if (p.cur == before + 1) p.adjustLevel().orEmpty() else ""
+        p.save()
+        return "수업 하나 완료! $msg $lv".trim()
+    }
+
     // ---------------- 전체 흐름 ----------------
     private suspend fun run(plan: Plan) {
-        val segs = when (plan) {
-            Plan.Today, is Plan.Lesson -> listOf(0, 1, 2, 3, 4)
-            is Plan.Course -> listOf(2, 3, 4)
-            is Plan.Free -> listOf(4)
-            Plan.Words -> listOf(0)
-            Plan.GrammarOnly -> listOf(1)
-        }
-        val a0 = p.asked; val c0 = p.correct
-        // 오늘 수업을 이미 다 끝냈으면 다음 수업을 처음부터 (중간에 멈춘 수업은 이어서)
-        if (plan == Plan.Today && (p.doneToday().containsAll((0..4).toList()) || p.doneLesson != p.cur)) p.doneByDay.remove(p.today())
-        if (plan == Plan.Today) p.doneLesson = p.cur
+        val curriculum = plan == Plan.Today || plan is Plan.Lesson
+        xpStart = p.xp; combo = 0; sessionEnd = Long.MAX_VALUE
         val hello = com.driveenglish.ai.data.Personal.split(p.nameKo).first.ifBlank { p.nameKo }
         ko(if (hello.isNotBlank()) "${hello}님, 드라이브 잉글리시 시작합니다. 안전 운전하세요." else "드라이브 잉글리시 시작합니다. 안전 운전하세요.")
-        val index = if (plan is Plan.Lesson) plan.index else p.cur
-        val dp = Curriculum.day(index)
-        val topic = when (plan) { is Plan.Course -> plan.topic; is Plan.Free -> plan.topic; else -> null }
-        useTeacher(if (topic != null) Teachers.forRole(topic, if (plan is Plan.Free) Teachers.JAKE else Teachers.EMMA) else Teachers.byId(dp.week.teacher))
-        // 자유 회화는 주제만 있으면 되므로 수업을 새로 만들지 않는다 (기다림 없음)
-        val lesson = if (plan is Plan.Free) com.driveenglish.ai.data.Personal.apply(Content.fallback(p.level), p) else lessonFor(if (plan is Plan.Course) plan.topic else null, index)
-        _state.update { it.copy(lessonTitle = if (topic != null) topic else "${dp.week.n}주 ${dp.day}일 · ${dp.week.title}") }
-        if (plan is Plan.Course) ko("오늘의 주제는 ${plan.topic} 입니다.")
-        else if (plan == Plan.Today || plan is Plan.Lesson) {
+        val a0 = p.asked; val c0 = p.correct
+        if (!curriculum) { runTopic(plan); wrapUp(plan, a0, c0, null); return }
+
+        // 1) 오늘 몇 분 할지
+        val minutes = requestedMinutes ?: askMinutes()
+        p.lastMinutes = minutes; p.save()
+        sessionEnd = System.currentTimeMillis() + minutes * 60_000L
+        _state.update { it.copy(endsAt = sessionEnd) }
+        ko("좋아요. 오늘은 ${minutesKo(minutes)} 동안 할게요.")
+        p.streak().takeIf { it >= 2 }?.let { ko("${it}일째 연속으로 공부하고 있어요. 멋져요!") }
+
+        // 2) 수업 준비 + AI 인사 (동시에)
+        var index = if (plan is Plan.Lesson) plan.index else p.cur
+        if (plan == Plan.Today && (p.doneToday().containsAll((0..4).toList()) || p.doneLesson != p.cur)) p.doneByDay.remove(p.today())
+        if (plan == Plan.Today) p.doneLesson = p.cur
+        val (first, opener) = coroutineScope {
+            val o = async { aiOpener(index, minutes) }
+            lessonFor(null, index) to o.await()
+        }
+        opener?.let { say(it, Lang.KO, ko = it) }
+
+        // 3) 워밍업 퀴즈 (10분 이상, 복습할 게 있을 때)
+        if (minutes >= 10 && (p.words.size >= 3 || p.review.isNotEmpty())) warmUp()
+
+        // 4) 수업. 시간이 남으면 다음 수업으로 이어서
+        var lesson = first
+        var storyDone = false
+        var chained = 0
+        lessons@ while (true) {
+            val dp = Curriculum.day(index)
+            useTeacher(Teachers.byId(dp.week.teacher))
+            _state.update { it.copy(lessonTitle = "${dp.week.n}주 ${dp.day}일 · ${dp.week.title}") }
             ko("${dp.week.n}주차 ${dp.day}일째, ${dp.title}. 이번 주 주제는 ${dp.week.title} 이에요. 오늘의 수업은 ${lesson.title} 입니다.")
             if (dp.day == 1 && !dp.week.test) ko("이번 주 목표. ${dp.week.goal}.")
             ko("선생님은 ${teacher.name}. ${teacher.roleKo} 예요.")
+            val aL = p.asked; val cL = p.correct
+            var aF = -1.0; var cF = 0.0
+            for (i in 0..4) {
+                if (plan == Plan.Today && i in p.doneToday()) continue
+                val left = sessionLeft() - wrapMs
+                if (left < 90_000L) break@lessons
+                val seg = Content.SEGMENTS[i]
+                var std = seg.minutes * 60_000L
+                if (i == 3 && dp.day == 3) std += 3 * 60_000L   // 롤플레이 날은 상황 회화를 길게
+                val clipped = std > left
+                segEnd = System.currentTimeMillis() + minOf(std, left)
+                _state.update { it.copy(segIndex = i, segName = seg.name, fix = "", heard = "") }
+                when (i) {
+                    0 -> segWords(lesson)
+                    1 -> segGrammar(lesson)
+                    2 -> segExpressions(lesson)
+                    3 -> segScene(lesson)
+                    4 -> { aF = p.asked; cF = p.correct; segFree(lesson, null) }
+                }
+                // 시간이 모자라 중간에 끊긴 구간은 다음에 다시 한다
+                val finished = !clipped || System.currentTimeMillis() < segEnd - 3_000L
+                if (plan == Plan.Today && finished) { p.markDone(i); p.save() }
+                if (i == 3 && !storyDone && minutes >= 30 && sessionLeft() - wrapMs > 7 * 60_000L) { storyDone = true; segStory(dp.week.title) }
+            }
+            if (plan != Plan.Today || !p.doneToday().containsAll((0..4).toList())) break
+            val graded = p.asked - aL
+            val done = finishLesson(aL, cL, aF, cF)
+            say(done, Lang.KO, ko = done)
+            // 시간이 넉넉하면 다음 수업으로. 대답이 거의 채점되지 않았으면(마이크 문제 등) 같은 수업을 반복하지 않고 끝낸다.
+            if (sessionLeft() - wrapMs < 8 * 60_000L || graded < 3 || ++chained >= 4) break
+            ko("시간이 남았네요. 다음 수업으로 이어갈게요!")
+            p.doneByDay.remove(p.today()); p.doneLesson = p.cur; index = p.cur
+            lesson = lessonFor(null, index)
         }
-        var aF = -1.0; var cF = 0.0
+        wrapUp(plan, a0, c0, lesson)
+    }
+
+    /** 여행·비즈니스·자유 회화·단어·문법 따로 하기 (커리큘럼 진도와 무관). */
+    private suspend fun runTopic(plan: Plan) {
+        val segs = when (plan) {
+            is Plan.Course -> listOf(2, 3, 4)
+            is Plan.Free -> listOf(4)
+            Plan.Words -> listOf(0)
+            else -> listOf(1)
+        }
+        val topic = when (plan) { is Plan.Course -> plan.topic; is Plan.Free -> plan.topic; else -> null }
+        useTeacher(if (topic != null) Teachers.forRole(topic, if (plan is Plan.Free) Teachers.JAKE else Teachers.EMMA) else Teachers.byId(Curriculum.day(p.cur).week.teacher))
+        // 자유 회화는 주제만 있으면 되므로 수업을 새로 만들지 않는다 (기다림 없음)
+        val lesson = if (plan is Plan.Free) com.driveenglish.ai.data.Personal.apply(Content.fallback(p.level), p)
+            else lessonFor(if (plan is Plan.Course) plan.topic else null, p.cur)
+        _state.update { it.copy(lessonTitle = topic ?: lesson.title) }
+        if (plan is Plan.Course) ko("오늘의 주제는 ${plan.topic} 입니다.")
         for (i in segs) {
             val seg = Content.SEGMENTS[i]
-            if (plan == Plan.Today && i in p.doneToday()) continue
-            val minutes = if (plan is Plan.Free || plan == Plan.Words || plan == Plan.GrammarOnly) seg.minutes * 2 else seg.minutes
-            segEnd = System.currentTimeMillis() + minutes * 60_000L
-            if (i == 3 && (plan == Plan.Today || plan is Plan.Lesson) && dp.day == 3) segEnd += 3 * 60_000L   // 롤플레이 날은 상황 회화를 길게
+            segEnd = System.currentTimeMillis() + seg.minutes * 2 * 60_000L
             _state.update { it.copy(segIndex = i, segName = seg.name, fix = "", heard = "") }
             when (i) {
                 0 -> segWords(lesson)
                 1 -> segGrammar(lesson)
                 2 -> segExpressions(lesson)
                 3 -> segScene(lesson)
-                4 -> { aF = p.asked; cF = p.correct; segFree(lesson, (plan as? Plan.Free)?.topic) }
+                4 -> segFree(lesson, (plan as? Plan.Free)?.topic)
             }
-            if (plan == Plan.Today) { p.markDone(i); p.save() }
+        }
+    }
+
+    /** 마무리: 오늘 표현 하나 떠올리기 → 점수·등급 → AI 맞춤 피드백(+ 나에 대한 기억 갱신). */
+    private suspend fun wrapUp(plan: Plan, a0: Double, c0: Double, lesson: Lesson?) {
+        _state.update { it.copy(segName = "마무리", fix = "", heard = "") }
+        // 배운 것을 끝에 한 번 더 꺼내 보면 훨씬 오래 기억한다 (인출 연습)
+        lesson?.expressions?.randomOrNull()?.let { x ->
+            ko("마지막으로 오늘 배운 표현을 떠올려 볼까요? ${x.ko.trimEnd('.', '?', '!', ' ')}. 영어로 말해 보세요.")
+            val said = listen(expect = x.en)
+            val c = pending; pending = null
+            if (c == Cmd.STOP) throw Stop()
+            if (said != null && said.isNotBlank() && sim(said, x.en) >= 0.6) { reward(true); en("Yes! ${x.en}", 1f) }
+            else { ko("정답은"); say(x.en, Lang.EN, en = x.en, ko = x.ko) }
         }
         val asked = p.asked - a0
         val acc = if (asked >= 1) (((p.correct - c0) / asked) * 100).toInt().coerceIn(0, 100) else null
-        // 진도 판정은 채점이 엄격한 앞 구간(문법·상황 회화) 위주로. 프리토킹은 너그러워서 제외.
-        val structured = (if (aF >= 0) aF else p.asked) - a0
-        val passAcc = if (structured >= 3) ((((if (aF >= 0) cF else p.correct) - c0) / structured) * 100).toInt().coerceIn(0, 100) else acc
-        var next: String? = null
-        var moved = false
-        if (plan == Plan.Today) {
-            p.day++
-            if (asked < 3) next = "오늘은 채점된 대답이 적어서 같은 수업을 한 번 더 할게요."
-            else { val before = p.cur; next = p.advance(passAcc); moved = p.cur == before + 1 }
-            p.doneLesson = -1
-        }
         val minutes = _state.value.elapsedSec / 60
         p.sessions += com.driveenglish.ai.data.SessionLog(p.today(), acc, p.level, minutes, plan.kind)
+        val gained = p.xp - xpStart
         val msg = buildString {
             append("오늘 학습 완료! ${minutes}분 공부했어요.")
             if (acc != null) append(" 회화 정답률은 ${acc}퍼센트예요.")
+            if (gained > 0) append(" 오늘 ${gained}점을 얻어서 지금 ${p.rank()} 등급이에요.")
+            p.nextRank()?.let { append(" 다음 등급 ${it.second}까지 ${it.first - p.xp}점 남았어요.") }
             val due = p.review.count { it.due <= java.time.LocalDate.now().plusDays(1).toString() }
             if (due > 0) append(" 내일 복습할 표현이 ${due}개 있어요.")
-            next?.let { append(" $it") }
-            if (plan == Plan.Today && moved) p.adjustLevel()?.let { append(" $it") }
         }
         if (_state.value.coaching.isNotEmpty()) { p.lastCoaching.clear(); p.lastCoaching += _state.value.coaching }
         p.save()
         say(msg, Lang.KO, en = "Great job today!", ko = msg)
-        if (_state.value.coaching.isNotEmpty()) ko("차를 세운 뒤에 앱에서 오늘 고친 표현을 확인해 보세요.")
+        aiFeedback(minutes, acc)
+        if (_state.value.coaching.isNotEmpty()) ko("차를 세운 뒤에 앱의 기록 탭에서 오늘 고친 표현을 확인해 보세요.")
     }
 }

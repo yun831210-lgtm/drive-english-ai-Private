@@ -35,6 +35,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     val version = MutableStateFlow(0)
     fun touch() { progress.save(); version.value++ }
 
+    init {
+        progress.embeddedClaude = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_CLAUDE)
+        progress.embeddedOpenai = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_OPENAI)
+    }
+
     val voice = TeacherVoice(app, AndroidVoice(app), progress)
     val partial = MutableStateFlow("")
     private val phoneEars = AndroidEars(app, { progress.carMic }) { partial.value = it }
@@ -44,12 +49,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var cachedTutor: Tutor? = null
     private fun tutor(): Tutor? {
         val p = progress
-        val key = if (p.provider == "openai") "o|${p.openaiKey}|${p.openaiModel}" else "c|${p.claudeKey}|${p.claudeModel}"
+        val key = if (p.provider == "openai") "o|${p.openaiKeyEff()}|${p.openaiModel}" else "c|${p.claudeKeyEff()}|${p.claudeModel}"
         if (key != cachedKey) {
             cachedKey = key
             cachedTutor = when {
-                p.provider == "openai" && p.openaiKey.isNotBlank() -> OpenAiTutor(p.openaiKey.trim(), p.openaiModel.trim().ifBlank { OpenAiTutor.DEFAULT_MODEL })
-                p.provider == "claude" && p.claudeKey.isNotBlank() -> ClaudeTutor(p.claudeKey.trim(), p.claudeModel)
+                p.provider == "openai" && p.openaiKeyEff().isNotBlank() -> OpenAiTutor(p.openaiKeyEff().trim(), p.openaiModel.trim().ifBlank { OpenAiTutor.DEFAULT_MODEL })
+                p.provider == "claude" && p.claudeKeyEff().isNotBlank() -> ClaudeTutor(p.claudeKeyEff().trim(), p.claudeModel)
                 else -> null
             }
         }
@@ -130,10 +135,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun start(plan: Plan) {
+    fun start(plan: Plan, minutes: Int? = null) {
         com.driveenglish.ai.voice.LessonService.start(getApplication())
         car.begin()
-        coach.start(plan)
+        coach.start(plan, minutes)
         viewModelScope.launch {
             coach.state.first { it.running }
             coach.state.first { !it.running }

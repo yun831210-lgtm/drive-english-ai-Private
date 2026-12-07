@@ -4,6 +4,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// 가족용: GitHub 비공개 저장소의 Secrets(CLAUDE_API_KEY / OPENAI_API_KEY)에 넣은 키를 앱에 넣어 빌드한다.
+// 워크플로가 저장소가 비공개일 때만 값을 넘긴다 (공개 저장소면 빈 값 → 키 없는 앱).
+// 키는 한눈에 안 보이게 섞기만 한 것이라, APK 파일을 가족 밖으로 보내면 안 된다.
+fun hideKey(s: String): String {
+    if (s.isBlank()) return ""
+    val mix = "DriveEnglishAI-family".toByteArray()
+    val b = s.trim().toByteArray()
+    return java.util.Base64.getEncoder().encodeToString(ByteArray(b.size) { (b[it].toInt() xor mix[it % mix.size].toInt()).toByte() })
+}
+
 android {
     namespace = "com.driveenglish.ai"
     compileSdk = 35
@@ -14,6 +24,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "EMBED_CLAUDE", "\"${hideKey(System.getenv("EMBED_CLAUDE_KEY") ?: "")}\"")
+        buildConfigField("String", "EMBED_OPENAI", "\"${hideKey(System.getenv("EMBED_OPENAI_KEY") ?: "")}\"")
     }
 
     buildTypes {
@@ -27,7 +39,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     packaging {
         resources {
             excludes += setOf("META-INF/*.kotlin_module", "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*",

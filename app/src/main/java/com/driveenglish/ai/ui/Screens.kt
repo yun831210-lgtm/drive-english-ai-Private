@@ -472,9 +472,23 @@ private fun TodayCard(m: AppModel, modifier: Modifier, wide: Boolean = false) {
                 }
             }
         }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
+        // 오늘 몇 분? (장거리면 길게, 짧은 거리면 짧게. 시간이 남으면 다음 수업으로 이어서)
+        var mins by remember { mutableIntStateOf(p.lastMinutes) }
+        Text("오늘은 몇 분?", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(5, 10, 20, 30, 60).forEach { n ->
+                val on = mins == n
+                Box(Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp))
+                    .background(if (on) Lane else Color.White.copy(alpha = .16f)).clickable { mins = n }, contentAlignment = Alignment.Center) {
+                    Text(if (n == 60) "1시간" else "${n}분", color = if (on) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
         Button(
-            onClick = { m.start(Plan.Today) },
+            onClick = { m.start(Plan.Today, mins) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sign),
             shape = RoundedCornerShape(20.dp),
@@ -482,14 +496,14 @@ private fun TodayCard(m: AppModel, modifier: Modifier, wide: Boolean = false) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("출발하기", fontSize = 28.sp, fontWeight = FontWeight.Black)
-                Text(when (done.size) { 0 -> "오늘 학습 시작"; 5 -> "한 번 더 하기"; else -> "이어서 하기 (${done.size}/5 구간)" }, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("${com.driveenglish.ai.engine.minutesKo(mins)} · " + when (done.size) { 0 -> "오늘 학습 시작"; 5 -> "다음 수업"; else -> "이어서 하기 (${done.size}/5 구간)" }, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("${p.todayMinutes()}분" to "오늘", "${p.streak()}일" to "연속", "${p.words.size}" to "배운 단어").forEach { (a, b) ->
+            listOf("${p.todayMinutes()}분" to "오늘", "${p.streak()}일" to "연속", "${p.words.size}" to "배운 단어", "${p.xp}" to p.rank()).forEach { (a, b) ->
                 Column(Modifier.weight(1f).clip(TileShape).background(Color.White.copy(alpha = .14f)).padding(vertical = 10.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(a, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1); Text(b, color = Color.White.copy(alpha = .85f), fontSize = 12.sp)
+                    Text(a, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1); Text(b, color = Color.White.copy(alpha = .85f), fontSize = 12.sp, maxLines = 1)
                 }
             }
         }
@@ -592,7 +606,13 @@ fun DriveScreen(m: AppModel) {
                         if (s.lessonTitle.isNotBlank()) Text(s.lessonTitle, color = Color(0xFF9AA6C8), fontSize = 14.sp, maxLines = 1)
                     }
                 }
-                Text("%d:%02d".format(s.elapsedSec / 60, s.elapsedSec % 60), color = Lane, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
+                Column(horizontalAlignment = Alignment.End) {
+                    if (s.endsAt > 0) {
+                        val left = ((s.endsAt - System.currentTimeMillis()) / 1000).coerceAtLeast(0) + 0 * s.elapsedSec
+                        Text("남은 %d:%02d".format(left / 60, left % 60), color = Lane, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                    } else Text("%d:%02d".format(s.elapsedSec / 60, s.elapsedSec % 60), color = Lane, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
+                    Text("${s.xp}점" + if (s.combo >= 2) " · ${s.combo}연속" else "", color = Color(0xFF9FE0BD), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
             }
             Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Content.SEGMENTS.forEachIndexed { i, seg ->
@@ -951,7 +971,36 @@ fun SettingsScreen(m: AppModel) {
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                             Hint("키 발급: platform.openai.com → API keys", Modifier.padding(top = 6.dp))
                         }
+                        if (p.claudeKey.isBlank() && p.embeddedClaude.isNotBlank() || p.openaiKey.isBlank() && p.embeddedOpenai.isNotBlank())
+                            Text("앱에 넣어 둔 가족용 키를 쓰고 있어요. 따로 넣지 않아도 돼요.", color = Good, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
                         Hint("키는 이 휴대폰 안에만 저장되고, 선택한 AI 회사로만 전송돼요. 사용한 만큼 그 회사에 요금이 나가요.", Modifier.padding(top = 6.dp))
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Panel(Modifier.fillMaxWidth()) {
+                        val ctx = LocalContext.current
+                        var msg by remember { mutableStateOf("") }
+                        Text("가족 폰에 AI 설정 나눠 주기", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Hint("내 폰에서 키를 넣고 [보내기] → 카카오톡으로 가족에게 보내요. 가족 폰에서는 받은 메시지를 길게 눌러 복사한 뒤 [붙여넣기]를 누르면 끝. 이름·진도는 사람마다 따로예요.", Modifier.padding(top = 4.dp, bottom = 10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedButton(onClick = {
+                                save()
+                                val code = com.driveenglish.ai.data.ShareCode.encode(p)
+                                val text = "DRIVE ENGLISH AI 설정 공유 코드예요. 이 메시지를 복사해서 앱의 설정 → AI 연결 → 붙여넣기를 누르세요.\n$code"
+                                ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                                    .putExtra(android.content.Intent.EXTRA_TEXT, text), "설정 보내기"))
+                            }, modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = TileShape, enabled = claudeKey.isNotBlank() || openaiKey.isNotBlank()) { Text("보내기", fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+                            Button(onClick = {
+                                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                val clip = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
+                                if (com.driveenglish.ai.data.ShareCode.apply(clip, p)) {
+                                    provider = p.provider; claudeKey = p.claudeKey; claudeModel = p.claudeModel; openaiKey = p.openaiKey; openaiModel = p.openaiModel
+                                    engine = p.voiceEngine; stt = p.sttEngine
+                                    msg = "설정을 가져왔어요!"
+                                } else msg = "복사한 글에서 공유 코드를 찾지 못했어요. 메시지 전체를 복사했는지 확인해 주세요."
+                            }, modifier = Modifier.weight(1f).heightIn(min = 52.dp), shape = TileShape) { Text("붙여넣기", fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+                        }
+                        if (msg.isNotBlank()) Text(msg, fontSize = 14.sp, color = if (msg.startsWith("설정을")) Good else Bad, modifier = Modifier.padding(top = 8.dp))
+                        Hint("공유 코드에는 키가 들어 있어요. 가족 대화방에만 보내 주세요.", Modifier.padding(top = 6.dp))
                     }
                 }
                 2 -> Page("목소리·듣기", null) {

@@ -101,6 +101,11 @@ class AndroidVoice(context: Context) : Voice {
         delay(220)
     }
 
+    override suspend fun chime(good: Boolean) {
+        if (good) { tone?.startTone(ToneGenerator.TONE_PROP_ACK, 160); delay(320) }
+        else { tone?.startTone(ToneGenerator.TONE_PROP_NACK, 160); delay(320) }
+    }
+
     override fun stop() {
         tts.stop()
         waiting.keys.toList().forEach { finish(it) }

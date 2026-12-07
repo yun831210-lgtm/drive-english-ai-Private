@@ -40,6 +40,15 @@ class Progress(private val kv: KeyValue) {
     var nameEn = ""                    // 영어로 부를 이름 (예: Yunho)
     var surnameEn = ""                 // 영어 성 (예: Kim) — Mr./Ms. 로 부를 때
     var gender = ""                    // "m" 남자, "f" 여자, "" 미정
+    var lastMinutes = 20               // 지난번에 고른 학습 시간 (분)
+    var xp = 0                         // 경험치 (맞히면 +10, 연속 정답 보너스)
+    var memory = ""                    // AI 가 기억하는 나 (강점·자주 틀리는 것·관심사), AI 가 매번 고쳐 씀
+    var story = ""                     // 미니 드라마 지난 줄거리
+    /** 앱을 만들 때 넣어 둔 키 (저장하지 않음, 내가 넣은 키가 우선). */
+    var embeddedClaude = ""
+    var embeddedOpenai = ""
+    fun claudeKeyEff() = claudeKey.ifBlank { embeddedClaude }
+    fun openaiKeyEff() = openaiKey.ifBlank { embeddedOpenai }
     var sttEngine = "device"           // 음성 인식: "device" (휴대폰) 또는 "openai" (AI 음성 인식, 멀리서도 잘 들림)
     var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
     var gapMs = 700                    // 문장 사이 쉬는 시간 (천천히 진행)
@@ -87,6 +96,7 @@ class Progress(private val kv: KeyValue) {
             waitSec = o.optInt("waitSec", 12)
             carMic = o.optBoolean("carMic", false)
             sttEngine = o.optString("sttEngine", "device")
+            lastMinutes = o.optInt("lastMinutes", 20); xp = o.optInt("xp", 0); memory = o.optString("memory", ""); story = o.optString("story", "")
             nameKo = o.optString("nameKo", ""); nameEn = o.optString("nameEn", ""); surnameEn = o.optString("surnameEn", ""); gender = o.optString("gender", "")
             gapMs = o.optInt("gapMs", 700)
             // 설정 2판: 첫 테스트에서 "진행이 빠르다"는 의견 → 예전 기본값(0.9배속, 8초)을 쓰던 사람은 더 느긋하게
@@ -143,6 +153,7 @@ class Progress(private val kv: KeyValue) {
         o.put("openaiKey", openaiKey).put("openaiModel", openaiModel)
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
         o.put("nameKo", nameKo).put("nameEn", nameEn).put("surnameEn", surnameEn).put("gender", gender)
+        o.put("lastMinutes", lastMinutes).put("xp", xp).put("memory", memory).put("story", story)
         o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 2)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
@@ -177,6 +188,10 @@ class Progress(private val kv: KeyValue) {
     fun totalMinutes() = secByDay.values.sum() / 60
     fun accuracy(): Int? = if (asked >= 1) ((correct / asked) * 100).toInt().coerceIn(0, 100) else null
     fun pronAvg(): Int? = pron.takeLast(50).takeIf { it.isNotEmpty() }?.average()?.toInt()
+
+    /** 경험치 등급 (운전 테마). */
+    fun rank(x: Int = xp): String = RANKS.last { x >= it.first }.second
+    fun nextRank(): Pair<Int, String>? = RANKS.firstOrNull { xp < it.first }
 
     fun streak(): Int {
         var d = LocalDate.now()
@@ -281,3 +296,5 @@ class Progress(private val kv: KeyValue) {
         return null
     }
 }
+
+val RANKS = listOf(0 to "초보 운전", 300 to "동네 한 바퀴", 1000 to "시내 주행", 2500 to "고속도로 주행", 5000 to "장거리 여행자", 10000 to "국제 운전면허", 20000 to "영어 레이서")

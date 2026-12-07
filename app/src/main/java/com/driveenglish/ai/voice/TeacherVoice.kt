@@ -33,8 +33,8 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
     private val lock = kotlinx.coroutines.sync.Mutex()
 
     private fun engine(): OpenAiSpeech? {
-        if (p.voiceEngine != "openai" || p.openaiKey.isBlank() || failures >= 3) return null
-        if (speechKey != p.openaiKey) { speechKey = p.openaiKey; speech = OpenAiSpeech(p.openaiKey.trim()) }
+        if (p.voiceEngine != "openai" || p.openaiKeyEff().isBlank() || failures >= 3) return null
+        if (speechKey != p.openaiKeyEff()) { speechKey = p.openaiKeyEff(); speech = OpenAiSpeech(p.openaiKeyEff().trim()) }
         return speech
     }
 
@@ -94,6 +94,7 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
     private fun sha(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 
     override suspend fun beep() = device.beep()
+    override suspend fun chime(good: Boolean) = device.chime(good)
     override fun stop() { epoch.incrementAndGet(); stopPlay?.invoke(); device.stop() }
     fun shutdown() { stop(); device.shutdown() }
 }
