@@ -1011,7 +1011,10 @@ fun SettingsScreen(m: AppModel) {
                         }
                         if (engine == "local") {
                             LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.VOICE, onDelete = { engine = "device" })
-                            Hint("영어는 선생님마다 다른 AI 원어민 목소리로, 한국어 설명은 휴대폰 기본 음성으로 읽어요. 처음 보는 단어가 든 문장만 기본 음성으로 읽어요.", Modifier.padding(top = 6.dp))
+                            Hint("영어는 선생님마다 다른 AI 원어민 목소리로 읽어요. 처음 보는 단어가 든 문장만 기본 음성으로 읽어요.", Modifier.padding(top = 6.dp))
+                            Text("한국어 설명도 자연스럽게 (선택)", fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.padding(top = 12.dp))
+                            LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.KOREAN_VOICE, onDelete = {})
+                            Hint("받지 않으면 한국어는 휴대폰 기본 음성으로 읽어요.", Modifier.padding(top = 6.dp))
                         }
                         Text("내 목소리 알아듣기", fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.padding(top = 12.dp))
                         listOf("local" to "휴대폰 AI 듣기 · 멀리서도 잘 들림 (무료, 인터넷 없이)", "device" to "휴대폰 음성 인식 (무료)", "openai" to "OpenAI 음성 인식 (유료)").forEach { (k, t) ->

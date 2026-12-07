@@ -19,7 +19,7 @@ import kotlin.coroutines.resume
  * 음성 엔진 선택:
  *  - 기기 음성 (무료, 오프라인 가능): AndroidVoice
  *  - OpenAI 음성 (원어민처럼 자연스러움, 유료): 선생님마다 다른 목소리와 말투. 실패하면 자동으로 기기 음성.
- *  - 휴대폰 AI 음성 (Kokoro, 무료·오프라인): 영어는 선생님마다 다른 자연스러운 목소리, 한국어는 기기 음성.
+ *  - 휴대폰 AI 음성 (무료·오프라인): 영어는 Kokoro, 한국어는 Supertonic(받았으면) 또는 기기 음성.
  * 한 번 만든 음성은 휴대폰에 저장해 두고 다시 쓴다 (같은 문장은 요금이 다시 나가지 않음).
  */
 class TeacherVoice(context: Context, private val device: AndroidVoice, private val p: Progress) : Voice {
@@ -37,7 +37,7 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
     private fun names() = listOf(p.nameEn, p.surnameEn)
 
     /** 수업 시작 전에 미리 모델을 올려 둔다 (첫 문장이 늦지 않게). */
-    suspend fun warmUp() { if (p.voiceEngine == "local") withContext(Dispatchers.IO) { local.prepare(names()) } }
+    suspend fun warmUp() { if (p.voiceEngine == "local") withContext(Dispatchers.IO) { local.prepareKorean(); local.prepare(names()) } }
 
     private fun engine(): OpenAiSpeech? {
         if (p.voiceEngine != "openai" || p.openaiKeyEff().isBlank() || failures >= 3) return null
@@ -58,6 +58,10 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
             val done = withContext(Dispatchers.IO) { local.speak(text, who, rate / 0.9f, names()) }
             if (done || epoch.get() != my) return
             // 이 목소리가 못 읽는 문장(처음 보는 단어 등) → 기기 음성으로
+        }
+        if (p.voiceEngine == "local" && lang == Lang.KO && local.koreanAvailable) {
+            val done = withContext(Dispatchers.IO) { local.speakKorean(text, who, 1.05f) }
+            if (done || epoch.get() != my) return
         }
         val e = engine()
         if (e == null) { device.say(text, lang, rate, who); return }

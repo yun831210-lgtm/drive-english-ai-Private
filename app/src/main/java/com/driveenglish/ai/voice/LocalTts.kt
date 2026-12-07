@@ -10,15 +10,19 @@ import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsKokoroModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
+import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig
 import java.io.File
 
 /**
- * 휴대폰 AI 목소리 (Kokoro, 무료·오프라인). 영어 문장만 읽는다 — 한국어는 휴대폰 기본 음성이 읽는다.
+ * 휴대폰 AI 목소리 (무료·오프라인).
+ *  - 영어: Kokoro (선생님마다 다른 원어민 목소리)
+ *  - 한국어: Supertonic 3 (선택해서 받으면). 없으면 한국어는 휴대폰 기본 음성이 읽는다.
  *  - 사전에 없는 단어(처음 보는 이름 등)가 있으면 false 를 돌려주고, 그 문장은 기본 음성이 대신 읽는다.
  *  - 학습자 이름은 따로 발음 사전을 만들어 넣는다 (예: Yunho → jˈunhO).
  */
 class LocalTts(private val ctx: Context) {
     private var tts: OfflineTts? = null
+    private var ko: OfflineTts? = null
     private var words: Set<String> = emptySet()
     private var userNames = ""
     private val lock = Any()
@@ -26,6 +30,37 @@ class LocalTts(private val ctx: Context) {
     @Volatile private var track: AudioTrack? = null
 
     val available get() = LocalModels.isReady(ctx, LocalModels.Kind.VOICE)
+    val koreanAvailable get() = LocalModels.isReady(ctx, LocalModels.Kind.KOREAN_VOICE)
+
+    /** 한국어 모델을 메모리에 올린다. 블로킹 → IO 스레드에서. */
+    fun prepareKorean(): Boolean = synchronized(lock) {
+        if (ko != null) return true
+        if (!koreanAvailable) return false
+        val k = LocalModels.Kind.KOREAN_VOICE
+        fun f(n: String) = LocalModels.file(ctx, k, n).absolutePath
+        ko = runCatching {
+            OfflineTts(config = OfflineTtsConfig(model = OfflineTtsModelConfig(
+                supertonic = OfflineTtsSupertonicModelConfig(
+                    durationPredictor = f("duration_predictor.int8.onnx"), textEncoder = f("text_encoder.int8.onnx"),
+                    vectorEstimator = f("vector_estimator.int8.onnx"), vocoder = f("vocoder.int8.onnx"),
+                    ttsJson = f("tts.json"), unicodeIndexer = f("unicode_indexer.bin"), voiceStyle = f("voice.bin"),
+                ),
+                numThreads = 4,
+            )))
+        }.getOrNull()
+        ko != null
+    }
+
+    /** 한국어 읽기. 끝까지 읽었으면 true, 못 읽으면 false → 기본 음성으로. 블로킹 → IO 스레드에서. */
+    fun speakKorean(text: String, who: Teacher, speed: Float): Boolean {
+        if (!prepareKorean()) return false
+        val engine = ko ?: return false
+        val clean = text.replace(Regex("\\s+"), " ").trim()
+        if (clean.isBlank()) return true
+        // voice.bin 순서: F1~F5 (0~4), M1~M5 (5~9)
+        val sid = if (who.female) 0 else 5
+        return play(engine, clean, GenerationConfig(sid = sid, speed = speed.coerceIn(0.8f, 1.3f), numSteps = 6, extra = mapOf("lang" to "ko")))
+    }
 
     /** 모델을 메모리에 올린다 (처음 1~2초). 이름이 바뀌면 다시 만든다. 블로킹 → IO 스레드에서. */
     fun prepare(names: List<String>): Boolean = synchronized(lock) {
@@ -68,6 +103,11 @@ class LocalTts(private val ctx: Context) {
         if (clean.isBlank()) return true
         if (!Spoken.allKnown(clean, words)) return false
         val engine = tts ?: return false
+        return play(engine, clean, GenerationConfig(sid = voiceOf(who), speed = speed.coerceIn(0.6f, 1.3f), silenceScale = 0.25f))
+    }
+
+    /** 만들어지는 대로 바로 재생 (긴 설명도 기다리지 않게). 끝까지 읽었으면 true. */
+    private fun play(engine: OfflineTts, text: String, cfg: GenerationConfig): Boolean {
         stopFlag = false
         val rate = engine.sampleRate()
         val minBuf = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT)
@@ -81,9 +121,8 @@ class LocalTts(private val ctx: Context) {
         var written = 0
         return try {
             t.play()
-            // 문장이 만들어지는 대로 바로 재생 (긴 설명도 기다리지 않게)
             synchronized(lock) {
-                engine.generateWithConfigAndCallback(clean, GenerationConfig(sid = voiceOf(who), speed = speed.coerceIn(0.6f, 1.3f), silenceScale = 0.25f)) { samples ->
+                engine.generateWithConfigAndCallback(text, cfg) { samples ->
                     if (stopFlag) 0 else { t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size; 1 }
                 }
             }
@@ -92,7 +131,7 @@ class LocalTts(private val ctx: Context) {
                 val end = System.currentTimeMillis() + 3000
                 while (!stopFlag && t.playbackHeadPosition < written && System.currentTimeMillis() < end) Thread.sleep(30)
             }
-            true
+            written > 0 || stopFlag
         } catch (_: Exception) {
             written > 0   // 읽다가 실패: 이미 소리가 났으면 다시 읽지 않는다
         } finally {
@@ -102,7 +141,8 @@ class LocalTts(private val ctx: Context) {
 
     fun stop() { stopFlag = true; runCatching { track?.pause(); track?.flush() } }
 
-    fun release() = synchronized(lock) { tts?.release(); tts = null; userNames = "" }
+    fun release() = synchronized(lock) { tts?.release(); tts = null; userNames = ""; releaseKorean() }
+    fun releaseKorean() = synchronized(lock) { ko?.release(); ko = null }
 
     companion object {
         /** 선생님마다 다른 Kokoro 목소리 번호 (voices.bin 순서). */

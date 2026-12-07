@@ -47,7 +47,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun deleteModel(k: com.driveenglish.ai.voice.LocalModels.Kind) {
-        if (k == com.driveenglish.ai.voice.LocalModels.Kind.VOICE) { voice.local.release(); if (progress.voiceEngine == "local") progress.voiceEngine = "device" }
+        if (k == com.driveenglish.ai.voice.LocalModels.Kind.KOREAN_VOICE) voice.local.releaseKorean()
+        else if (k == com.driveenglish.ai.voice.LocalModels.Kind.VOICE) { voice.local.release(); if (progress.voiceEngine == "local") progress.voiceEngine = "device" }
         else { ears.local.release(); if (progress.sttEngine == "local") progress.sttEngine = "device" }
         com.driveenglish.ai.voice.LocalModels.delete(getApplication(), k)
         touch()

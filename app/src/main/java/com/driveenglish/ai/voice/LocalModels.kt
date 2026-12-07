@@ -17,6 +17,7 @@ import java.net.URL
  * 휴대폰 AI 모델 (무료, 인터넷 없이 동작) 내려받기·관리.
  *  - 목소리: Kokoro v1.0 (int8) — 자연스러운 영어 원어민 목소리 여러 개
  *  - 듣기: Whisper base (int8) — 영어·한국어 음성 인식
+ *  - 한국어 목소리: Supertonic 3 (int8) — 자연스러운 한국어 (선택)
  * 모델 파일은 공개 모델 저장소(Hugging Face, 안 되면 GitHub)에서 한 번만 받아 앱 안에 저장한다.
  * 키도 요금도 필요 없다.
  */
@@ -24,6 +25,7 @@ object LocalModels {
     enum class Kind(val title: String, val dir: String, val approxMb: Int) {
         VOICE("휴대폰 AI 목소리", "kokoro-int8-multi-lang-v1_0", 130),
         EARS("휴대폰 AI 듣기", "whisper-base", 160),
+        KOREAN_VOICE("휴대폰 AI 한국어 목소리", "supertonic-3-int8", 100),
     }
 
     sealed class State {
@@ -42,6 +44,13 @@ object LocalModels {
             listOf("model.int8.onnx" to "model.int8.onnx", "voices.bin" to "voices.bin", "tokens.txt" to "tokens.txt", "lexicon-us-en.txt" to "lexicon-us-en.txt"),
             "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
             "kokoro-int8-multi-lang-v1_0",
+        ),
+        Kind.KOREAN_VOICE to Source(
+            "csukuangfj/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+            listOf("duration_predictor.int8.onnx", "text_encoder.int8.onnx", "vector_estimator.int8.onnx", "vocoder.int8.onnx",
+                "tts.json", "unicode_indexer.bin", "voice.bin").map { it to it },
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+            "sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
         ),
         Kind.EARS to Source(
             "csukuangfj/sherpa-onnx-whisper-base",
