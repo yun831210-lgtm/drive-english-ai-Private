@@ -1033,7 +1033,7 @@ fun SettingsScreen(m: AppModel) {
                         Hint("목소리가 기계 같으면: 휴대폰 설정 → 일반 → 글자 읽어주기 → 기본 엔진을 Google 음성 인식 및 합성으로 바꾸고 영어 음성 데이터를 설치해 주세요.")
                     }
                 }
-                else -> Page("학습", null) {
+                else -> Page("학습", null, subtitle = "앱 버전 ${com.driveenglish.ai.BuildConfig.VERSION_NAME}") {
                     Panel(Modifier.fillMaxWidth()) {
                         Text("레벨 (1년 과정 시작 위치)", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         Content.LEVELS.forEach { lv ->

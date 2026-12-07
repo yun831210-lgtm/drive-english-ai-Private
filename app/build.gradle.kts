@@ -24,16 +24,30 @@ android {
         applicationId = "com.driveenglish.ai"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // 빌드할 때마다 번호가 올라가야 휴대폰이 "업데이트"로 알아본다
+        val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionCode = run
+        versionName = "1.0.$run"
         buildConfigField("String", "EMBED_CLAUDE", "\"${hideKey(System.getenv("EMBED_CLAUDE_KEY") ?: "")}\"")
         buildConfigField("String", "EMBED_OPENAI", "\"${hideKey(System.getenv("EMBED_OPENAI_KEY") ?: "")}\"")
     }
 
+    // 모든 빌드를 같은 키로 서명한다. 빌드마다 키가 바뀌면 휴대폰이 업데이트를 거부한다.
+    // (가족용 앱이라 저장소에 둔 서명 키. 스토어 배포용 키가 아님)
+    signingConfigs {
+        create("family") {
+            storeFile = file("signing/family.keystore")
+            storePassword = "driveenglish"
+            keyAlias = "family"
+            keyPassword = "driveenglish"
+        }
+    }
+
     buildTypes {
+        debug { signingConfig = signingConfigs.getByName("family") }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("family")
         }
     }
     compileOptions {
