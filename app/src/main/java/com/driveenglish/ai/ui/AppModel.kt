@@ -39,6 +39,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         progress.embeddedClaude = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_CLAUDE)
         progress.embeddedOpenai = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_OPENAI)
         com.driveenglish.ai.voice.LocalModels.refresh(app)
+        // 앱에 들어 있는 휴대폰 AI 모델(목소리·듣기)을 처음 한 번 꺼내 둔다
+        viewModelScope.launch { com.driveenglish.ai.voice.LocalModels.installBundled(app) }
     }
 
     /** 휴대폰 AI 모델 내려받기 (화면을 옮겨도 계속 받는다). 받기 전에는 자동으로 휴대폰 기본 기능이 대신한다. */

@@ -1219,11 +1219,12 @@ fun LocalModelCard(m: AppModel, kind: com.driveenglish.ai.voice.LocalModels.Kind
                         Text("✓ ${kind.title} 준비됨", fontWeight = FontWeight.Bold, color = Good, fontSize = 15.sp)
                         Hint("휴대폰에 ${com.driveenglish.ai.voice.LocalModels.sizeMb(ctx, kind)}MB 저장됨")
                     }
-                    OutlinedButton(onClick = { m.deleteModel(kind); onDelete() }, shape = TileShape) { Text("지우기") }
+                    if (!com.driveenglish.ai.voice.LocalModels.isBundled(ctx, kind))
+                        OutlinedButton(onClick = { m.deleteModel(kind); onDelete() }, shape = TileShape) { Text("지우기") }
                 }
             }
             is com.driveenglish.ai.voice.LocalModels.State.Downloading -> {
-                Text("${kind.title} 내려받는 중… ${s.percent}%", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text("${kind.title} ${if (com.driveenglish.ai.voice.LocalModels.isBundled(ctx, kind)) "준비" else "내려받는"} 중… ${s.percent}%", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 LinearProgressIndicator(progress = { s.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                 Hint("${s.note} · 다른 화면으로 가도 계속 받아요")
             }

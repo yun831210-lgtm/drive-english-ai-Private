@@ -49,13 +49,13 @@ class Progress(private val kv: KeyValue) {
     var embeddedOpenai = ""
     fun claudeKeyEff() = claudeKey.ifBlank { embeddedClaude }
     fun openaiKeyEff() = openaiKey.ifBlank { embeddedOpenai }
-    var sttEngine = "device"           // 음성 인식: "device" (휴대폰) 또는 "openai" (AI 음성 인식, 멀리서도 잘 들림)
+    var sttEngine = "local"            // 음성 인식: "local" (휴대폰 AI, 기본) / "device" (휴대폰 기본) / "openai" (유료)
     var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
     var gapMs = 700                    // 문장 사이 쉬는 시간 (천천히 진행)
     var koreanHelp = KoreanHelp.ALWAYS
     var pauseOnCall = true
     var autoStart = true               // 앱을 열면 몇 초 뒤 자동으로 출발
-    var voiceEngine = "device"         // "device" (무료 기기 음성) 또는 "openai" (자연스러운 원어민 음성, OpenAI 키 필요)
+    var voiceEngine = "local"          // "local" (휴대폰 AI 목소리, 기본) / "device" (기기 기본 음성) / "openai" (유료)
 
     // 기록
     val secByDay = mutableMapOf<String, Int>()
@@ -95,7 +95,7 @@ class Progress(private val kv: KeyValue) {
             rate = o.optDouble("rate", 0.8).toFloat()
             waitSec = o.optInt("waitSec", 12)
             carMic = o.optBoolean("carMic", false)
-            sttEngine = o.optString("sttEngine", "device")
+            sttEngine = o.optString("sttEngine", "local")
             lastMinutes = o.optInt("lastMinutes", 20); xp = o.optInt("xp", 0); memory = o.optString("memory", ""); story = o.optString("story", "")
             nameKo = o.optString("nameKo", ""); nameEn = o.optString("nameEn", ""); surnameEn = o.optString("surnameEn", ""); gender = o.optString("gender", "")
             gapMs = o.optInt("gapMs", 700)
@@ -104,7 +104,9 @@ class Progress(private val kv: KeyValue) {
             koreanHelp = runCatching { KoreanHelp.valueOf(o.optString("koreanHelp")) }.getOrDefault(KoreanHelp.ALWAYS)
             pauseOnCall = o.optBoolean("pauseOnCall", true)
             autoStart = o.optBoolean("autoStart", true)
-            voiceEngine = o.optString("voiceEngine", "device")
+            voiceEngine = o.optString("voiceEngine", "local")
+            // 설정 3판: 휴대폰 AI 목소리·듣기가 앱에 들어가서 기본으로 (무료 기본 기능을 쓰던 사람만 바꾼다. 유료 OpenAI 선택은 그대로)
+            if (o.optInt("settingsVer", 1) < 3) { if (voiceEngine == "device") voiceEngine = "local"; if (sttEngine == "device") sttEngine = "local" }
             cur = o.optInt("cur", Curriculum.firstOfLevel(level)).coerceIn(0, Curriculum.TOTAL - 1)
             lessonCur = o.optInt("lessonCur", -1)
             doneLesson = o.optInt("doneLesson", -1)
@@ -154,7 +156,7 @@ class Progress(private val kv: KeyValue) {
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
         o.put("nameKo", nameKo).put("nameEn", nameEn).put("surnameEn", surnameEn).put("gender", gender)
         o.put("lastMinutes", lastMinutes).put("xp", xp).put("memory", memory).put("story", story)
-        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 2)
+        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 3)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
         o.put("sec", JSONObject(secByDay as Map<*, *>))

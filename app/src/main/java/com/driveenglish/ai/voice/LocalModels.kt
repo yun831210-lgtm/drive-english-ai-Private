@@ -76,6 +76,15 @@ object LocalModels {
         }
     }
 
+    /** 앱 안(assets/models)에 모델이 들어 있는지. 들어 있으면 내려받지 않고 꺼내 쓰기만 한다. */
+    fun isBundled(ctx: Context, k: Kind): Boolean =
+        runCatching { ctx.assets.list("models/${k.dir}")?.toSet().orEmpty().containsAll(SOURCES.getValue(k).files.map { it.first }) }.getOrDefault(false)
+
+    /** 앱 시작 때: 앱에 들어 있는 모델을 휴대폰 저장소로 꺼내 둔다 (처음 한 번, 몇 초). */
+    suspend fun installBundled(ctx: Context) {
+        Kind.entries.filter { !isReady(ctx, it) && isBundled(ctx, it) }.forEach { download(ctx, it) }
+    }
+
     fun sizeMb(ctx: Context, k: Kind): Int = ((dir(ctx, k).walkTopDown().filter { it.isFile }.sumOf { it.length() }) / (1024 * 1024)).toInt()
 
     fun delete(ctx: Context, k: Kind) {
@@ -96,7 +105,8 @@ object LocalModels {
         val tmp = File(target.parentFile, target.name + ".part")
         try {
             tmp.deleteRecursively(); tmp.mkdirs()
-            val ok = runCatching { fromHuggingFace(src, tmp, st) }.getOrDefault(false) ||
+            val ok = runCatching { fromAssets(ctx, k, src, tmp, st) }.getOrDefault(false) ||
+                runCatching { fromHuggingFace(src, tmp, st) }.getOrDefault(false) ||
                 runCatching { fromGitHubTar(src, tmp, st) }.getOrElse { throw it }
             if (!ok) throw IllegalStateException("모델 파일을 찾지 못했어요")
             target.deleteRecursively()
@@ -120,6 +130,19 @@ object LocalModels {
         c.connect()
         if (c.responseCode !in 200..299) { c.disconnect(); throw java.io.FileNotFoundException("HTTP ${c.responseCode}") }
         return c
+    }
+
+    /** 앱 안에 들어 있는 모델 꺼내기 (인터넷 필요 없음). */
+    private fun fromAssets(ctx: Context, k: Kind, src: Source, out: File, st: MutableStateFlow<State>): Boolean {
+        if (!isBundled(ctx, k)) return false
+        val total = src.files.sumOf { (name, _) -> runCatching { ctx.assets.openFd("models/${k.dir}/$name").use { it.length } }.getOrDefault(0L) }.coerceAtLeast(1)
+        var got = 0L
+        for ((name, _) in src.files) {
+            ctx.assets.open("models/${k.dir}/$name").use { input ->
+                File(out, name).outputStream().use { o -> copy(input, o) { n -> got += n; st.value = State.Downloading((got * 100 / total).toInt().coerceIn(0, 99), "앱에 들어 있는 모델 준비 중") } }
+            }
+        }
+        return src.files.all { File(out, it.first).length() > 0 }
     }
 
     /** 필요한 파일만 하나씩 받는다 (가장 작고 빠름). */

@@ -58,6 +58,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
+    // 앱에 넣은 AI 모델 파일은 압축하지 않는다 (처음 실행 때 빨리 꺼내도록)
+    androidResources { noCompress += listOf("onnx", "bin") }
     packaging {
         resources {
             excludes += setOf("META-INF/*.kotlin_module", "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*",
