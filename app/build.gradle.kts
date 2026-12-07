@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -11,7 +13,7 @@ fun hideKey(s: String): String {
     if (s.isBlank()) return ""
     val mix = "DriveEnglishAI-family".toByteArray()
     val b = s.trim().toByteArray()
-    return java.util.Base64.getEncoder().encodeToString(ByteArray(b.size) { (b[it].toInt() xor mix[it % mix.size].toInt()).toByte() })
+    return Base64.getEncoder().encodeToString(ByteArray(b.size) { (b[it].toInt() xor mix[it % mix.size].toInt()).toByte() })
 }
 
 android {
