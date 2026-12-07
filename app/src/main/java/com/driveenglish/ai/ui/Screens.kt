@@ -1015,7 +1015,7 @@ fun SettingsScreen(m: AppModel) {
                         }
                         if ((engine == "openai" || stt == "openai")) {
                             keyField(openaiKey, "OpenAI API 키 (목소리·듣기용)") { openaiKey = it }
-                            Hint(if (stt == "openai") "AI 음성 인식: 휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄여서 보내요. 거치대에 둔 채로 평소 목소리로 말해도 잘 알아들어요. 한 문장에 1원도 안 들어요."
+                            Hint(if (stt == "openai") "AI 음성 인식: 휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄여서 보내요. 거치대에 둔 채로 평소 목소리로 말해도 잘 알아들어요. 짧은 대답 하나에 몇 원 정도 들어요."
                                 else "선생님마다 다른 원어민 목소리로 읽어 줘요. 같은 문장은 저장해 두고 다시 요금이 나가지 않아요.", Modifier.padding(top = 6.dp))
                         }
                         HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)

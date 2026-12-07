@@ -30,7 +30,7 @@ import kotlin.math.sqrt
  * 원거리 음성 인식 (AI 음성 인식).
  *  - 마이크 소리를 직접 녹음하면서 자동 음량 조절·잡음 제거를 켜고, 작게 들어온 목소리는 소프트웨어로 키운다.
  *  - 주변 소음 크기를 계속 재서 그보다 확실히 큰 소리가 나면 "말 시작", 2초 조용하면 "말 끝"으로 본다.
- *  - 녹음한 문장을 OpenAI 음성 인식(gpt-4o-mini-transcribe)으로 글자로 바꾼다. 한국식 발음·먼 거리에 강하다.
+ *  - 녹음한 문장을 OpenAI 음성 인식(gpt-transcribe)으로 글자로 바꾼다. 한국식 발음·먼 거리에 강하다.
  *  - 키가 없거나, 꺼져 있거나, 실패하면 휴대폰 기본 음성 인식(fallback)을 그대로 쓴다.
  */
 class AiEars(private val context: Context, private val p: Progress, private val fallback: Ears, private val onPartial: (String) -> Unit) : Ears {
@@ -63,7 +63,7 @@ class AiEars(private val context: Context, private val p: Progress, private val 
                 f.writeBytes(wav(boost(pcm)))
                 val params = TranscriptionCreateParams.builder()
                     .file(f.toPath())
-                    .model(AudioModel.GPT_4O_MINI_TRANSCRIBE)
+                    .model(AudioModel.GPT_TRANSCRIBE)
                     .prompt("A Korean adult practicing English while driving. Usually English with a Korean accent, sometimes Korean.")
                     .build()
                 client().audio().transcriptions().create(params).transcription().map { it.text() }.orElse("").trim()
