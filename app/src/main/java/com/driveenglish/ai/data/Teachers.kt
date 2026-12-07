@@ -1,7 +1,7 @@
 package com.driveenglish.ai.data
 
 /**
- * 상황별 선생님. 각자 말투, 억양(미국/영국/호주), 목소리(기기 음성 높낮이 · OpenAI 음성)가 다르다.
+ * 상황별 선생님. 각자 말투, 억양(미국/호주), 목소리(기기 음성 높낮이 · OpenAI 음성)가 다르다.
  * 하나 쌤은 한국어로 설명해 주는 진행자, 나머지는 영어로 대화하는 원어민 역할.
  */
 data class Teacher(
@@ -27,9 +27,9 @@ object Teachers {
     val JAKE = Teacher("jake", "Jake", "동네 친구 · 카페 바리스타 · 미국", "US", false, 0.95f, "ash", 0xFFF2A93B,
         "Jake, a laid-back American barista and friend. Casual everyday English, friendly jokes, natural contractions.",
         "Relaxed, friendly young American man, casual and upbeat.")
-    val GRACE = Teacher("grace", "Grace", "호텔·항공 직원 · 영국", "GB", true, 1.0f, "fable", 0xFF8B5CF6,
-        "Grace, a polite British hotel and airline staff member. Courteous service English.",
-        "Polite, professional British service staff, clear and courteous.")
+    val GRACE = Teacher("grace", "Grace", "호텔·항공 직원 · 미국", "US", true, 1.0f, "sage", 0xFF8B5CF6,
+        "Grace, a polite American hotel and airline staff member. Courteous service English.",
+        "Polite, professional American service staff, clear and courteous.")
     val BROWN = Teacher("brown", "Officer Brown", "입국 심사관 · 미국", "US", false, 0.85f, "onyx", 0xFF475569,
         "Officer Brown, a calm but formal immigration officer. Short, direct questions.",
         "Formal, calm immigration officer. Neutral, direct, not unfriendly.")

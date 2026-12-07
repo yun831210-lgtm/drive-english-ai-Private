@@ -38,6 +38,19 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     init {
         progress.embeddedClaude = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_CLAUDE)
         progress.embeddedOpenai = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_OPENAI)
+        com.driveenglish.ai.voice.LocalModels.refresh(app)
+    }
+
+    /** 휴대폰 AI 모델 내려받기 (화면을 옮겨도 계속 받는다). 받기 전에는 자동으로 휴대폰 기본 기능이 대신한다. */
+    fun downloadModel(k: com.driveenglish.ai.voice.LocalModels.Kind) {
+        viewModelScope.launch { com.driveenglish.ai.voice.LocalModels.download(getApplication(), k) }
+    }
+
+    fun deleteModel(k: com.driveenglish.ai.voice.LocalModels.Kind) {
+        if (k == com.driveenglish.ai.voice.LocalModels.Kind.VOICE) { voice.local.release(); if (progress.voiceEngine == "local") progress.voiceEngine = "device" }
+        else { ears.local.release(); if (progress.sttEngine == "local") progress.sttEngine = "device" }
+        com.driveenglish.ai.voice.LocalModels.delete(getApplication(), k)
+        touch()
     }
 
     val voice = TeacherVoice(app, AndroidVoice(app), progress)
@@ -138,6 +151,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun start(plan: Plan, minutes: Int? = null) {
         com.driveenglish.ai.voice.LessonService.start(getApplication())
         car.begin()
+        // 휴대폰 AI 모델을 미리 올려 둔다 (첫 인사는 한국어라 그동안 준비된다)
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            voice.warmUp()
+            if (progress.sttEngine == "local") ears.local.prepare()
+        }
         coach.start(plan, minutes)
         viewModelScope.launch {
             coach.state.first { it.running }

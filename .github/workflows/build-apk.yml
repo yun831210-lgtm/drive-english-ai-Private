@@ -21,6 +21,18 @@ jobs:
           echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
           echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > local.properties
           yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Download on-device speech engine (sherpa-onnx AAR)
+        env:
+          SHERPA_ONNX_VERSION: "2.0.3"
+        run: |
+          mkdir -p app/libs
+          for i in 1 2 3 4; do
+            curl -fSL --retry 3 -o app/libs/sherpa-onnx.aar \
+              "https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SHERPA_ONNX_VERSION}/sherpa-onnx-${SHERPA_ONNX_VERSION}.aar" && break
+            sleep $((i * 10))
+          done
+          ls -lh app/libs/sherpa-onnx.aar
+          unzip -l app/libs/sherpa-onnx.aar | grep -E "classes.jar|arm64-v8a" | head
       - name: Build
         env:
           # 가족용 내장 키: 저장소가 비공개일 때만 넘긴다. 공개 저장소의 APK 에는 키가 절대 들어가지 않는다.

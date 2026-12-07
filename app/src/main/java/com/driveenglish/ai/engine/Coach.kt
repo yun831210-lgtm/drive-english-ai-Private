@@ -735,7 +735,7 @@ Return JSON {"items":[{"qKo":"short fun spoken Korean question, e.g. 카페에�
         ko("보너스 코너, 미니 드라마! 주인공은 바로 여러분이에요. 잠깐만 기다려 주세요.")
         val o = ask("""Write the next episode of an ongoing light, funny audio drama where the learner is the main character.
 Story so far: ${p.story.ifBlank { "nothing yet. Start a new story: the learner meets the cast during everyday life." }}
-Cast: Jake (laid-back barista friend), Mia (bubbly Australian traveler), Daniel (business coach), Grace (British hotel staff), Emma (cheerful teacher).
+Cast: Jake (laid-back barista friend), Mia (bubbly Australian traveler), Daniel (business coach), Grace (American hotel staff), Emma (cheerful teacher).
 Tie it to this week's theme: $weekTitle. Keep the English at the learner's level. Small twists and humor are great.
 Return JSON {"titleKo":"short Korean episode title","introKo":"1 or 2 short Korean sentences setting the scene",
 "lines":[{"who":"jake|mia|daniel|grace|emma","line":"what that character says to the learner","lineKo":"Korean meaning","model":"natural short answer the learner could say","hintKo":"short Korean hint"}] (exactly 3),

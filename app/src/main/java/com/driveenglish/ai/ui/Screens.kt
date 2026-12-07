@@ -1006,16 +1006,24 @@ fun SettingsScreen(m: AppModel) {
                 2 -> Page("목소리·듣기", null) {
                     Panel(Modifier.fillMaxWidth()) {
                         Text("선생님 목소리", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                        listOf("device" to "휴대폰 기본 음성 (무료)", "openai" to "OpenAI 원어민 음성 (가장 자연스러움, 유료)").forEach { (k, t) ->
+                        listOf("local" to "휴대폰 AI 목소리 · 자연스러운 원어민 (무료, 인터넷 없이)", "device" to "휴대폰 기본 음성 (무료)", "openai" to "OpenAI 원어민 음성 (유료)").forEach { (k, t) ->
                             RadioRow(engine == k, { engine = k }) { Text(t, fontSize = 15.sp) }
                         }
+                        if (engine == "local") {
+                            LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.VOICE, onDelete = { engine = "device" })
+                            Hint("영어는 선생님마다 다른 AI 원어민 목소리로, 한국어 설명은 휴대폰 기본 음성으로 읽어요. 처음 보는 단어가 든 문장만 기본 음성으로 읽어요.", Modifier.padding(top = 6.dp))
+                        }
                         Text("내 목소리 알아듣기", fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.padding(top = 12.dp))
-                        listOf("device" to "휴대폰 음성 인식 (무료)", "openai" to "AI 음성 인식 · 멀리서도 잘 들림 (OpenAI 키, 유료)").forEach { (k, t) ->
+                        listOf("local" to "휴대폰 AI 듣기 · 멀리서도 잘 들림 (무료, 인터넷 없이)", "device" to "휴대폰 음성 인식 (무료)", "openai" to "OpenAI 음성 인식 (유료)").forEach { (k, t) ->
                             RadioRow(stt == k, { stt = k }) { Text(t, fontSize = 15.sp) }
+                        }
+                        if (stt == "local") {
+                            LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.EARS, onDelete = { stt = "device" })
+                            Hint("휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄인 뒤, 휴대폰 안의 AI(Whisper)가 알아들어요. 영어·한국어 모두 돼요. 요금도 인터넷도 필요 없어요.", Modifier.padding(top = 6.dp))
                         }
                         if ((engine == "openai" || stt == "openai")) {
                             keyField(openaiKey, "OpenAI API 키 (목소리·듣기용)") { openaiKey = it }
-                            Hint(if (stt == "openai") "AI 음성 인식: 휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄여서 보내요. 거치대에 둔 채로 평소 목소리로 말해도 잘 알아들어요. 짧은 대답 하나에 몇 원 정도 들어요."
+                            Hint(if (stt == "openai") "OpenAI 음성 인식: 휴대폰이 직접 녹음하면서 작은 목소리는 키우고 잡음은 줄여서 보내요. 짧은 대답 하나에 몇 원 정도 들어요."
                                 else "선생님마다 다른 원어민 목소리로 읽어 줘요. 같은 문장은 저장해 두고 다시 요금이 나가지 않아요.", Modifier.padding(top = 6.dp))
                         }
                         HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
@@ -1188,6 +1196,40 @@ fun TeachersScreen(m: AppModel, back: (() -> Unit)?) {
                         }
                     }
                     if (row.size < cols) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+
+/** 휴대폰 AI 모델 상태: 내려받기 / 받는 중 / 준비됨 / 실패. */
+@Composable
+fun LocalModelCard(m: AppModel, kind: com.driveenglish.ai.voice.LocalModels.Kind, onDelete: () -> Unit) {
+    val ctx = LocalContext.current
+    val st by com.driveenglish.ai.voice.LocalModels.state(kind).collectAsState()
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(TileShape).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp)) {
+        when (val s = st) {
+            is com.driveenglish.ai.voice.LocalModels.State.Ready -> {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("✓ ${kind.title} 준비됨", fontWeight = FontWeight.Bold, color = Good, fontSize = 15.sp)
+                        Hint("휴대폰에 ${com.driveenglish.ai.voice.LocalModels.sizeMb(ctx, kind)}MB 저장됨")
+                    }
+                    OutlinedButton(onClick = { m.deleteModel(kind); onDelete() }, shape = TileShape) { Text("지우기") }
+                }
+            }
+            is com.driveenglish.ai.voice.LocalModels.State.Downloading -> {
+                Text("${kind.title} 내려받는 중… ${s.percent}%", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                LinearProgressIndicator(progress = { s.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                Hint("${s.note} · 다른 화면으로 가도 계속 받아요")
+            }
+            else -> {
+                if (s is com.driveenglish.ai.voice.LocalModels.State.Failed) Text("내려받지 못했어요: ${s.why}", color = Bad, fontSize = 14.sp, modifier = Modifier.padding(bottom = 6.dp))
+                Text("처음 한 번만 AI 모델을 내려받아요 (약 ${kind.approxMb}MB, 와이파이 권장).", fontSize = 14.sp)
+                Hint("받기 전에는 휴대폰 기본 기능으로 수업해요.", Modifier.padding(top = 2.dp))
+                Button(onClick = { m.downloadModel(kind) }, shape = TileShape, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 52.dp)) {
+                    Text(if (s is com.driveenglish.ai.voice.LocalModels.State.Failed) "다시 받기" else "내려받기", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

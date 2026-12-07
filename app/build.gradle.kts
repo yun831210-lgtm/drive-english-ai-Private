@@ -29,6 +29,8 @@ android {
         versionCode = run
         versionName = "1.0.$run"
         buildConfigField("String", "EMBED_CLAUDE", "\"${hideKey(System.getenv("EMBED_CLAUDE_KEY") ?: "")}\"")
+        // 휴대폰 AI(목소리·듣기) 엔진은 64비트 ARM 휴대폰용만 넣는다 (갤럭시 폴드 등). 앱 크기를 줄이려고.
+        ndk { abiFilters += "arm64-v8a" }
         buildConfigField("String", "EMBED_OPENAI", "\"${hideKey(System.getenv("EMBED_OPENAI_KEY") ?: "")}\"")
     }
 
@@ -68,6 +70,12 @@ dependencies {
     // AI: Anthropic(Claude) / OpenAI(ChatGPT) 공식 Java SDK
     implementation("com.anthropic:anthropic-java:3.17.0")
     implementation("com.openai:openai-java:4.119.0")
+
+    // 휴대폰 AI 목소리(Kokoro)·듣기(Whisper): sherpa-onnx (오프라인 음성 엔진, Apache-2.0).
+    // AAR 은 빌드 때 워크플로가 GitHub 릴리스에서 app/libs 로 받아 온다 (저장소에는 넣지 않음).
+    implementation(files("libs/sherpa-onnx.aar"))
+    // 모델 예비 내려받기(.tar.bz2) 풀기
+    implementation("org.apache.commons:commons-compress:1.27.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("androidx.core:core-ktx:1.16.0")

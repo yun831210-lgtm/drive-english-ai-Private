@@ -27,19 +27,23 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
- * 원거리 음성 인식 (AI 음성 인식).
+ * 원거리 음성 인식 (AI 음성 인식). OpenAI(유료) 또는 휴대폰 AI(Whisper, 무료·오프라인).
  *  - 마이크 소리를 직접 녹음하면서 자동 음량 조절·잡음 제거를 켜고, 작게 들어온 목소리는 소프트웨어로 키운다.
  *  - 주변 소음 크기를 계속 재서 그보다 확실히 큰 소리가 나면 "말 시작", 2초 조용하면 "말 끝"으로 본다.
  *  - 녹음한 문장을 OpenAI 음성 인식(gpt-transcribe)으로 글자로 바꾼다. 한국식 발음·먼 거리에 강하다.
  *  - 키가 없거나, 꺼져 있거나, 실패하면 휴대폰 기본 음성 인식(fallback)을 그대로 쓴다.
  */
 class AiEars(private val context: Context, private val p: Progress, private val fallback: Ears, private val onPartial: (String) -> Unit) : Ears {
+    /** 휴대폰 AI 듣기 (무료·오프라인 Whisper). sttEngine == "local" 일 때. */
+    val local = LocalStt(context)
     @Volatile private var stop = false
     private var clientKey = ""
     private var client: OpenAIClient? = null
     @Volatile private var failures = 0
 
-    private fun enabled() = p.sttEngine == "openai" && p.openaiKeyEff().isNotBlank() && failures < 3
+    private fun cloud() = p.sttEngine == "openai" && p.openaiKeyEff().isNotBlank() && failures < 3
+    private fun onDevice() = p.sttEngine == "local" && local.available
+    private fun enabled() = cloud() || onDevice()
 
     private fun client(): OpenAIClient {
         if (clientKey != p.openaiKeyEff() || client == null) {
@@ -57,6 +61,13 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         val pcm = withContext(Dispatchers.IO) { record(maxWaitMs) } ?: return null   // 마이크 권한 없음
         if (pcm.isEmpty() || stop) return ""
         onPartial("…")
+        if (onDevice()) {
+            // 영어를 기대하면 영어로만, 아니면 영어·한국어 자동 구분
+            val heard = withContext(Dispatchers.IO) { local.transcribe(boost(pcm), englishOnly = expect.isNotBlank()) }
+                ?: return fallback.listen(maxWaitMs, expect)
+            if (heard.isNotBlank()) onPartial(heard)
+            return heard
+        }
         val text = withContext(Dispatchers.IO) {
             runCatching {
                 val f = File(context.cacheDir, "utterance.wav")
