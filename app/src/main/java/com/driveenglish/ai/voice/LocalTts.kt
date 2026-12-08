@@ -122,9 +122,9 @@ class LocalTts(private val ctx: Context) {
         return try {
             t.play()
             synchronized(lock) {
-                engine.generateWithConfigAndCallback(text, cfg) { samples ->
-                    if (stopFlag) 0 else { t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size; 1 }
-                }
+                val feed = Feed(t)
+                engine.generateWithConfigAndCallback(text, cfg, feed)
+                written = feed.written
             }
             if (!stopFlag) {
                 // 남은 소리가 다 나올 때까지 기다린다
@@ -132,10 +132,24 @@ class LocalTts(private val ctx: Context) {
                 while (!stopFlag && t.playbackHeadPosition < written && System.currentTimeMillis() < end) Thread.sleep(30)
             }
             written > 0 || stopFlag
-        } catch (_: Exception) {
+        } catch (_: Throwable) {
             written > 0   // 읽다가 실패: 이미 소리가 났으면 다시 읽지 않는다
         } finally {
             runCatching { t.stop() }; t.release(); if (track === t) track = null
+        }
+    }
+
+    /**
+     * 엔진이 소리 조각을 만들 때마다 부르는 함수.
+     * 엔진(JNI)은 invoke(float[]) → Integer 모양의 함수를 찾는다. Kotlin 람다는 이 모양이 아닐 수 있어서
+     * (그러면 앱이 꺼진다) 정확한 모양의 클래스로 만든다.
+     */
+    private inner class Feed(private val t: AudioTrack) : (FloatArray) -> Int {
+        var written = 0
+        override fun invoke(samples: FloatArray): Int {
+            if (stopFlag) return 0
+            t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size
+            return 1
         }
     }
 
