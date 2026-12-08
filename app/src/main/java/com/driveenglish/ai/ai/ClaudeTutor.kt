@@ -26,6 +26,8 @@ class ClaudeTutor(apiKey: String, private val model: String = DEFAULT_MODEL) : T
         .build()
 
     override fun complete(system: String, turns: List<Turn>, depth: Depth): String {
+        // 대화 중 바로 답해야 하는 일(FAST)은 가장 빠른 Haiku 로: 기다림이 짧아야 대화처럼 느껴진다. 수업 만들기(CAREFUL)는 고른 모델로.
+        val model = if (depth == Depth.FAST) FAST_MODEL else this.model
         val b = MessageCreateParams.builder()
             .model(model)
             .maxTokens(if (depth == Depth.CAREFUL) 16000L else 4000L)
@@ -63,6 +65,7 @@ class ClaudeTutor(apiKey: String, private val model: String = DEFAULT_MODEL) : T
 
     companion object {
         const val DEFAULT_MODEL = "claude-opus-5-5"
+        const val FAST_MODEL = "claude-haiku-5-5"
         val MODELS = listOf("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5")
     }
 }

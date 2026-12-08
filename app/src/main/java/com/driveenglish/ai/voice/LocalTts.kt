@@ -74,7 +74,7 @@ class LocalTts(private val ctx: Context) {
             tts = CrashGuard.watch(CrashGuard.Part.VOICE) { OfflineTts(config = OfflineTtsConfig(
                 model = OfflineTtsModelConfig(
                     kokoro = OfflineTtsKokoroModelConfig(
-                        model = LocalModels.file(ctx, k, "model.int8.onnx").absolutePath,
+                        model = LocalModels.file(ctx, k, "model.onnx").absolutePath,
                         voices = LocalModels.file(ctx, k, "voices.bin").absolutePath,
                         tokens = LocalModels.file(ctx, k, "tokens.txt").absolutePath,
                         lexicon = extra.absolutePath + "," + LocalModels.file(ctx, k, "lexicon-us-en.txt").absolutePath,
@@ -114,7 +114,7 @@ class LocalTts(private val ctx: Context) {
         if (!Spoken.allKnown(clean, words)) return null
         val sp = (Math.round(speed.coerceIn(0.6f, 1.4f) * 100) / 100f)
         val sid = voiceOf(who)
-        return Job(false, clean, GenerationConfig(sid = sid, speed = sp, silenceScale = 0.2f), sha("kokoro|$sid|$sp|$clean"))
+        return Job(false, clean, GenerationConfig(sid = sid, speed = sp, silenceScale = 0.2f), sha("kokoro32|$sid|$sp|$clean"))
     }
 
     private fun koJob(text: String, who: Teacher, speed: Float): Job? {
@@ -238,12 +238,12 @@ class LocalTts(private val ctx: Context) {
     }
 
     /**
-     * 끝에 0.4초 조용한 소리를 덧붙인다. 블루투스·차 스피커는 소리가 늦게 나와서,
+     * 끝에 0.3초 조용한 소리를 덧붙인다. 블루투스·차 스피커는 소리가 늦게 나와서,
      * 마지막 소리까지 다 나오기 전에 멈추면 말끝이 잘린다. 덧붙인 조용한 소리까지 기다리면 말끝이 다 나온다.
      */
     private fun padTail(t: AudioTrack, rate: Int): Int {
         if (stopFlag) return 0
-        val n = rate * 2 / 5
+        val n = rate * 3 / 10
         runCatching { t.write(FloatArray(n), 0, n, AudioTrack.WRITE_BLOCKING) }.onFailure { return 0 }
         return n
     }

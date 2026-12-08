@@ -15,18 +15,18 @@ import java.net.URL
 
 /**
  * 휴대폰 AI 모델 (무료, 인터넷 없이 동작) 내려받기·관리.
- *  - 목소리: Kokoro v1.0 (int8) — 자연스러운 영어 원어민 목소리 여러 개
- *  - 듣기: Whisper base (int8) — 영어·한국어 음성 인식
+ *  - 목소리: Kokoro v1.0 (압축하지 않은 원본: 쇳소리가 덜 나고 오히려 더 빠르다) — 자연스러운 영어 원어민 목소리 여러 개
+ *  - 듣기: Whisper small (int8) — 한국식 발음의 영어도 잘 알아듣고, 한국어로 말하면 한국어로 적는다
+ *  - 말 시작·끝 감지: Silero VAD
  *  - 한국어 목소리: Supertonic 3 (int8) — 자연스러운 한국어 (선택)
  * 모델 파일은 공개 모델 저장소(Hugging Face, 안 되면 GitHub)에서 한 번만 받아 앱 안에 저장한다.
  * 키도 요금도 필요 없다.
  */
 object LocalModels {
     enum class Kind(val title: String, val dir: String, val approxMb: Int) {
-        VOICE("휴대폰 AI 목소리", "kokoro-int8-multi-lang-v1_0", 130),
-        EARS("휴대폰 AI 정밀 듣기", "whisper-base", 160),
+        VOICE("휴대폰 AI 목소리", "kokoro-multi-lang-v1_0", 330),
+        EARS("휴대폰 AI 듣기", "whisper-small", 375),
         KOREAN_VOICE("휴대폰 AI 한국어 목소리", "supertonic-3-int8", 100),
-        FAST_EARS("휴대폰 AI 빠른 듣기", "sense-voice-int8", 230),
         VAD("말 시작·끝 감지", "silero-vad", 2),
     }
 
@@ -43,10 +43,10 @@ object LocalModels {
     // (저장할 이름, 저장소 안 경로)
     private val SOURCES = mapOf(
         Kind.VOICE to Source(
-            "csukuangfj/kokoro-int8-multi-lang-v1_0",
-            listOf("model.int8.onnx" to "model.int8.onnx", "voices.bin" to "voices.bin", "tokens.txt" to "tokens.txt", "lexicon-us-en.txt" to "lexicon-us-en.txt"),
-            "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
-            "kokoro-int8-multi-lang-v1_0",
+            "csukuangfj/kokoro-multi-lang-v1_0",
+            listOf("model.onnx" to "model.onnx", "voices.bin" to "voices.bin", "tokens.txt" to "tokens.txt", "lexicon-us-en.txt" to "lexicon-us-en.txt"),
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+            "kokoro-multi-lang-v1_0",
         ),
         Kind.KOREAN_VOICE to Source(
             "csukuangfj/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
@@ -56,16 +56,10 @@ object LocalModels {
             "sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
         ),
         Kind.EARS to Source(
-            "csukuangfj/sherpa-onnx-whisper-base",
-            listOf("encoder.int8.onnx" to "base-encoder.int8.onnx", "decoder.int8.onnx" to "base-decoder.int8.onnx", "tokens.txt" to "base-tokens.txt"),
-            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
-            "sherpa-onnx-whisper-base",
-        ),
-        Kind.FAST_EARS to Source(
-            "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
-            listOf("model.int8.onnx" to "model.int8.onnx", "tokens.txt" to "tokens.txt"),
-            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2",
-            "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+            "csukuangfj/sherpa-onnx-whisper-small",
+            listOf("encoder.int8.onnx" to "small-encoder.int8.onnx", "decoder.int8.onnx" to "small-decoder.int8.onnx", "tokens.txt" to "small-tokens.txt"),
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2",
+            "sherpa-onnx-whisper-small",
         ),
         Kind.VAD to Source("", listOf("silero_vad.onnx" to "silero_vad.onnx"), "", "",
             direct = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"),
@@ -93,6 +87,8 @@ object LocalModels {
 
     /** 앱 시작 때: 앱에 들어 있는 모델을 휴대폰 저장소로 꺼내 둔다 (처음 한 번, 몇 초). */
     suspend fun installBundled(ctx: Context) {
+        // 예전 버전 모델(압축 목소리·작은 듣기·빠른 듣기)은 더 쓰지 않으니 지워서 저장 공간을 돌려준다
+        listOf("kokoro-int8-multi-lang-v1_0", "whisper-base", "sense-voice-int8").forEach { runCatching { File(File(ctx.filesDir, "models"), it).deleteRecursively() } }
         Kind.entries.filter { !isReady(ctx, it) && isBundled(ctx, it) }.forEach { download(ctx, it) }
     }
 

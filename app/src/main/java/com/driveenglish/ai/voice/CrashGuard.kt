@@ -13,7 +13,7 @@ import java.io.File
  *  - 그 밖의 오류도 내용을 저장해 두었다가 다음 실행 때 보여 준다 (복사해서 보낼 수 있게).
  */
 object CrashGuard {
-    enum class Part(val title: String) { VOICE("휴대폰 AI 목소리(영어)"), KOREAN("휴대폰 AI 한국어 목소리"), EARS("휴대폰 AI 듣기"), FAST_EARS("휴대폰 AI 빠른 듣기"), VAD("말 시작·끝 감지") }
+    enum class Part(val title: String) { VOICE("휴대폰 AI 목소리(영어)"), KOREAN("휴대폰 AI 한국어 목소리"), EARS("휴대폰 AI 듣기"), VAD("말 시작·끝 감지") }
 
     private lateinit var app: Context
     private fun dir() = File(app.filesDir, "guard").apply { mkdirs() }

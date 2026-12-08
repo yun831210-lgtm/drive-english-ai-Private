@@ -1038,10 +1038,9 @@ fun SettingsScreen(m: AppModel) {
                             RadioRow(stt == k, { stt = k }) { Text(t, fontSize = 15.sp) }
                         }
                         if (stt == "local") {
-                            LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.FAST_EARS, onDelete = {})
                             LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.EARS, onDelete = {})
                             LocalModelCard(m, com.driveenglish.ai.voice.LocalModels.Kind.VAD, onDelete = {})
-                            Hint("휴대폰 안의 AI가 목소리가 나는 순간과 멈춘 순간을 알아채고(차 소음과 구분), 빠른 듣기 AI가 바로 글자로 바꿔요. 영어로 따라 말할 때 잘 안 들리면 정밀 듣기(Whisper)로 한 번 더 들어요. 요금도 인터넷도 필요 없어요.", Modifier.padding(top = 6.dp))
+                            Hint("휴대폰 안의 AI가 목소리가 시작되고 멈추는 순간을 알아채고(차 소음과 구분), 듣기 AI(Whisper)가 글자로 바꿔요. 한국식 발음의 영어도 잘 알아듣고, 한국어로 말하면 한국어로 적어요. 요금도 인터넷도 필요 없어요.", Modifier.padding(top = 6.dp))
                         }
                         if ((engine == "openai" || stt == "openai")) {
                             keyField(openaiKey, "OpenAI API 키 (목소리·듣기용)") { openaiKey = it }
@@ -1234,7 +1233,6 @@ fun LocalModelCard(m: AppModel, kind: com.driveenglish.ai.voice.LocalModels.Kind
         val part = when (kind) {
             com.driveenglish.ai.voice.LocalModels.Kind.VOICE -> com.driveenglish.ai.voice.CrashGuard.Part.VOICE
             com.driveenglish.ai.voice.LocalModels.Kind.KOREAN_VOICE -> com.driveenglish.ai.voice.CrashGuard.Part.KOREAN
-            com.driveenglish.ai.voice.LocalModels.Kind.FAST_EARS -> com.driveenglish.ai.voice.CrashGuard.Part.FAST_EARS
             com.driveenglish.ai.voice.LocalModels.Kind.VAD -> com.driveenglish.ai.voice.CrashGuard.Part.VAD
             else -> com.driveenglish.ai.voice.CrashGuard.Part.EARS
         }

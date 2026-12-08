@@ -51,7 +51,7 @@ class Progress(private val kv: KeyValue) {
     fun openaiKeyEff() = openaiKey.ifBlank { embeddedOpenai }
     var sttEngine = "local"            // 음성 인식: "local" (휴대폰 AI, 기본) / "device" (휴대폰 기본) / "openai" (유료)
     var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
-    var gapMs = 400                    // 문장 사이 쉬는 시간
+    var gapMs = 250                    // 문장 사이 쉬는 시간
     var koreanHelp = KoreanHelp.ALWAYS
     var pauseOnCall = true
     var autoStart = true               // 앱을 열면 몇 초 뒤 자동으로 출발
@@ -112,6 +112,8 @@ class Progress(private val kv: KeyValue) {
             // 설정 3판: 휴대폰 AI 목소리·듣기가 앱에 들어가서 기본으로 (무료 기본 기능을 쓰던 사람만 바꾼다. 유료 OpenAI 선택은 그대로)
             // 설정 4판: "전체적으로 느리다" → 기본 속도를 쓰던 사람은 조금 빠르게
             if (o.optInt("settingsVer", 1) < 4) { if (rate in 0.75f..0.85f) rate = 0.9f; if (gapMs >= 600) gapMs = 400 }
+            // 설정 5판: "대화하는 느낌으로 조금 더 빠르게" → 문장 사이 틈을 줄인다
+            if (o.optInt("settingsVer", 1) < 5) { if (gapMs in 300..500) gapMs = 250 }
             if (o.optInt("settingsVer", 1) < 3) { if (voiceEngine == "device") voiceEngine = "local"; if (sttEngine == "device") sttEngine = "local" }
             cur = o.optInt("cur", Curriculum.firstOfLevel(level)).coerceIn(0, Curriculum.TOTAL - 1)
             lessonCur = o.optInt("lessonCur", -1)
@@ -164,7 +166,7 @@ class Progress(private val kv: KeyValue) {
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
         o.put("nameKo", nameKo).put("nameEn", nameEn).put("surnameEn", surnameEn).put("gender", gender)
         o.put("lastMinutes", lastMinutes).put("xp", xp).put("memory", memory).put("story", story)
-        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 4)
+        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 5)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson).put("segDone", JSONArray(segDone.toList())).put("resumeSeg", resumeSeg).put("resumeItem", resumeItem)
         o.put("sec", JSONObject(secByDay as Map<*, *>))

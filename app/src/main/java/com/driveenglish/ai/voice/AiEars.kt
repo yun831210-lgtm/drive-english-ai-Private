@@ -60,28 +60,28 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         stop = false
         val device = onDevice()
         var early: String? = null
+        var checkedText: String? = null          // 마지막으로 확인할 때 알아들은 말 (그 뒤로 말을 더 안 했으면 그대로 쓴다)
         val pcm = withContext(Dispatchers.IO) {
-            record(maxWaitMs, device, onTalk = { soFar ->
-                // 말하는 동안: 지금까지 알아들은 말을 화면에 보여 준다 (빠른 듣기가 있을 때만)
-                if (device && local.prepareFast()) local.transcribe(boost(soFar), englishOnly = expect.isNotBlank(), quick = true)?.let { if (it.isNotBlank()) onPartial(it) }
-            }) { soFar ->
+            record(maxWaitMs, device) { soFar ->
                 // 잠깐 멈췄을 때: 휴대폰 AI 로 지금까지 말을 알아듣고, 문장이 끝났으면 바로 끝낸다
                 if (!device) return@record true
-                val t = local.transcribe(boost(soFar), englishOnly = expect.isNotBlank(), quick = true) ?: return@record true
+                val t = local.transcribe(boost(soFar))?.let { fix(it) } ?: return@record true
+                checkedText = t
+                if (t.isNotBlank()) onPartial(t)
                 if (Endpoint.complete(t, expect)) { early = t; true } else false
             }
         } ?: return null   // 마이크 권한 없음
         if (pcm.isEmpty() || stop) return ""
-        // 자유 대답은 확인할 때 알아들은 말을 그대로. 따라 말하기는 채점용으로 정밀하게 한 번 더 듣는다.
-        early?.let { e -> if (expect.isBlank() || !device) { if (e.isNotBlank()) onPartial(e); return e } }
-        onPartial("…")
+        early?.let { return it }
         if (device) {
-            // 영어를 기대하면 영어로만, 아니면 영어·한국어 자동 구분
-            val heard = withContext(Dispatchers.IO) { local.transcribe(boost(pcm), englishOnly = expect.isNotBlank()) }
+            checkedText?.let { if (!voiceAfterCheck) return it }   // 확인한 뒤로 말이 없었다: 다시 들을 필요 없음
+            onPartial("…")
+            val heard = withContext(Dispatchers.IO) { local.transcribe(boost(pcm))?.let { fix(it) } }
                 ?: return fallback.listen(maxWaitMs, expect)
             if (heard.isNotBlank()) onPartial(heard)
             return heard
         }
+        onPartial("…")
         val text = withContext(Dispatchers.IO) {
             runCatching {
                 val f = File(context.cacheDir, "utterance.wav")
@@ -102,14 +102,19 @@ class AiEars(private val context: Context, private val p: Progress, private val 
 
     override fun cancel() { stop = true; fallback.cancel() }
 
+    /** 내 영어 이름이 비슷하게 들리면 내 이름으로 고친다. */
+    private fun fix(t: String) = if (p.nameEn.isNotBlank()) LocalStt.fixName(t, p.nameEn.trim()) else t
+
     // ---------------- 녹음 + 말 시작/끝 감지 ----------------
     /**
      * 말한 부분만 잘라서 16kHz 모노 PCM 으로 돌려준다. 말이 없으면 빈 배열, 마이크를 못 쓰면 null.
      *  - 말 시작·끝은 휴대폰 AI 감지기(Silero)로 판단한다: 차 소음·음악과 사람 목소리를 구분한다. 없으면 소리 크기로 판단.
-     *  - 0.4초 멈추면 문장이 끝났는지 확인 → 끝났으면 바로 끝. 끝나지 않았으면(and, the… 로 끝남) 2.5초까지 기다린다.
+     *  - 0.55초 멈추면 문장이 끝났는지 확인 → 끝났으면 바로 끝. 끝나지 않았으면(and, the… 로 끝남) 2.5초까지 기다린다.
      */
     @SuppressLint("MissingPermission")
-    private suspend fun record(maxWaitMs: Long, device: Boolean, onTalk: (ShortArray) -> Unit, finished: (ShortArray) -> Boolean): ShortArray? {
+    @Volatile private var voiceAfterCheck = true
+
+    private suspend fun record(maxWaitMs: Long, device: Boolean, finished: (ShortArray) -> Boolean): ShortArray? {
         val rate = 16_000
         val frame = 512   // 32ms (감지기 한 번 분량)
         val frameMs = 32
@@ -122,7 +127,7 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         val agc = if (AutomaticGainControl.isAvailable()) runCatching { AutomaticGainControl.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
         val ns = if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
         val vad = local.newVad()   // 유료 듣기에서도 말 시작·끝 감지에 쓴다
-        val checkMs = if (device) 400 else 800        // 이만큼 멈추면 문장이 끝났는지 확인
+        val checkMs = if (device) 550 else 800        // 이만큼 멈추면 문장이 끝났는지 확인
         val endMs = if (vad != null) 1500 else 2000   // 확인 못 했을 때 이만큼 조용하면 끝
         val waitMoreMs = 2500                          // 문장이 덜 끝났으면 이만큼 기다린다
         val out = ShortArrayBuilder()
@@ -132,7 +137,7 @@ class AiEars(private val context: Context, private val p: Progress, private val 
             val t0 = System.currentTimeMillis()
             var floor = -1.0                           // 주변 소음 크기 (감지기가 없을 때)
             var speechFrames = 0; var talking = false; var quietMs = 0; var spokenMs = 0
-            var checked = false; var incomplete = false; var lastTalk = 0
+            var checked = false; var incomplete = false; voiceAfterCheck = true
             while (coroutineContext.isActive && !stop) {
                 val chunk = readFull(rec, frame) ?: continue
                 val now = System.currentTimeMillis() - t0
@@ -153,14 +158,12 @@ class AiEars(private val context: Context, private val p: Progress, private val 
                     else if (now > maxWaitMs) break
                 } else {
                     out.add(chunk); spokenMs += frameMs
-                    if (voice) { quietMs = 0; checked = false; incomplete = false } else if (silent) quietMs += frameMs
+                    if (voice) { quietMs = 0; checked = false; incomplete = false; voiceAfterCheck = true } else if (silent) quietMs += frameMs
                     if (quietMs >= checkMs && !checked && spokenMs >= 400) {
-                        checked = true
+                        checked = true; voiceAfterCheck = false
                         if (finished(out.build())) break else incomplete = true
                     }
                     if (quietMs >= (if (incomplete) waitMoreMs else endMs) || spokenMs > 30_000) break
-                    // 말하는 동안 1.2초마다 알아들은 말을 보여 준다
-                    if (voice && spokenMs - lastTalk >= 1200) { lastTalk = spokenMs; onTalk(out.build()) }
                 }
             }
             if (!talking || spokenMs < 250) return ShortArray(0)

@@ -109,13 +109,15 @@ sealed class Plan(val kind: String) {
 private val COMMANDS: Map<String, Cmd> = buildMap {
     fun add(c: Cmd, vararg w: String) = w.forEach { put(it, c) }
     add(Cmd.PAUSE, "pause", "멈춰", "멈춰요", "일시정지", "잠깐 멈춰", "잠깐만")
-    add(Cmd.REPEAT, "repeat", "again", "say again", "say it again", "one more time", "다시", "다시요", "다시 말해", "한 번 더", "한번 더")
+    add(Cmd.REPEAT, "repeat", "again", "say again", "say it again", "one more time", "pardon", "sorry", "what", "다시", "다시요", "다시 말해", "한 번 더", "한번 더", "다시 한 번 말해", "다시 한 번", "뭐라고 했어")
     add(Cmd.SKIP, "skip", "next", "next one", "pass", "다음", "다음요", "넘어가", "넘어가자", "패스")
     add(Cmd.HINT, "hint", "힌트", "모르겠어", "모르겠어요", "잘 모르겠어요", "i don t know", "i dont know")
     add(Cmd.SLOWER, "slower", "slow down", "천천히", "더 천천히", "천천히요")
     add(Cmd.KOREAN, "korean", "in korean", "한국어", "한국어로", "무슨 뜻이야", "무슨 뜻이에요", "뭐라고", "뭐라고요", "설명")
     add(Cmd.SAVE, "save", "bookmark", "저장", "저장해")
 }
+private val NODS = listOf("I see.", "Oh, okay.", "Got it.", "Right.", "Okay.", "Oh, I see.")
+private val COMMANDS_TIGHT: Map<String, Cmd> = COMMANDS.mapKeys { it.key.replace(" ", "") }
 
 class Coach(
     private val p: Progress,
@@ -238,7 +240,7 @@ class Coach(
     private suspend fun listen(maxMs: Long = p.waitSec * 1000L, expect: String = ""): String? {
         gate()
         if (pending != null) return ""          // 이미 눌린 버튼 명령부터 처리
-        delay(250)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게
+        delay(120)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게 (목소리 끝에 이미 조용한 틈이 있다)
         voice.beep()
         _state.update { it.copy(status = Status.LISTENING, heard = "") }
         val said = if (expect.isBlank()) ears.listen(maxMs) else ears.listen(maxMs, expect)
@@ -261,7 +263,10 @@ class Coach(
     private fun command(t: String): Cmd? {
         val s = t.lowercase().replace(Regex("[^\\p{L}\\p{N} ]"), " ").replace(Regex("\\s+"), " ").trim()
             .removeSuffix(" please").removeSuffix(" 해 줘").removeSuffix(" 해줘").removeSuffix(" 해 주세요").removeSuffix(" 주세요").trim()
-        return COMMANDS[s]
+        COMMANDS[s]?.let { return it }
+        // 띄어쓰기는 음성 인식마다 달라서 ("다시 한번 말해주세요" / "다시 한 번 말해 주세요") 붙여서도 비교한다
+        val tight = s.replace(" ", "").removeSuffix("주세요").removeSuffix("줘").removeSuffix("요")
+        return COMMANDS_TIGHT[tight] ?: COMMANDS_TIGHT[tight.removeSuffix("해")]
     }
 
     /** 처리한 명령: 반복이 필요하면 true. */
@@ -678,12 +683,13 @@ Return JSON:
             history += question to said
             _state.update { it.copy(status = Status.THINKING) }
             val convo = history.joinToString("\n") { "You: ${it.first}\nLearner: ${it.second}" }
-            val o = ask("""You are chatting like a friendly native speaker in a car, about "$topic".
+            val o = thinkWhileNodding { ask("""You are chatting like a friendly native speaker in a car, about "$topic".
 Conversation so far:
 $convo
 If the learner spoke Korean, give the English for what they meant as "fix".
 Reply naturally to the learner's last answer in one short sentence, then ask exactly one new follow-up question. Keep it short.
-Return JSON: {"ok":true if understandable English,"fix":"a more natural English version of the learner's last answer, empty if already natural","fixKo":"Korean meaning of fix","goodKo":"one short Korean sentence on what they did well","tipKo":"one or two short Korean sentences on what to fix and why, naming the wrong and right words, empty if no fix","vocab":0-100,"grammar":0-100,"clarity":0-100,"reply":"your reply plus question","replyKo":"Korean meaning of reply"}""")
+The learner's words come from speech recognition in a noisy car and may be misheard: guess what they most likely meant, and never ask them to repeat just because of odd words.
+Return JSON: {"ok":true if understandable English,"fix":"a more natural English version of the learner's last answer, empty if already natural","fixKo":"Korean meaning of fix","goodKo":"one short Korean sentence on what they did well","tipKo":"one or two short Korean sentences on what to fix and why, naming the wrong and right words, empty if no fix","vocab":0-100,"grammar":0-100,"clarity":0-100,"reply":"your reply plus question","replyKo":"Korean meaning of reply"}""") }
             p.asked += 1
             if (o == null) { question = "Interesting! Tell me more."; questionKo = "흥미롭네요! 더 얘기해 주세요."; continue }
             val fg = Grade(o.optBoolean("ok", true), o.optString("fix"), o.optString("fixKo"), "", o.optString("goodKo"), o.optString("tipKo"),
@@ -704,6 +710,15 @@ Return JSON: {"ok":true if understandable English,"fix":"a more natural English 
         }
         en("That was a great chat!", 1f)
     }
+
+    /** AI 가 답을 만드는 동안 짧게 맞장구를 쳐서, 조용히 기다리지 않고 대화하는 느낌이 나게 한다. */
+    private suspend fun <T> thinkWhileNodding(work: suspend () -> T): T = coroutineScope {
+        val job = async { work() }
+        delay(150)
+        if (job.isActive) en(NODS[(nod++) % NODS.size], 1f)
+        job.await()
+    }
+    private var nod = 0
 
     // ---------------- 재미: 점수·콤보·등급 ----------------
     private var combo = 0

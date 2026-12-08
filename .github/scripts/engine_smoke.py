@@ -3,15 +3,15 @@
 import json, subprocess, sys, time, os
 
 A = sys.argv[1]  # app/src/main/assets/models
-STEPS = ["kokoro", "supertonic", "whisper", "sensevoice", "vad"]
+STEPS = ["kokoro", "supertonic", "whisper", "vad"]
 
 def kokoro():
     import sherpa_onnx, numpy as np
-    d = f"{A}/kokoro-int8-multi-lang-v1_0"
+    d = f"{A}/kokoro-multi-lang-v1_0"
     with open("/tmp/user-lexicon.txt", "w") as f:
         f.write("yunho ˈ j u n h O\nkim k ˈ i m\n")
     cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=f"{d}/model.int8.onnx", voices=f"{d}/voices.bin", tokens=f"{d}/tokens.txt",
+        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=f"{d}/model.onnx", voices=f"{d}/voices.bin", tokens=f"{d}/tokens.txt",
             lexicon=f"/tmp/user-lexicon.txt,{d}/lexicon-us-en.txt", lang="en-us"), num_threads=4))
     assert cfg.validate()
     t0 = time.time(); tts = sherpa_onnx.OfflineTts(cfg); print("load", round(time.time() - t0, 2), "s")
@@ -42,7 +42,7 @@ def supertonic():
 
 def whisper():
     import sherpa_onnx, numpy as np
-    d = f"{A}/whisper-base"
+    d = f"{A}/whisper-small"
     rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f"{d}/encoder.int8.onnx", decoder=f"{d}/decoder.int8.onnx", tokens=f"{d}/tokens.txt",
                                                     language="en", num_threads=4, tail_paddings=1000)
     x = np.load("/tmp/en.npy"); sr = json.load(open("/tmp/en.json"))["sr"]
@@ -59,16 +59,6 @@ def _en16k():
     import numpy as np
     x = np.load("/tmp/en.npy"); sr = json.load(open("/tmp/en.json"))["sr"]
     idx = (np.arange(int(len(x) * 16000 / sr)) * sr / 16000).astype(int); return x[idx].astype(np.float32)
-
-def sensevoice():
-    import sherpa_onnx, numpy as np
-    d = f"{A}/sense-voice-int8"
-    rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=f"{d}/model.int8.onnx", tokens=f"{d}/tokens.txt", language="", use_itn=True, num_threads=4)
-    y = _en16k()
-    s = rec.create_stream(); s.accept_waveform(16000, y); t0 = time.time(); rec.decode_stream(s)
-    print("auto ->", repr(s.result.text), "in", round(time.time() - t0, 2), "s for", round(len(y) / 16000, 2), "s audio")
-    s = rec.create_stream(); s.accept_waveform(16000, np.zeros(16000, dtype=np.float32)); rec.decode_stream(s)
-    print("silence ->", repr(s.result.text))
 
 def vad():
     import sherpa_onnx, numpy as np

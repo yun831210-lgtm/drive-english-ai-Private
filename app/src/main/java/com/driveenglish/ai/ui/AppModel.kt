@@ -162,7 +162,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         // 휴대폰 AI 모델을 미리 올려 둔다 (첫 인사는 한국어라 그동안 준비된다)
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             voice.warmUp()
-            if (progress.sttEngine == "local") { ears.local.prepareFast(); ears.local.prepare() }
+            if (progress.sttEngine == "local") ears.local.prepare()
         }
         coach.start(plan, minutes)
         viewModelScope.launch {

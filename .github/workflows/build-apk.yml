@@ -33,31 +33,29 @@ jobs:
           done
           ls -lh app/libs/sherpa-onnx.aar
           unzip -l app/libs/sherpa-onnx.aar | grep -E "classes.jar|arm64-v8a" | head
-      - name: Bundle on-device AI models into the app (voice, Korean voice, listening)
+      - name: Bundle on-device AI models into the app (voice, Korean voice, listening, voice detection)
         run: |
           set -e
           base=https://github.com/k2-fsa/sherpa-onnx/releases/download
           get() { for i in 1 2 3 4; do curl -fSL --retry 3 -o "$2" "$1" && return 0; sleep $((i * 10)); done; return 1; }
           mkdir -p /tmp/m && cd /tmp/m
           A=$GITHUB_WORKSPACE/app/src/main/assets/models
-          # 영어 목소리: Kokoro v1.0 int8
-          get $base/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2 k.tar.bz2 && tar xjf k.tar.bz2 && rm k.tar.bz2
-          mkdir -p $A/kokoro-int8-multi-lang-v1_0
-          cp kokoro-int8-multi-lang-v1_0/{model.int8.onnx,voices.bin,tokens.txt,lexicon-us-en.txt} $A/kokoro-int8-multi-lang-v1_0/
+          # 영어 목소리: Kokoro v1.0 원본(fp32) — 압축(int8)판의 쇳소리가 없고, 시험에서 오히려 3배 빨랐다
+          get $base/tts-models/kokoro-multi-lang-v1_0.tar.bz2 k.tar.bz2 && tar xjf k.tar.bz2 && rm k.tar.bz2
+          mkdir -p $A/kokoro-multi-lang-v1_0
+          cp kokoro-multi-lang-v1_0/{model.onnx,voices.bin,tokens.txt,lexicon-us-en.txt} $A/kokoro-multi-lang-v1_0/
+          rm -rf kokoro-multi-lang-v1_0
           # 한국어 목소리: Supertonic 3 int8
           get $base/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 s.tar.bz2 && tar xjf s.tar.bz2 && rm s.tar.bz2
           mkdir -p $A/supertonic-3-int8
           cp sherpa-onnx-supertonic-3-tts-int8-2026-05-11/{duration_predictor.int8.onnx,text_encoder.int8.onnx,vector_estimator.int8.onnx,vocoder.int8.onnx,tts.json,unicode_indexer.bin,voice.bin} $A/supertonic-3-int8/
-          # 듣기: Whisper base int8 (영어·한국어)
-          get $base/asr-models/sherpa-onnx-whisper-base.tar.bz2 w.tar.bz2 && tar xjf w.tar.bz2 && rm w.tar.bz2
-          mkdir -p $A/whisper-base
-          cp sherpa-onnx-whisper-base/base-encoder.int8.onnx $A/whisper-base/encoder.int8.onnx
-          cp sherpa-onnx-whisper-base/base-decoder.int8.onnx $A/whisper-base/decoder.int8.onnx
-          cp sherpa-onnx-whisper-base/base-tokens.txt $A/whisper-base/tokens.txt
-          # 빠른 듣기: SenseVoice int8 (영어·한국어 자동, 빠름)
-          get $base/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2 sv.tar.bz2 && tar xjf sv.tar.bz2 && rm sv.tar.bz2
-          mkdir -p $A/sense-voice-int8
-          cp sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/{model.int8.onnx,tokens.txt} $A/sense-voice-int8/
+          # 듣기: Whisper small int8 — 한국식 발음·차 소음 시험에서 가장 정확
+          get $base/asr-models/sherpa-onnx-whisper-small.tar.bz2 w.tar.bz2 && tar xjf w.tar.bz2 && rm w.tar.bz2
+          mkdir -p $A/whisper-small
+          cp sherpa-onnx-whisper-small/small-encoder.int8.onnx $A/whisper-small/encoder.int8.onnx
+          cp sherpa-onnx-whisper-small/small-decoder.int8.onnx $A/whisper-small/decoder.int8.onnx
+          cp sherpa-onnx-whisper-small/small-tokens.txt $A/whisper-small/tokens.txt
+          rm -rf sherpa-onnx-whisper-small
           # 말 시작·끝 감지: Silero VAD
           mkdir -p $A/silero-vad
           get $base/asr-models/silero_vad.onnx $A/silero-vad/silero_vad.onnx
