@@ -136,7 +136,7 @@ class LocalTts(private val ctx: Context) {
             runCatching {
                 val job = make() ?: return@runCatching
                 if (job.text.isBlank() || cacheFile(job.key).exists()) return@runCatching
-                while (liveWaiting) Thread.sleep(50)   // 지금 읽는 문장이 먼저
+                while (liveWaiting || listening) Thread.sleep(50)   // 지금 읽는 문장이 먼저, 내가 말하는 동안은 쉰다 (알아듣기에 휴대폰 힘을 몰아준다)
                 CrashGuard.watch(if (job.korean) CrashGuard.Part.KOREAN else CrashGuard.Part.VOICE) {
                     synchronized(lock) {
                         val engine = (if (job.korean) ko else tts) ?: return@synchronized
@@ -266,7 +266,7 @@ class LocalTts(private val ctx: Context) {
         private val parts = ArrayList<FloatArray>()
         fun collected(): FloatArray { val out = FloatArray(parts.sumOf { it.size }); var i = 0; parts.forEach { it.copyInto(out, i); i += it.size }; return out }
         override fun invoke(samples: FloatArray): Int {
-            if (background) { if (liveWaiting) { aborted = true; return 0 }; parts.add(samples.copyOf()); return 1 }
+            if (background) { if (liveWaiting || listening) { aborted = true; return 0 }; parts.add(samples.copyOf()); return 1 }
             if (stopFlag) return 0
             parts.add(samples.copyOf())
             t?.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size
@@ -280,6 +280,8 @@ class LocalTts(private val ctx: Context) {
     fun releaseKorean() = synchronized(lock) { ko?.release(); ko = null }
 
     companion object {
+        /** 내가 말하고 알아듣는 동안 true: 다음 문장 미리 만들기를 멈춘다. */
+        @Volatile @JvmStatic var listening = false
         /** 선생님마다 다른 Kokoro 목소리 번호 (voices.bin 순서). */
         fun voiceOf(t: Teacher): Int = when (t.id) {
             "hana" -> 9      // af_sarah

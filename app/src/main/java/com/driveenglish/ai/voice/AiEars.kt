@@ -57,6 +57,11 @@ class AiEars(private val context: Context, private val p: Progress, private val 
 
     override suspend fun listen(maxWaitMs: Long, expect: String): String? {
         if (!enabled()) return fallback.listen(maxWaitMs, expect)
+        LocalTts.listening = true
+        try { return listenAi(maxWaitMs, expect) } finally { LocalTts.listening = false }
+    }
+
+    private suspend fun listenAi(maxWaitMs: Long, expect: String): String? {
         stop = false
         val device = onDevice()
         var early: String? = null
@@ -68,13 +73,14 @@ class AiEars(private val context: Context, private val p: Progress, private val 
                 val t = local.transcribe(boost(soFar))?.let { fix(it) } ?: return@record true
                 checkedText = t
                 if (t.isNotBlank()) onPartial(t)
-                if (Endpoint.complete(t, expect)) { early = t; true } else false
+                if (Endpoint.complete(t, expect)) { early = t; true } else { early = null; false }
             }
         } ?: return null   // 마이크 권한 없음
         if (pcm.isEmpty() || stop) return ""
-        early?.let { return it }
+        // 확인한 뒤로 말을 더 하지 않았을 때만 확인 결과를 그대로 쓴다 (더 말했으면 처음부터 다시 알아듣는다)
+        if (!voiceAfterCheck) early?.let { return it }
         if (device) {
-            checkedText?.let { if (!voiceAfterCheck) return it }   // 확인한 뒤로 말이 없었다: 다시 들을 필요 없음
+            if (!voiceAfterCheck) checkedText?.let { return it }
             onPartial("…")
             val heard = withContext(Dispatchers.IO) { local.transcribe(boost(pcm))?.let { fix(it) } }
                 ?: return fallback.listen(maxWaitMs, expect)
@@ -114,14 +120,18 @@ class AiEars(private val context: Context, private val p: Progress, private val 
     @SuppressLint("MissingPermission")
     @Volatile private var voiceAfterCheck = true
 
+    /**
+     * 마이크는 쉬지 않고 계속 읽는다. 문장이 끝났는지 확인(알아듣기, 휴대폰에서 1~3초)은 다른 스레드에서 하고,
+     * 그동안 들어온 말도 놓치지 않는다. 확인하는 사이에 다시 말하기 시작했으면 그 확인 결과는 버린다.
+     * (예전에는 확인하는 동안 마이크를 못 읽어서 "I'm … Sungjun" 의 뒷말이 사라졌다)
+     */
     private suspend fun record(maxWaitMs: Long, device: Boolean, finished: (ShortArray) -> Boolean): ShortArray? {
         val rate = 16_000
         val frame = 512   // 32ms (감지기 한 번 분량)
         val frameMs = 32
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val rec = runCatching {
-            // 넉넉한 버퍼(2초): 중간에 알아듣기를 하는 동안에도 말소리를 놓치지 않게
-            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuf, rate * 2 * 2))
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuf, rate * 2 * 8))
         }.getOrNull() ?: return null
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
         val agc = if (AutomaticGainControl.isAvailable()) runCatching { AutomaticGainControl.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
@@ -132,6 +142,8 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         val waitMoreMs = 2500                          // 문장이 덜 끝났으면 이만큼 기다린다
         val out = ShortArrayBuilder()
         val pre = ArrayDeque<ShortArray>()             // 말 시작 직전 0.5초도 함께 (첫 소리가 잘리지 않게)
+        val exec = java.util.concurrent.Executors.newSingleThreadExecutor()
+        var check: java.util.concurrent.Future<Boolean>? = null
         try {
             rec.startRecording()
             val t0 = System.currentTimeMillis()
@@ -156,19 +168,32 @@ class AiEars(private val context: Context, private val p: Progress, private val 
                     speechFrames = if (voice) speechFrames + 1 else max(0, speechFrames - 1)
                     if (speechFrames >= (if (vad != null) 3 else 4)) { talking = true; pre.forEach { out.add(it) }; pre.clear(); quietMs = 0 }   // 0.1초 이상 목소리 → 말 시작
                     else if (now > maxWaitMs) break
-                } else {
-                    out.add(chunk); spokenMs += frameMs
-                    if (voice) { quietMs = 0; checked = false; incomplete = false; voiceAfterCheck = true } else if (silent) quietMs += frameMs
-                    if (quietMs >= checkMs && !checked && spokenMs >= 400) {
-                        checked = true; voiceAfterCheck = false
-                        if (finished(out.build())) break else incomplete = true
-                    }
-                    if (quietMs >= (if (incomplete) waitMoreMs else endMs) || spokenMs > 30_000) break
+                    continue
                 }
+                out.add(chunk); spokenMs += frameMs
+                if (voice) { quietMs = 0; checked = false; incomplete = false; voiceAfterCheck = true } else if (silent) quietMs += frameMs
+                // 잠깐 멈췄다: 다른 스레드에서 확인 시작 (마이크는 계속 읽는다)
+                if (quietMs >= checkMs && !checked && check == null && spokenMs >= 400) {
+                    checked = true; voiceAfterCheck = false
+                    val snap = out.build()
+                    check = exec.submit<Boolean> { runCatching { finished(snap) }.getOrDefault(false) }
+                }
+                // 확인이 끝났다: 그 사이 다시 말하지 않았으면 결과대로
+                check?.let { c ->
+                    if (c.isDone) {
+                        check = null
+                        val done = runCatching { c.get() }.getOrDefault(false)
+                        if (!voiceAfterCheck) { if (done) return out.build() else incomplete = true }
+                    }
+                }
+                if (check == null && quietMs >= (if (incomplete) waitMoreMs else endMs)) break
+                if (spokenMs > 30_000) break
             }
             if (!talking || spokenMs < 250) return ShortArray(0)
+            if (check != null) voiceAfterCheck = true   // 확인이 아직 안 끝났으면 처음부터 다시 알아듣는다
             return out.build()
         } finally {
+            exec.shutdown()
             runCatching { rec.stop() }; rec.release(); agc?.release(); ns?.release(); runCatching { vad?.release() }
         }
     }
