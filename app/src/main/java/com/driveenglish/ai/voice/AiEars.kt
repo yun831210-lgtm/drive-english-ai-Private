@@ -72,7 +72,8 @@ class AiEars(private val context: Context, private val p: Progress, private val 
             }
         } ?: return null   // 마이크 권한 없음
         if (pcm.isEmpty() || stop) return ""
-        early?.let { if (it.isNotBlank()) onPartial(it); return it }
+        // 자유 대답은 확인할 때 알아들은 말을 그대로. 따라 말하기는 채점용으로 정밀하게 한 번 더 듣는다.
+        early?.let { e -> if (expect.isBlank() || !device) { if (e.isNotBlank()) onPartial(e); return e } }
         onPartial("…")
         if (device) {
             // 영어를 기대하면 영어로만, 아니면 영어·한국어 자동 구분

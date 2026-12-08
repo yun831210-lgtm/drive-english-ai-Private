@@ -77,11 +77,12 @@ class LocalStt(private val ctx: Context) {
 
     /**
      * 16kHz 모노 소리 → 글자. 실패하면 null. 블로킹 → IO 스레드에서.
-     *  - 빠른 듣기(SenseVoice)를 먼저 쓴다. 영어를 기대했는데 한글로 알아들었으면 Whisper(영어로만)로 다시 듣는다.
-     *  - quick=true (말하는 중간 확인용) 이면 다시 듣기는 하지 않는다.
+     *  - 말 끝 확인·중간 자막(quick)과 자유 대답은 빠른 듣기(SenseVoice)로.
+     *  - 따라 말하기 채점(영어 기대, quick 아님)은 정밀 듣기(Whisper, 영어로만)로: 짧은 말이라 1초 안팎.
      */
     fun transcribe(pcm: ShortArray, englishOnly: Boolean, quick: Boolean = false): String? {
         val f = FloatArray(pcm.size) { pcm[it] / 32768f }
+        if (englishOnly && !quick && prepare()) run(rec!!, f, CrashGuard.Part.EARS, "en")?.let { return it }
         if (prepareFast()) {
             val t = run(fast!!, f, CrashGuard.Part.FAST_EARS, null)
             if (t != null) {
@@ -113,7 +114,11 @@ class LocalStt(private val ctx: Context) {
             "시청해 주셔서 감사합니다", "시청해주셔서 감사합니다", "구독과 좋아요", "mbc 뉴스", "자막 제공")
 
         fun clean(raw: String): String {
-            val t = raw.replace(Regex("<\\|[^|]*\\|>"), " ").replace(Regex("\\[[^\\]]*\\]|\\([^)]*\\)"), " ").replace(Regex("\\s+"), " ").trim()
+            var t = raw.replace(Regex("<\\|[^|]*\\|>"), " ").replace(Regex("[\\u3040-\\u30ff\\u4e00-\\u9fff]"), " ").replace(Regex("\\[[^\\]]*\\]|\\([^)]*\\)"), " ").replace(Regex("\\s+"), " ").trim()
+            // 빠른 듣기는 영어를 모두 대문자로 준다 → 보통 문장 모양으로
+            if (t.any { it in 'A'..'Z' } && t.none { it in 'a'..'z' }) {
+                t = t.lowercase().replace(Regex("\\bi\\b"), "I").replace(Regex("\\bi'"), "I'").replaceFirstChar { it.uppercase() }
+            }
             val low = t.lowercase()
             if (HALLUCINATIONS.any { it in low }) return ""
             return t
