@@ -210,7 +210,7 @@ class LocalTts(private val ctx: Context) {
                 written = feed.written
                 if (!stopFlag && written > 0) save(job.key, engine.sampleRate(), feed.collected())
             }
-            t?.let { waitDone(it, written) }
+            t?.let { written += padTail(it, it.sampleRate); waitDone(it, written) }
             written > 0 || stopFlag
         } catch (_: Throwable) {
             written > 0   // 읽다가 실패: 이미 소리가 났으면 다시 읽지 않는다
@@ -231,15 +231,26 @@ class LocalTts(private val ctx: Context) {
             t.play()
             var i = 0
             while (i < n && !stopFlag) { val c = minOf(4800, n - i); t.write(samples, i, c, AudioTrack.WRITE_BLOCKING); i += c }
-            waitDone(t, n)
+            waitDone(t, n + padTail(t, rate))
         } finally { runCatching { t.stop() }; t.release(); if (track === t) track = null }
         f.setLastModified(System.currentTimeMillis())
         return true
     }
 
+    /**
+     * 끝에 0.4초 조용한 소리를 덧붙인다. 블루투스·차 스피커는 소리가 늦게 나와서,
+     * 마지막 소리까지 다 나오기 전에 멈추면 말끝이 잘린다. 덧붙인 조용한 소리까지 기다리면 말끝이 다 나온다.
+     */
+    private fun padTail(t: AudioTrack, rate: Int): Int {
+        if (stopFlag) return 0
+        val n = rate * 2 / 5
+        runCatching { t.write(FloatArray(n), 0, n, AudioTrack.WRITE_BLOCKING) }.onFailure { return 0 }
+        return n
+    }
+
     /** 남은 소리가 다 나올 때까지 기다린다. */
     private fun waitDone(t: AudioTrack, written: Int) {
-        val end = System.currentTimeMillis() + 3000
+        val end = System.currentTimeMillis() + 4000
         while (!stopFlag && t.playbackHeadPosition < written && System.currentTimeMillis() < end) Thread.sleep(20)
     }
 

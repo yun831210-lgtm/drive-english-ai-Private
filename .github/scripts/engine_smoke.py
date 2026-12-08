@@ -3,7 +3,7 @@
 import json, subprocess, sys, time, os
 
 A = sys.argv[1]  # app/src/main/assets/models
-STEPS = ["kokoro", "supertonic", "whisper"]
+STEPS = ["kokoro", "supertonic", "whisper", "sensevoice", "vad"]
 
 def kokoro():
     import sherpa_onnx, numpy as np
@@ -54,6 +54,31 @@ def whisper():
         print("lang", repr(lang), "->", repr(s.result.text), "in", round(time.time() - t0, 2), "s")
     s = rec.create_stream(); s.accept_waveform(16000, np.zeros(16000, dtype=np.float32)); rec.decode_stream(s)
     print("silence ->", repr(s.result.text))
+
+def _en16k():
+    import numpy as np
+    x = np.load("/tmp/en.npy"); sr = json.load(open("/tmp/en.json"))["sr"]
+    idx = (np.arange(int(len(x) * 16000 / sr)) * sr / 16000).astype(int); return x[idx].astype(np.float32)
+
+def sensevoice():
+    import sherpa_onnx, numpy as np
+    d = f"{A}/sense-voice-int8"
+    rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=f"{d}/model.int8.onnx", tokens=f"{d}/tokens.txt", language="", use_itn=True, num_threads=4)
+    y = _en16k()
+    s = rec.create_stream(); s.accept_waveform(16000, y); t0 = time.time(); rec.decode_stream(s)
+    print("auto ->", repr(s.result.text), "in", round(time.time() - t0, 2), "s for", round(len(y) / 16000, 2), "s audio")
+    s = rec.create_stream(); s.accept_waveform(16000, np.zeros(16000, dtype=np.float32)); rec.decode_stream(s)
+    print("silence ->", repr(s.result.text))
+
+def vad():
+    import sherpa_onnx, numpy as np
+    c = sherpa_onnx.VadModelConfig(); c.silero_vad.model = f"{A}/silero-vad/silero_vad.onnx"; c.silero_vad.window_size = 512; c.sample_rate = 16000
+    v = sherpa_onnx.VoiceActivityDetector(c, buffer_size_in_seconds=30)
+    y = np.concatenate([np.zeros(16000, dtype=np.float32), _en16k(), np.zeros(16000, dtype=np.float32)])
+    for i in range(0, len(y) - 512, 512): v.accept_waveform(y[i:i + 512])
+    v.flush(); n = 0
+    while not v.empty(): seg = v.front; print("speech", round(seg.start / 16000, 2), "s,", round(len(seg.samples) / 16000, 2), "s long"); v.pop(); n += 1
+    assert n > 0, "no speech found"
 
 if len(sys.argv) > 2:
     globals()[sys.argv[2]](); sys.exit(0)

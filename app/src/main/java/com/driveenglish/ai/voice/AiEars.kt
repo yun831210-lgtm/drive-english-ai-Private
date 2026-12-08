@@ -61,10 +61,13 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         val device = onDevice()
         var early: String? = null
         val pcm = withContext(Dispatchers.IO) {
-            record(maxWaitMs, checkAfter = if (device) 30 else 55) { soFar ->
+            record(maxWaitMs, device, onTalk = { soFar ->
+                // 말하는 동안: 지금까지 알아들은 말을 화면에 보여 준다 (빠른 듣기가 있을 때만)
+                if (device && local.prepareFast()) local.transcribe(boost(soFar), englishOnly = expect.isNotBlank(), quick = true)?.let { if (it.isNotBlank()) onPartial(it) }
+            }) { soFar ->
                 // 잠깐 멈췄을 때: 휴대폰 AI 로 지금까지 말을 알아듣고, 문장이 끝났으면 바로 끝낸다
                 if (!device) return@record true
-                val t = local.transcribe(boost(soFar), englishOnly = expect.isNotBlank()) ?: return@record true
+                val t = local.transcribe(boost(soFar), englishOnly = expect.isNotBlank(), quick = true) ?: return@record true
                 if (Endpoint.complete(t, expect)) { early = t; true } else false
             }
         } ?: return null   // 마이크 권한 없음
@@ -99,11 +102,16 @@ class AiEars(private val context: Context, private val p: Progress, private val 
     override fun cancel() { stop = true; fallback.cancel() }
 
     // ---------------- 녹음 + 말 시작/끝 감지 ----------------
-    /** 말한 부분만 잘라서 16kHz 모노 PCM 으로 돌려준다. 말이 없으면 빈 배열, 마이크를 못 쓰면 null. */
+    /**
+     * 말한 부분만 잘라서 16kHz 모노 PCM 으로 돌려준다. 말이 없으면 빈 배열, 마이크를 못 쓰면 null.
+     *  - 말 시작·끝은 휴대폰 AI 감지기(Silero)로 판단한다: 차 소음·음악과 사람 목소리를 구분한다. 없으면 소리 크기로 판단.
+     *  - 0.4초 멈추면 문장이 끝났는지 확인 → 끝났으면 바로 끝. 끝나지 않았으면(and, the… 로 끝남) 2.5초까지 기다린다.
+     */
     @SuppressLint("MissingPermission")
-    private suspend fun record(maxWaitMs: Long, checkAfter: Int, finished: (ShortArray) -> Boolean): ShortArray? {
+    private suspend fun record(maxWaitMs: Long, device: Boolean, onTalk: (ShortArray) -> Unit, finished: (ShortArray) -> Boolean): ShortArray? {
         val rate = 16_000
-        val frame = rate / 50   // 20ms
+        val frame = 512   // 32ms (감지기 한 번 분량)
+        val frameMs = 32
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val rec = runCatching {
             // 넉넉한 버퍼(2초): 중간에 알아듣기를 하는 동안에도 말소리를 놓치지 않게
@@ -112,42 +120,60 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
         val agc = if (AutomaticGainControl.isAvailable()) runCatching { AutomaticGainControl.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
         val ns = if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
+        val vad = local.newVad()   // 유료 듣기에서도 말 시작·끝 감지에 쓴다
+        val checkMs = if (device) 400 else 800        // 이만큼 멈추면 문장이 끝났는지 확인
+        val endMs = if (vad != null) 1500 else 2000   // 확인 못 했을 때 이만큼 조용하면 끝
+        val waitMoreMs = 2500                          // 문장이 덜 끝났으면 이만큼 기다린다
         val out = ShortArrayBuilder()
-        val pre = ArrayDeque<ShortArray>()        // 말 시작 직전 0.4초도 함께 (첫 소리가 잘리지 않게)
+        val pre = ArrayDeque<ShortArray>()             // 말 시작 직전 0.5초도 함께 (첫 소리가 잘리지 않게)
         try {
             rec.startRecording()
-            val buf = ShortArray(frame)
             val t0 = System.currentTimeMillis()
-            var floor = -1.0                       // 주변 소음 크기
-            var speechFrames = 0; var talking = false; var quiet = 0; var spokenMs = 0; var checked = false
+            var floor = -1.0                           // 주변 소음 크기 (감지기가 없을 때)
+            var speechFrames = 0; var talking = false; var quietMs = 0; var spokenMs = 0
+            var checked = false; var incomplete = false; var lastTalk = 0
             while (coroutineContext.isActive && !stop) {
-                val n = rec.read(buf, 0, frame)
-                if (n <= 0) continue
-                val chunk = buf.copyOf(n)
-                val r = rms(chunk)
+                val chunk = readFull(rec, frame) ?: continue
                 val now = System.currentTimeMillis() - t0
-                if (floor < 0) floor = r
-                // 조용할 때 천천히 소음 크기를 따라간다 (차 소음, 에어컨)
-                if (!talking || r < floor * 2) floor = if (r < floor) floor * 0.9 + r * 0.1 else floor * 0.995 + r * 0.005
-                val loud = r > max(floor * 2.6, 120.0)
+                val voice: Boolean; val silent: Boolean
+                if (vad != null) {
+                    val prob = if (chunk.size != frame) 0f else runCatching { vad.compute(FloatArray(chunk.size) { chunk[it] / 32768f }) }.getOrDefault(0f)
+                    voice = prob > 0.5f; silent = prob < 0.35f
+                } else {
+                    val r = rms(chunk)
+                    if (floor < 0) floor = r
+                    if (!talking || r < floor * 2) floor = if (r < floor) floor * 0.9 + r * 0.1 else floor * 0.995 + r * 0.005
+                    voice = r > max(floor * 2.6, 120.0); silent = !voice
+                }
                 if (!talking) {
-                    pre.addLast(chunk); if (pre.size > 20) pre.removeFirst()
-                    speechFrames = if (loud) speechFrames + 1 else max(0, speechFrames - 1)
-                    if (speechFrames >= 6) { talking = true; pre.forEach { out.add(it) }; pre.clear(); quiet = 0 }   // 0.12초 이상 소리 → 말 시작
+                    pre.addLast(chunk); if (pre.size > 16) pre.removeFirst()
+                    speechFrames = if (voice) speechFrames + 1 else max(0, speechFrames - 1)
+                    if (speechFrames >= (if (vad != null) 3 else 4)) { talking = true; pre.forEach { out.add(it) }; pre.clear(); quietMs = 0 }   // 0.1초 이상 목소리 → 말 시작
                     else if (now > maxWaitMs) break
                 } else {
-                    out.add(chunk); spokenMs += 20
-                    if (loud) { quiet = 0; checked = false } else quiet++
-                    // 0.6초 멈춤(OpenAI 는 1.1초): 문장이 끝났는지 확인 → 끝났으면 바로 끝. 덜 끝났으면(and, the… 로 끝남) 2.5초까지 기다린다.
-                    if (quiet >= checkAfter && !checked && spokenMs >= 500) { checked = true; if (finished(out.build())) break }
-                    if (quiet >= 125 || spokenMs > 30_000) break
+                    out.add(chunk); spokenMs += frameMs
+                    if (voice) { quietMs = 0; checked = false; incomplete = false } else if (silent) quietMs += frameMs
+                    if (quietMs >= checkMs && !checked && spokenMs >= 400) {
+                        checked = true
+                        if (finished(out.build())) break else incomplete = true
+                    }
+                    if (quietMs >= (if (incomplete) waitMoreMs else endMs) || spokenMs > 30_000) break
+                    // 말하는 동안 1.2초마다 알아들은 말을 보여 준다
+                    if (voice && spokenMs - lastTalk >= 1200) { lastTalk = spokenMs; onTalk(out.build()) }
                 }
             }
-            if (!talking || spokenMs < 300) return ShortArray(0)
+            if (!talking || spokenMs < 250) return ShortArray(0)
             return out.build()
         } finally {
-            runCatching { rec.stop() }; rec.release(); agc?.release(); ns?.release()
+            runCatching { rec.stop() }; rec.release(); agc?.release(); ns?.release(); runCatching { vad?.release() }
         }
+    }
+
+    /** 정확히 n 개를 읽는다 (마이크가 덜 주면 이어서 읽음). 실패하면 null. */
+    private fun readFull(rec: AudioRecord, n: Int): ShortArray? {
+        val buf = ShortArray(n); var got = 0
+        while (got < n) { val r = rec.read(buf, got, n - got); if (r <= 0) return if (got == 0) null else buf.copyOf(got); got += r }
+        return buf
     }
 
     private fun rms(a: ShortArray): Double { var s = 0.0; for (v in a) s += v.toDouble() * v; return sqrt(s / max(1, a.size)) }

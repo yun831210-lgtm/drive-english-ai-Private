@@ -24,8 +24,10 @@ import java.net.URL
 object LocalModels {
     enum class Kind(val title: String, val dir: String, val approxMb: Int) {
         VOICE("휴대폰 AI 목소리", "kokoro-int8-multi-lang-v1_0", 130),
-        EARS("휴대폰 AI 듣기", "whisper-base", 160),
+        EARS("휴대폰 AI 정밀 듣기", "whisper-base", 160),
         KOREAN_VOICE("휴대폰 AI 한국어 목소리", "supertonic-3-int8", 100),
+        FAST_EARS("휴대폰 AI 빠른 듣기", "sense-voice-int8", 230),
+        VAD("말 시작·끝 감지", "silero-vad", 2),
     }
 
     sealed class State {
@@ -35,7 +37,8 @@ object LocalModels {
         data class Failed(val why: String) : State()
     }
 
-    private class Source(val hfRepo: String, val files: List<Pair<String, String>>, val tarUrl: String, val tarDir: String)
+    /** direct: 파일 하나를 바로 받는 주소 (압축 묶음이 없는 작은 모델). */
+    private class Source(val hfRepo: String, val files: List<Pair<String, String>>, val tarUrl: String, val tarDir: String, val direct: String = "")
 
     // (저장할 이름, 저장소 안 경로)
     private val SOURCES = mapOf(
@@ -58,6 +61,14 @@ object LocalModels {
             "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
             "sherpa-onnx-whisper-base",
         ),
+        Kind.FAST_EARS to Source(
+            "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+            listOf("model.int8.onnx" to "model.int8.onnx", "tokens.txt" to "tokens.txt"),
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2",
+            "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+        ),
+        Kind.VAD to Source("", listOf("silero_vad.onnx" to "silero_vad.onnx"), "", "",
+            direct = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"),
     )
 
     private val states = Kind.entries.associateWith { MutableStateFlow<State>(State.Missing) }
@@ -106,8 +117,9 @@ object LocalModels {
         try {
             tmp.deleteRecursively(); tmp.mkdirs()
             val ok = runCatching { fromAssets(ctx, k, src, tmp, st) }.getOrDefault(false) ||
-                runCatching { fromHuggingFace(src, tmp, st) }.getOrDefault(false) ||
-                runCatching { fromGitHubTar(src, tmp, st) }.getOrElse { throw it }
+                src.direct.isNotBlank() && runCatching { fromDirect(src, tmp, st) }.getOrDefault(false) ||
+                src.hfRepo.isNotBlank() && runCatching { fromHuggingFace(src, tmp, st) }.getOrDefault(false) ||
+                src.tarUrl.isNotBlank() && runCatching { fromGitHubTar(src, tmp, st) }.getOrElse { throw it }
             if (!ok) throw IllegalStateException("모델 파일을 찾지 못했어요")
             target.deleteRecursively()
             if (!tmp.renameTo(target)) throw IllegalStateException("저장하지 못했어요")
@@ -143,6 +155,14 @@ object LocalModels {
             }
         }
         return src.files.all { File(out, it.first).length() > 0 }
+    }
+
+    /** 파일 하나를 바로 받는다. */
+    private fun fromDirect(src: Source, out: File, st: MutableStateFlow<State>): Boolean {
+        val c = open(src.direct)
+        c.inputStream.use { input -> File(out, src.files.first().first).outputStream().use { o -> copy(input, o) { st.value = State.Downloading(50, "받는 중") } } }
+        c.disconnect()
+        return File(out, src.files.first().first).length() > 0
     }
 
     /** 필요한 파일만 하나씩 받는다 (가장 작고 빠름). */

@@ -54,6 +54,13 @@ jobs:
           cp sherpa-onnx-whisper-base/base-encoder.int8.onnx $A/whisper-base/encoder.int8.onnx
           cp sherpa-onnx-whisper-base/base-decoder.int8.onnx $A/whisper-base/decoder.int8.onnx
           cp sherpa-onnx-whisper-base/base-tokens.txt $A/whisper-base/tokens.txt
+          # 빠른 듣기: SenseVoice int8 (영어·한국어 자동, 빠름)
+          get $base/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2 sv.tar.bz2 && tar xjf sv.tar.bz2 && rm sv.tar.bz2
+          mkdir -p $A/sense-voice-int8
+          cp sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/{model.int8.onnx,tokens.txt} $A/sense-voice-int8/
+          # 말 시작·끝 감지: Silero VAD
+          mkdir -p $A/silero-vad
+          get $base/asr-models/silero_vad.onnx $A/silero-vad/silero_vad.onnx
           cd / && rm -rf /tmp/m
           du -sh $A/*
       - name: Check on-device AI engines (same engine version and settings as the app)
