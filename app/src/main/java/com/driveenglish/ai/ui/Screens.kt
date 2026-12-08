@@ -175,6 +175,23 @@ fun DriveEnglishApp(m: AppModel) {
 @Composable
 private fun MainTabs(m: AppModel, tab: Tab, setTab: (Tab) -> Unit, sub: Screen?, setSub: (Screen?) -> Unit) {
     BackHandler(enabled = sub != null || tab != Tab.HOME) { if (sub != null) setSub(null) else setTab(Tab.HOME) }
+    val crash by m.crashReport.collectAsState()
+    crash?.let { report ->
+        val ctx = LocalContext.current
+        AlertDialog(
+            onDismissRequest = { m.crashReport.value = null },
+            title = { Text("지난번에 앱이 꺼졌어요") },
+            text = { Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) { Text(report, fontSize = 14.sp) } },
+            confirmButton = { TextButton(onClick = { m.crashReport.value = null }) { Text("확인") } },
+            dismissButton = {
+                TextButton(onClick = {
+                    val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("오류 내용", "DRIVE ENGLISH AI ${com.driveenglish.ai.BuildConfig.VERSION_NAME}\n$report"))
+                    m.crashReport.value = null
+                }) { Text("오류 내용 복사") }
+            },
+        )
+    }
     val body = @Composable { mod: Modifier ->
         Box(mod) {
             when (tab) {
@@ -1212,6 +1229,17 @@ fun LocalModelCard(m: AppModel, kind: com.driveenglish.ai.voice.LocalModels.Kind
     val ctx = LocalContext.current
     val st by com.driveenglish.ai.voice.LocalModels.state(kind).collectAsState()
     Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(TileShape).background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp)) {
+        val part = when (kind) {
+            com.driveenglish.ai.voice.LocalModels.Kind.VOICE -> com.driveenglish.ai.voice.CrashGuard.Part.VOICE
+            com.driveenglish.ai.voice.LocalModels.Kind.KOREAN_VOICE -> com.driveenglish.ai.voice.CrashGuard.Part.KOREAN
+            else -> com.driveenglish.ai.voice.CrashGuard.Part.EARS
+        }
+        var off by remember { mutableStateOf(com.driveenglish.ai.voice.CrashGuard.isOff(part)) }
+        if (off) {
+            Text("이 기능을 쓰다가 앱이 꺼진 적이 있어서 꺼 두었어요. 지금은 휴대폰 기본 기능으로 대신해요.", color = Bad, fontSize = 14.sp)
+            OutlinedButton(onClick = { com.driveenglish.ai.voice.CrashGuard.turnOn(part); off = false }, shape = TileShape, modifier = Modifier.padding(top = 6.dp)) { Text("다시 켜 보기") }
+            return@Column
+        }
         when (val s = st) {
             is com.driveenglish.ai.voice.LocalModels.State.Ready -> {
                 Row(verticalAlignment = Alignment.CenterVertically) {

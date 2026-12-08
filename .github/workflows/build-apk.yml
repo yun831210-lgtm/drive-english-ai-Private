@@ -56,6 +56,11 @@ jobs:
           cp sherpa-onnx-whisper-base/base-tokens.txt $A/whisper-base/tokens.txt
           cd / && rm -rf /tmp/m
           du -sh $A/*
+      - name: Check on-device AI engines (same engine version and settings as the app)
+        continue-on-error: true
+        run: |
+          pip install -q "sherpa-onnx==2.0.3" numpy
+          python3 .github/scripts/engine_smoke.py app/src/main/assets/models
       - name: Build
         env:
           # 가족용 내장 키: 저장소가 비공개일 때만 넘긴다. 공개 저장소의 APK 에는 키가 절대 들어가지 않는다.

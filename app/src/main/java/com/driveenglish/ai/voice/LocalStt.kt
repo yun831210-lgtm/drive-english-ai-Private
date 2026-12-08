@@ -14,14 +14,14 @@ class LocalStt(private val ctx: Context) {
     private var rec: OfflineRecognizer? = null
     private val lock = Any()
 
-    val available get() = LocalModels.isReady(ctx, LocalModels.Kind.EARS)
+    val available get() = LocalModels.isReady(ctx, LocalModels.Kind.EARS) && !CrashGuard.isOff(CrashGuard.Part.EARS)
 
     fun prepare(): Boolean = synchronized(lock) {
         if (rec != null) return true
         if (!available) return false
         val k = LocalModels.Kind.EARS
         rec = runCatching {
-            OfflineRecognizer(config = OfflineRecognizerConfig(
+            CrashGuard.watch(CrashGuard.Part.EARS) { OfflineRecognizer(config = OfflineRecognizerConfig(
                 modelConfig = OfflineModelConfig(
                     whisper = OfflineWhisperModelConfig(
                         encoder = LocalModels.file(ctx, k, "encoder.int8.onnx").absolutePath,
@@ -33,7 +33,7 @@ class LocalStt(private val ctx: Context) {
                     modelType = "whisper",
                     numThreads = 4,
                 ),
-            ))
+            )) }
         }.getOrNull()
         rec != null
     }
@@ -43,7 +43,7 @@ class LocalStt(private val ctx: Context) {
         if (!prepare()) return null
         val r = rec ?: return null
         return runCatching {
-            synchronized(lock) {
+            synchronized(lock) { CrashGuard.watch(CrashGuard.Part.EARS) {
                 val stream = r.createStream()
                 try {
                     stream.setOption("language", if (englishOnly) "en" else "")
@@ -51,7 +51,7 @@ class LocalStt(private val ctx: Context) {
                     r.decode(stream)
                     clean(r.getResult(stream).text)
                 } finally { stream.release() }
-            }
+            } }
         }.getOrNull()
     }
 

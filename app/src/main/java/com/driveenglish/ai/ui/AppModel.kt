@@ -35,7 +35,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     val version = MutableStateFlow(0)
     fun touch() { progress.save(); version.value++ }
 
+    /** 지난번에 앱이 비정상으로 꺼졌으면 그 내용 (화면에 한 번 보여 준다). */
+    val crashReport = MutableStateFlow<String?>(null)
+
     init {
+        com.driveenglish.ai.voice.CrashGuard.install(app)
+        crashReport.value = runCatching { com.driveenglish.ai.voice.CrashGuard.lastProblem() }.getOrNull()
         progress.embeddedClaude = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_CLAUDE)
         progress.embeddedOpenai = com.driveenglish.ai.data.ShareCode.unhide(com.driveenglish.ai.BuildConfig.EMBED_OPENAI)
         com.driveenglish.ai.voice.LocalModels.refresh(app)

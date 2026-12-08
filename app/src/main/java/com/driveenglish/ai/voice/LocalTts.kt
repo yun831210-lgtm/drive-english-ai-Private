@@ -29,8 +29,8 @@ class LocalTts(private val ctx: Context) {
     @Volatile private var stopFlag = false
     @Volatile private var track: AudioTrack? = null
 
-    val available get() = LocalModels.isReady(ctx, LocalModels.Kind.VOICE)
-    val koreanAvailable get() = LocalModels.isReady(ctx, LocalModels.Kind.KOREAN_VOICE)
+    val available get() = LocalModels.isReady(ctx, LocalModels.Kind.VOICE) && !CrashGuard.isOff(CrashGuard.Part.VOICE)
+    val koreanAvailable get() = LocalModels.isReady(ctx, LocalModels.Kind.KOREAN_VOICE) && !CrashGuard.isOff(CrashGuard.Part.KOREAN)
 
     /** 한국어 모델을 메모리에 올린다. 블로킹 → IO 스레드에서. */
     fun prepareKorean(): Boolean = synchronized(lock) {
@@ -39,14 +39,14 @@ class LocalTts(private val ctx: Context) {
         val k = LocalModels.Kind.KOREAN_VOICE
         fun f(n: String) = LocalModels.file(ctx, k, n).absolutePath
         ko = runCatching {
-            OfflineTts(config = OfflineTtsConfig(model = OfflineTtsModelConfig(
+            CrashGuard.watch(CrashGuard.Part.KOREAN) { OfflineTts(config = OfflineTtsConfig(model = OfflineTtsModelConfig(
                 supertonic = OfflineTtsSupertonicModelConfig(
                     durationPredictor = f("duration_predictor.int8.onnx"), textEncoder = f("text_encoder.int8.onnx"),
                     vectorEstimator = f("vector_estimator.int8.onnx"), vocoder = f("vocoder.int8.onnx"),
                     ttsJson = f("tts.json"), unicodeIndexer = f("unicode_indexer.bin"), voiceStyle = f("voice.bin"),
                 ),
                 numThreads = 4,
-            )))
+            ))) }
         }.getOrNull()
         ko != null
     }
@@ -59,7 +59,7 @@ class LocalTts(private val ctx: Context) {
         if (clean.isBlank()) return true
         // voice.bin 순서: F1~F5 (0~4), M1~M5 (5~9)
         val sid = if (who.female) 0 else 5
-        return play(engine, clean, GenerationConfig(sid = sid, speed = speed.coerceIn(0.8f, 1.3f), numSteps = 6, extra = mapOf("lang" to "ko")))
+        return CrashGuard.watch(CrashGuard.Part.KOREAN) { play(engine, clean, GenerationConfig(sid = sid, speed = speed.coerceIn(0.8f, 1.3f), numSteps = 6, extra = mapOf("lang" to "ko"))) }
     }
 
     /** 모델을 메모리에 올린다 (처음 1~2초). 이름이 바뀌면 다시 만든다. 블로킹 → IO 스레드에서. */
@@ -75,7 +75,7 @@ class LocalTts(private val ctx: Context) {
                 .filter { it.isNotBlank() && it.lowercase() !in words }.distinct()
                 .joinToString("") { "${it.lowercase()} ${Romaja.toPhones(it).toList().joinToString(" ")}\n" })
             tts?.release()
-            tts = OfflineTts(config = OfflineTtsConfig(
+            tts = CrashGuard.watch(CrashGuard.Part.VOICE) { OfflineTts(config = OfflineTtsConfig(
                 model = OfflineTtsModelConfig(
                     kokoro = OfflineTtsKokoroModelConfig(
                         model = LocalModels.file(ctx, k, "model.int8.onnx").absolutePath,
@@ -86,7 +86,7 @@ class LocalTts(private val ctx: Context) {
                     ),
                     numThreads = 4,
                 ),
-            ))
+            )) }
             userNames = key
             words = words + names.flatMap { it.lowercase().split(Regex("[\\s-]+")) }.filter { it.isNotBlank() }
             true
@@ -103,7 +103,7 @@ class LocalTts(private val ctx: Context) {
         if (clean.isBlank()) return true
         if (!Spoken.allKnown(clean, words)) return false
         val engine = tts ?: return false
-        return play(engine, clean, GenerationConfig(sid = voiceOf(who), speed = speed.coerceIn(0.6f, 1.3f), silenceScale = 0.25f))
+        return CrashGuard.watch(CrashGuard.Part.VOICE) { play(engine, clean, GenerationConfig(sid = voiceOf(who), speed = speed.coerceIn(0.6f, 1.3f), silenceScale = 0.25f)) }
     }
 
     /** 만들어지는 대로 바로 재생 (긴 설명도 기다리지 않게). 끝까지 읽었으면 true. */
