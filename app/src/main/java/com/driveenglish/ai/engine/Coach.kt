@@ -683,13 +683,17 @@ Return JSON:
             history += question to said
             _state.update { it.copy(status = Status.THINKING) }
             val convo = history.joinToString("\n") { "You: ${it.first}\nLearner: ${it.second}" }
+            // 한국어로 대답했거나 단어 한두 개로만 대답했으면: 완전한 문장을 가르쳐 주고 설명한 뒤 따라 하게 한다
+            val saidKorean = said.any { it in '가'..'힣' }
+            val saidShort = !saidKorean && toks(said).size <= 2
             val o = thinkWhileNodding { ask("""You are chatting like a friendly native speaker in a car, about "$topic".
 Conversation so far:
 $convo
 If the learner spoke Korean, give the English for what they meant as "fix".
+If the learner answered in Korean or with only a word or two, "fix" must be one complete, natural English sentence (easy, at most 12 words) that answers your question with what they meant, and "explainKo" must explain it in Korean in one or two short sentences: the key sentence pattern or words and when to use them. Otherwise "explainKo" is empty.
 Reply naturally to the learner's last answer in one short sentence, then ask exactly one new follow-up question. Keep it short.
 The learner's words come from speech recognition in a noisy car and may be misheard: guess what they most likely meant, and never ask them to repeat just because of odd words.
-Return JSON: {"ok":true if understandable English,"fix":"a more natural English version of the learner's last answer, empty if already natural","fixKo":"Korean meaning of fix","goodKo":"one short Korean sentence on what they did well","tipKo":"one or two short Korean sentences on what to fix and why, naming the wrong and right words, empty if no fix","vocab":0-100,"grammar":0-100,"clarity":0-100,"reply":"your reply plus question","replyKo":"Korean meaning of reply"}""") }
+Return JSON: {"ok":true if understandable English,"fix":"a more natural English version of the learner's last answer, empty if already natural","fixKo":"Korean meaning of fix","goodKo":"one short Korean sentence on what they did well","tipKo":"one or two short Korean sentences on what to fix and why, naming the wrong and right words, empty if no fix","explainKo":"see above","vocab":0-100,"grammar":0-100,"clarity":0-100,"reply":"your reply plus question","replyKo":"Korean meaning of reply"}""") }
             p.asked += 1
             if (o == null) { question = "Interesting! Tell me more."; questionKo = "흥미롭네요! 더 얘기해 주세요."; continue }
             val fg = Grade(o.optBoolean("ok", true), o.optString("fix"), o.optString("fixKo"), "", o.optString("goodKo"), o.optString("tipKo"),
@@ -698,7 +702,10 @@ Return JSON: {"ok":true if understandable English,"fix":"a more natural English 
             record(com.driveenglish.ai.data.CoachItem(question, said, fg.ok, fg.natural, fg.naturalKo, fg.goodKo, fg.tipKo))
             if (o.optBoolean("ok", true)) p.correct += 1
             val fix = o.optString("fix")
-            if (fix.isNotBlank() && sim(fix, said) < 0.85) {
+            if ((saidKorean || saidShort) && fix.isNotBlank() && !timeUp()) {
+                teachSentence(fix, o.optString("fixKo"), o.optString("explainKo").ifBlank { o.optString("tipKo") }, saidKorean)
+                p.addReview(fix, "프리토킹: $topic")
+            } else if (fix.isNotBlank() && sim(fix, said) < 0.85) {
                 _state.update { it.copy(fix = "더 자연스럽게: $fix") }
                 en("You could say,", 1f); say(fix, Lang.EN, en = fix, ko = o.optString("fixKo"))
                 o.optString("tipKo").takeIf { it.isNotBlank() && wantKorean }?.let { ko(it) }
@@ -709,6 +716,26 @@ Return JSON: {"ok":true if understandable English,"fix":"a more natural English 
             p.save()
         }
         en("That was a great chat!", 1f)
+    }
+
+    /**
+     * 프리토킹에서 한국어나 단어 하나로 대답했을 때: 그 뜻을 완전한 영어 문장으로 들려주고, 한국어로 설명하고, 따라 하게 한다.
+     * 한 번 따라 하면 칭찬하고 대화를 이어 간다 (대화 흐름이 끊기지 않게 짧게).
+     */
+    private suspend fun teachSentence(fix: String, fixKo: String, explainKo: String, wasKorean: Boolean) {
+        _state.update { it.copy(fix = "이렇게 말해 보세요: $fix") }
+        ko(if (wasKorean) "좋아요. 영어로는 이렇게 말해요." else "좋아요. 문장으로 말하면 더 자연스러워요.")
+        say(fix, Lang.EN, en = fix, ko = fixKo)
+        if (explainKo.isNotBlank()) ko(explainKo)
+        ko("따라 해 보세요.")
+        en(fix, (p.rate - 0.1f).coerceAtLeast(0.6f))
+        val again = listen(expect = fix) ?: return
+        if (pending != null) { if (pending == Cmd.STOP) throw Stop(); pending = null; return }
+        when {
+            again.isBlank() -> en("Okay, let's keep going.", 1f)
+            sim(again, fix) >= 0.6 -> { reward(true); en("Perfect!", 1f) }
+            else -> { en(fix, (p.rate - 0.15f).coerceAtLeast(0.6f)); en("Good try!", 1f) }
+        }
     }
 
     /** AI 가 답을 만드는 동안 짧게 맞장구를 쳐서, 조용히 기다리지 않고 대화하는 느낌이 나게 한다. */
