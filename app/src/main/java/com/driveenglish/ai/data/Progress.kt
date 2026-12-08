@@ -34,7 +34,7 @@ class Progress(private val kv: KeyValue) {
     var openaiModel = "gpt-5-mini"
     var level = 1
     var autoLevel = true
-    var rate = 0.8f                    // 영어 말하기 속도 (초보는 천천히)
+    var rate = 0.9f                    // 영어 말하기 속도 (휴대폰 AI 목소리에서 0.9 = 원어민 보통 속도)
     var waitSec = 12                   // 대답 기다리는 시간
     var nameKo = ""                    // 내 이름 (한글, 예: 김윤호)
     var nameEn = ""                    // 영어로 부를 이름 (예: Yunho)
@@ -51,7 +51,7 @@ class Progress(private val kv: KeyValue) {
     fun openaiKeyEff() = openaiKey.ifBlank { embeddedOpenai }
     var sttEngine = "local"            // 음성 인식: "local" (휴대폰 AI, 기본) / "device" (휴대폰 기본) / "openai" (유료)
     var carMic = false                 // 듣는 동안 차량(블루투스) 마이크 사용
-    var gapMs = 700                    // 문장 사이 쉬는 시간 (천천히 진행)
+    var gapMs = 400                    // 문장 사이 쉬는 시간
     var koreanHelp = KoreanHelp.ALWAYS
     var pauseOnCall = true
     var autoStart = true               // 앱을 열면 몇 초 뒤 자동으로 출발
@@ -92,13 +92,13 @@ class Progress(private val kv: KeyValue) {
             openaiModel = o.optString("openaiModel", openaiModel)
             level = o.optInt("level", 1)
             autoLevel = o.optBoolean("autoLevel", true)
-            rate = o.optDouble("rate", 0.8).toFloat()
+            rate = o.optDouble("rate", 0.9).toFloat()
             waitSec = o.optInt("waitSec", 12)
             carMic = o.optBoolean("carMic", false)
             sttEngine = o.optString("sttEngine", "local")
             lastMinutes = o.optInt("lastMinutes", 20); xp = o.optInt("xp", 0); memory = o.optString("memory", ""); story = o.optString("story", "")
             nameKo = o.optString("nameKo", ""); nameEn = o.optString("nameEn", ""); surnameEn = o.optString("surnameEn", ""); gender = o.optString("gender", "")
-            gapMs = o.optInt("gapMs", 700)
+            gapMs = o.optInt("gapMs", 400)
             // 설정 2판: 첫 테스트에서 "진행이 빠르다"는 의견 → 예전 기본값(0.9배속, 8초)을 쓰던 사람은 더 느긋하게
             if (o.optInt("settingsVer", 1) < 2) { if (rate >= 0.9f) rate = 0.8f; if (waitSec <= 8) waitSec = 12 }
             koreanHelp = runCatching { KoreanHelp.valueOf(o.optString("koreanHelp")) }.getOrDefault(KoreanHelp.ALWAYS)
@@ -106,6 +106,8 @@ class Progress(private val kv: KeyValue) {
             autoStart = o.optBoolean("autoStart", true)
             voiceEngine = o.optString("voiceEngine", "local")
             // 설정 3판: 휴대폰 AI 목소리·듣기가 앱에 들어가서 기본으로 (무료 기본 기능을 쓰던 사람만 바꾼다. 유료 OpenAI 선택은 그대로)
+            // 설정 4판: "전체적으로 느리다" → 기본 속도를 쓰던 사람은 조금 빠르게
+            if (o.optInt("settingsVer", 1) < 4) { if (rate in 0.75f..0.85f) rate = 0.9f; if (gapMs >= 600) gapMs = 400 }
             if (o.optInt("settingsVer", 1) < 3) { if (voiceEngine == "device") voiceEngine = "local"; if (sttEngine == "device") sttEngine = "local" }
             cur = o.optInt("cur", Curriculum.firstOfLevel(level)).coerceIn(0, Curriculum.TOTAL - 1)
             lessonCur = o.optInt("lessonCur", -1)
@@ -156,7 +158,7 @@ class Progress(private val kv: KeyValue) {
         o.put("level", level).put("autoLevel", autoLevel).put("rate", rate.toDouble()).put("waitSec", waitSec)
         o.put("nameKo", nameKo).put("nameEn", nameEn).put("surnameEn", surnameEn).put("gender", gender)
         o.put("lastMinutes", lastMinutes).put("xp", xp).put("memory", memory).put("story", story)
-        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 3)
+        o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 4)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
         o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
         o.put("sec", JSONObject(secByDay as Map<*, *>))

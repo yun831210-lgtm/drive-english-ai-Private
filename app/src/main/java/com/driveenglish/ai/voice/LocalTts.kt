@@ -53,13 +53,9 @@ class LocalTts(private val ctx: Context) {
 
     /** 한국어 읽기. 끝까지 읽었으면 true, 못 읽으면 false → 기본 음성으로. 블로킹 → IO 스레드에서. */
     fun speakKorean(text: String, who: Teacher, speed: Float): Boolean {
-        if (!prepareKorean()) return false
-        val engine = ko ?: return false
-        val clean = text.replace(Regex("\\s+"), " ").trim()
-        if (clean.isBlank()) return true
-        // voice.bin 순서: F1~F5 (0~4), M1~M5 (5~9)
-        val sid = if (who.female) 0 else 5
-        return CrashGuard.watch(CrashGuard.Part.KOREAN) { play(engine, clean, GenerationConfig(sid = sid, speed = speed.coerceIn(0.8f, 1.3f), numSteps = 6, extra = mapOf("lang" to "ko"))) }
+        val job = koJob(text, who, speed) ?: return false
+        if (job.text.isBlank()) return true
+        return CrashGuard.watch(CrashGuard.Part.KOREAN) { play(job) }
     }
 
     /** 모델을 메모리에 올린다 (처음 1~2초). 이름이 바뀌면 다시 만든다. 블로킹 → IO 스레드에서. */
@@ -84,7 +80,7 @@ class LocalTts(private val ctx: Context) {
                         lexicon = extra.absolutePath + "," + LocalModels.file(ctx, k, "lexicon-us-en.txt").absolutePath,
                         lang = "en-us",
                     ),
-                    numThreads = 4,
+                    numThreads = (Runtime.getRuntime().availableProcessors() - 2).coerceIn(2, 6),
                 ),
             )) }
             userNames = key
@@ -98,57 +94,171 @@ class LocalTts(private val ctx: Context) {
      * 블로킹 → IO 스레드에서.
      */
     fun speak(text: String, who: Teacher, speed: Float, names: List<String>): Boolean {
-        if (!prepare(names)) return false
-        val clean = Spoken.normalize(text)
-        if (clean.isBlank()) return true
-        if (!Spoken.allKnown(clean, words)) return false
-        val engine = tts ?: return false
-        return CrashGuard.watch(CrashGuard.Part.VOICE) { play(engine, clean, GenerationConfig(sid = voiceOf(who), speed = speed.coerceIn(0.6f, 1.3f), silenceScale = 0.25f)) }
+        val job = enJob(text, who, speed, names) ?: return false
+        if (job.text.isBlank()) return true
+        return CrashGuard.watch(CrashGuard.Part.VOICE) { play(job) }
     }
 
-    /** 만들어지는 대로 바로 재생 (긴 설명도 기다리지 않게). 끝까지 읽었으면 true. */
-    private fun play(engine: OfflineTts, text: String, cfg: GenerationConfig): Boolean {
-        stopFlag = false
-        val rate = engine.sampleRate()
+    // ---------------- 만들어 둔 소리 저장 + 미리 만들기 ----------------
+    // 같은 문장은 한 번만 만든다. 수업이 시작되면 앞으로 나올 문장을 뒤에서 미리 만들어 두어서 기다림 없이 바로 읽는다.
+    private class Job(val korean: Boolean, val text: String, val cfg: GenerationConfig, val key: String)
+
+    private val cacheDir = File(ctx.cacheDir, "ai-voice").apply { mkdirs() }
+    private fun cacheFile(key: String) = File(cacheDir, key + ".pcm")
+    private fun sha(s: String) = java.security.MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+
+    private fun enJob(text: String, who: Teacher, speed: Float, names: List<String>): Job? {
+        if (!prepare(names)) return null
+        val clean = Spoken.normalize(text)
+        if (clean.isBlank()) return Job(false, "", GenerationConfig(), "")
+        if (!Spoken.allKnown(clean, words)) return null
+        val sp = (Math.round(speed.coerceIn(0.6f, 1.4f) * 100) / 100f)
+        val sid = voiceOf(who)
+        return Job(false, clean, GenerationConfig(sid = sid, speed = sp, silenceScale = 0.2f), sha("kokoro|$sid|$sp|$clean"))
+    }
+
+    private fun koJob(text: String, who: Teacher, speed: Float): Job? {
+        if (!prepareKorean()) return null
+        val clean = text.replace(Regex("\\s+"), " ").trim()
+        if (clean.isBlank()) return Job(true, "", GenerationConfig(), "")
+        // voice.bin 순서: F1~F5 (0~4), M1~M5 (5~9)
+        val sid = if (who.female) 0 else 5
+        val sp = (Math.round(speed.coerceIn(0.8f, 1.4f) * 100) / 100f)
+        return Job(true, clean, GenerationConfig(sid = sid, speed = sp, numSteps = 5, extra = mapOf("lang" to "ko")), sha("supertonic|$sid|$sp|$clean"))
+    }
+
+    @Volatile private var liveWaiting = false
+    private val queue = java.util.concurrent.LinkedBlockingDeque<() -> Job?>()
+    private val worker = Thread({
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+        while (true) {
+            val make = runCatching { queue.take() }.getOrNull() ?: continue
+            runCatching {
+                val job = make() ?: return@runCatching
+                if (job.text.isBlank() || cacheFile(job.key).exists()) return@runCatching
+                while (liveWaiting) Thread.sleep(50)   // 지금 읽는 문장이 먼저
+                CrashGuard.watch(if (job.korean) CrashGuard.Part.KOREAN else CrashGuard.Part.VOICE) {
+                    synchronized(lock) {
+                        val engine = (if (job.korean) ko else tts) ?: return@synchronized
+                        val feed = Feed(null, background = true)
+                        engine.generateWithConfigAndCallback(job.text, job.cfg, feed)
+                        if (!feed.aborted) save(job.key, engine.sampleRate(), feed.collected())
+                    }
+                }
+            }
+        }
+    }, "voice-prefetch").apply { isDaemon = true; start() }
+
+    /** 앞으로 나올 문장들을 미리 만들어 둔다 (순서대로). 새 수업이면 이전 목록은 버린다. */
+    fun prefetch(items: List<Triple<String, Boolean, Pair<Teacher, Float>>>, names: List<String>) {
+        queue.clear()
+        for ((text, korean, wp) in items) {
+            if (text.isBlank()) continue
+            queue.add { if (korean) koJob(text, wp.first, wp.second) else enJob(text, wp.first, wp.second, names) }
+        }
+    }
+
+    private fun save(key: String, rate: Int, samples: FloatArray) {
+        if (samples.isEmpty()) return
+        runCatching {
+            val bb = java.nio.ByteBuffer.allocate(4 + samples.size * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            bb.putInt(rate)
+            for (v in samples) bb.putShort((v.coerceIn(-1f, 1f) * 32767).toInt().toShort())
+            val tmp = File(cacheDir, "$key.tmp"); tmp.writeBytes(bb.array()); tmp.renameTo(cacheFile(key))
+            trim()
+        }
+    }
+
+    /** 저장한 소리가 200MB 를 넘으면 오래된 것부터 지운다. */
+    private fun trim() {
+        val files = cacheDir.listFiles()?.sortedBy { it.lastModified() } ?: return
+        var total = files.sumOf { it.length() }
+        for (f in files) { if (total < 200L * 1024 * 1024) break; total -= f.length(); f.delete() }
+    }
+
+    private fun newTrack(rate: Int): AudioTrack {
         val minBuf = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT)
-        val t = AudioTrack.Builder()
+        return AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
             .setBufferSizeInBytes(maxOf(minBuf, rate))   // 약 0.25초
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
-        track = t
+    }
+
+    /** 저장해 둔 소리가 있으면 바로, 없으면 만들어지는 대로 재생(하면서 저장). 끝까지 읽었으면 true. */
+    private fun play(job: Job): Boolean {
+        stopFlag = false
+        val cached = cacheFile(job.key)
+        if (cached.exists()) {
+            val ok = runCatching { playCached(cached) }.getOrDefault(false)
+            if (ok) return true
+            cached.delete()
+        }
+        liveWaiting = true
         var written = 0
+        var t: AudioTrack? = null
         return try {
-            t.play()
             synchronized(lock) {
-                val feed = Feed(t)
-                engine.generateWithConfigAndCallback(text, cfg, feed)
+                liveWaiting = false
+                val engine = (if (job.korean) ko else tts) ?: return false
+                val tr = newTrack(engine.sampleRate())
+                t = tr; track = tr
+                tr.play()
+                val feed = Feed(tr, background = false)
+                engine.generateWithConfigAndCallback(job.text, job.cfg, feed)
                 written = feed.written
+                if (!stopFlag && written > 0) save(job.key, engine.sampleRate(), feed.collected())
             }
-            if (!stopFlag) {
-                // 남은 소리가 다 나올 때까지 기다린다
-                val end = System.currentTimeMillis() + 3000
-                while (!stopFlag && t.playbackHeadPosition < written && System.currentTimeMillis() < end) Thread.sleep(30)
-            }
+            t?.let { waitDone(it, written) }
             written > 0 || stopFlag
         } catch (_: Throwable) {
             written > 0   // 읽다가 실패: 이미 소리가 났으면 다시 읽지 않는다
         } finally {
-            runCatching { t.stop() }; t.release(); if (track === t) track = null
+            liveWaiting = false
+            t?.let { runCatching { it.stop() }; it.release(); if (track === it) track = null }
         }
+    }
+
+    private fun playCached(f: File): Boolean {
+        val bytes = f.readBytes()
+        val bb = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        val rate = bb.int
+        val n = (bytes.size - 4) / 2
+        val samples = FloatArray(n) { bb.short / 32768f }
+        val t = newTrack(rate); track = t
+        try {
+            t.play()
+            var i = 0
+            while (i < n && !stopFlag) { val c = minOf(4800, n - i); t.write(samples, i, c, AudioTrack.WRITE_BLOCKING); i += c }
+            waitDone(t, n)
+        } finally { runCatching { t.stop() }; t.release(); if (track === t) track = null }
+        f.setLastModified(System.currentTimeMillis())
+        return true
+    }
+
+    /** 남은 소리가 다 나올 때까지 기다린다. */
+    private fun waitDone(t: AudioTrack, written: Int) {
+        val end = System.currentTimeMillis() + 3000
+        while (!stopFlag && t.playbackHeadPosition < written && System.currentTimeMillis() < end) Thread.sleep(20)
     }
 
     /**
      * 엔진이 소리 조각을 만들 때마다 부르는 함수.
      * 엔진(JNI)은 invoke(float[]) → Integer 모양의 함수를 찾는다. Kotlin 람다는 이 모양이 아닐 수 있어서
      * (그러면 앱이 꺼진다) 정확한 모양의 클래스로 만든다.
+     * 미리 만들기(background)는 지금 읽어야 할 문장이 생기면 멈춘다.
      */
-    private inner class Feed(private val t: AudioTrack) : (FloatArray) -> Int {
+    private inner class Feed(private val t: AudioTrack?, private val background: Boolean) : (FloatArray) -> Int {
         var written = 0
+        var aborted = false
+        private val parts = ArrayList<FloatArray>()
+        fun collected(): FloatArray { val out = FloatArray(parts.sumOf { it.size }); var i = 0; parts.forEach { it.copyInto(out, i); i += it.size }; return out }
         override fun invoke(samples: FloatArray): Int {
+            if (background) { if (liveWaiting) { aborted = true; return 0 }; parts.add(samples.copyOf()); return 1 }
             if (stopFlag) return 0
-            t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size
+            parts.add(samples.copyOf())
+            t?.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING); written += samples.size
             return 1
         }
     }

@@ -58,10 +58,20 @@ class AiEars(private val context: Context, private val p: Progress, private val 
     override suspend fun listen(maxWaitMs: Long, expect: String): String? {
         if (!enabled()) return fallback.listen(maxWaitMs, expect)
         stop = false
-        val pcm = withContext(Dispatchers.IO) { record(maxWaitMs) } ?: return null   // 마이크 권한 없음
+        val device = onDevice()
+        var early: String? = null
+        val pcm = withContext(Dispatchers.IO) {
+            record(maxWaitMs, checkAfter = if (device) 30 else 55) { soFar ->
+                // 잠깐 멈췄을 때: 휴대폰 AI 로 지금까지 말을 알아듣고, 문장이 끝났으면 바로 끝낸다
+                if (!device) return@record true
+                val t = local.transcribe(boost(soFar), englishOnly = expect.isNotBlank()) ?: return@record true
+                if (Endpoint.complete(t, expect)) { early = t; true } else false
+            }
+        } ?: return null   // 마이크 권한 없음
         if (pcm.isEmpty() || stop) return ""
+        early?.let { if (it.isNotBlank()) onPartial(it); return it }
         onPartial("…")
-        if (onDevice()) {
+        if (device) {
             // 영어를 기대하면 영어로만, 아니면 영어·한국어 자동 구분
             val heard = withContext(Dispatchers.IO) { local.transcribe(boost(pcm), englishOnly = expect.isNotBlank()) }
                 ?: return fallback.listen(maxWaitMs, expect)
@@ -91,12 +101,13 @@ class AiEars(private val context: Context, private val p: Progress, private val 
     // ---------------- 녹음 + 말 시작/끝 감지 ----------------
     /** 말한 부분만 잘라서 16kHz 모노 PCM 으로 돌려준다. 말이 없으면 빈 배열, 마이크를 못 쓰면 null. */
     @SuppressLint("MissingPermission")
-    private suspend fun record(maxWaitMs: Long): ShortArray? {
+    private suspend fun record(maxWaitMs: Long, checkAfter: Int, finished: (ShortArray) -> Boolean): ShortArray? {
         val rate = 16_000
         val frame = rate / 50   // 20ms
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val rec = runCatching {
-            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuf, frame * 20))
+            // 넉넉한 버퍼(2초): 중간에 알아듣기를 하는 동안에도 말소리를 놓치지 않게
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuf, rate * 2 * 2))
         }.getOrNull() ?: return null
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
         val agc = if (AutomaticGainControl.isAvailable()) runCatching { AutomaticGainControl.create(rec.audioSessionId)?.apply { enabled = true } }.getOrNull() else null
@@ -108,7 +119,7 @@ class AiEars(private val context: Context, private val p: Progress, private val 
             val buf = ShortArray(frame)
             val t0 = System.currentTimeMillis()
             var floor = -1.0                       // 주변 소음 크기
-            var speechFrames = 0; var talking = false; var quiet = 0; var spokenMs = 0
+            var speechFrames = 0; var talking = false; var quiet = 0; var spokenMs = 0; var checked = false
             while (coroutineContext.isActive && !stop) {
                 val n = rec.read(buf, 0, frame)
                 if (n <= 0) continue
@@ -126,8 +137,10 @@ class AiEars(private val context: Context, private val p: Progress, private val 
                     else if (now > maxWaitMs) break
                 } else {
                     out.add(chunk); spokenMs += 20
-                    quiet = if (loud) 0 else quiet + 1
-                    if (quiet >= 100 || spokenMs > 30_000) break   // 2초 조용하면 끝, 최대 30초
+                    if (loud) { quiet = 0; checked = false } else quiet++
+                    // 0.6초 멈춤(OpenAI 는 1.1초): 문장이 끝났는지 확인 → 끝났으면 바로 끝. 덜 끝났으면(and, the… 로 끝남) 2.5초까지 기다린다.
+                    if (quiet >= checkAfter && !checked && spokenMs >= 500) { checked = true; if (finished(out.build())) break }
+                    if (quiet >= 125 || spokenMs > 30_000) break
                 }
             }
             if (!talking || spokenMs < 300) return ShortArray(0)
@@ -161,5 +174,35 @@ class AiEars(private val context: Context, private val p: Progress, private val 
         private var a = ShortArray(16_000 * 4); private var n = 0
         fun add(c: ShortArray) { if (n + c.size > a.size) a = a.copyOf(max(a.size * 2, n + c.size)); c.copyInto(a, n); n += c.size }
         fun build() = a.copyOf(n)
+    }
+}
+
+
+/** 말이 끝났는지 판단: 따라 말하기는 기대 문장을 거의 다 말했는지, 그 밖에는 문장이 이어질 말로 끝나지 않았는지. */
+object Endpoint {
+    private val DANGLING = setOf("and", "but", "or", "so", "because", "the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "from",
+        "my", "your", "his", "her", "our", "their", "i", "i'm", "is", "are", "was", "were", "am", "be", "um", "uh", "like", "if", "when",
+        "that", "than", "very", "really", "can", "could", "would", "will", "should", "do", "does", "did", "have", "has", "want", "going", "gonna", "it's", "there")
+    private val KO_DANGLING = listOf("그리고", "그래서", "근데", "음", "어", "저기", "그", "는데", "고", "서", "면", "랑", "하고")
+
+    private fun toks(s: String) = s.lowercase().replace('’', '\'').replace(Regex("[^a-z0-9'가-힣 ]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }
+
+    fun complete(heard: String, expect: String): Boolean {
+        val t = heard.trim()
+        if (t.isEmpty() || t.endsWith("...") || t.endsWith("…") || t.endsWith(",")) return false
+        val have = toks(t)
+        if (have.isEmpty()) return false
+        if (expect.isNotBlank()) {
+            val want = toks(expect)
+            if (want.isEmpty()) return true
+            val left = have.toMutableList()
+            val hit = want.count { left.remove(it) }
+            // 거의 다 말했거나, 마지막 단어까지 말했으면 끝
+            return hit >= Math.ceil(want.size * 0.85).toInt().coerceAtLeast(1) || have.last() == want.last() || have.size >= want.size
+        }
+        val last = have.last()
+        if (last in DANGLING) return false
+        if (KO_DANGLING.any { last == it || (last.length > 1 && it.length == 1 && last.endsWith(it) && last.first() in '가'..'힣') }) return false
+        return true
     }
 }

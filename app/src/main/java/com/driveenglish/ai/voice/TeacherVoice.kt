@@ -7,6 +7,7 @@ import com.driveenglish.ai.ai.OpenAiSpeech
 import com.driveenglish.ai.data.Progress
 import com.driveenglish.ai.data.Teacher
 import com.driveenglish.ai.engine.Lang
+import com.driveenglish.ai.engine.Prefetch
 import com.driveenglish.ai.engine.Voice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -36,6 +37,15 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
     val local = LocalTts(context)
     private fun names() = listOf(p.nameEn, p.surnameEn)
 
+    /** 앞으로 나올 문장을 뒤에서 미리 만들어 둔다 (휴대폰 AI 목소리일 때). rate 는 say() 에 넘기는 값과 같아야 한다. */
+    override fun prefetch(lines: List<Prefetch>) {
+        if (p.voiceEngine != "local") return
+        local.prefetch(lines.map { l ->
+            val ko = l.lang == Lang.KO
+            Triple(l.text, ko, l.who to if (ko) KO_SPEED else l.rate / 0.9f)
+        }.filter { (_, ko, _) -> if (ko) local.koreanAvailable else local.available }, names())
+    }
+
     /** 수업 시작 전에 미리 모델을 올려 둔다 (첫 문장이 늦지 않게). */
     suspend fun warmUp() { if (p.voiceEngine == "local") withContext(Dispatchers.IO) { local.prepareKorean(); local.prepare(names()) } }
 
@@ -60,7 +70,7 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
             // 이 목소리가 못 읽는 문장(처음 보는 단어 등) → 기기 음성으로
         }
         if (p.voiceEngine == "local" && lang == Lang.KO && local.koreanAvailable) {
-            val done = withContext(Dispatchers.IO) { local.speakKorean(text, who, 1.05f) }
+            val done = withContext(Dispatchers.IO) { local.speakKorean(text, who, KO_SPEED) }
             if (done || epoch.get() != my) return
         }
         val e = engine()
@@ -108,6 +118,8 @@ class TeacherVoice(context: Context, private val device: AndroidVoice, private v
     }
 
     private fun sha(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+
+    private companion object { const val KO_SPEED = 1.15f }
 
     override suspend fun beep() = device.beep()
     override suspend fun chime(good: Boolean) = device.chime(good)

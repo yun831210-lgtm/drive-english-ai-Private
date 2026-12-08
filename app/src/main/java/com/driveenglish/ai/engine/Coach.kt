@@ -31,8 +31,13 @@ import org.json.JSONObject
 enum class Lang { EN, KO }
 
 /** 소리 내기 (기기 TTS 또는 OpenAI 음성). who = 말하는 선생님 (억양·목소리). stop() 하면 진행 중인 say 가 바로 끝나야 한다. */
+/** 미리 만들어 둘 문장. */
+data class Prefetch(val text: String, val lang: Lang, val rate: Float, val who: Teacher)
+
 interface Voice {
     suspend fun say(text: String, lang: Lang, rate: Float, who: Teacher)
+    /** 곧 말할 문장들을 미리 준비 (휴대폰 AI 목소리). 기본은 아무것도 안 함. */
+    fun prefetch(lines: List<Prefetch>) {}
     suspend fun beep()
     /** 맞힘(띵동) / 틀림(낮은 소리) 효과음. */
     suspend fun chime(good: Boolean) {}
@@ -224,7 +229,7 @@ class Coach(
     private suspend fun listen(maxMs: Long = p.waitSec * 1000L, expect: String = ""): String? {
         gate()
         if (pending != null) return ""          // 이미 눌린 버튼 명령부터 처리
-        delay(500)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게
+        delay(250)                               // 블루투스로 나온 선생님 목소리 끝이 마이크에 섞이지 않게
         voice.beep()
         _state.update { it.copy(status = Status.LISTENING, heard = "") }
         val said = if (expect.isBlank()) ears.listen(maxMs) else ears.listen(maxMs, expect)
@@ -323,6 +328,28 @@ When asked for JSON, reply with one JSON object only, no code fences.${if (p.mem
     }
 
     /** focus 가 없으면 1년 커리큘럼의 index 번째 수업 설계도에 맞춰 만든다. */
+    /** 수업에서 나올 문장을 나오는 순서대로 미리 만들어 두게 한다 (휴대폰 AI 목소리: 문장마다 기다림 없이 바로). */
+    private fun prefetchLesson(l: Lesson, lead: Teacher = teacher) {
+        val teacher = lead
+        val out = mutableListOf<Prefetch>()
+        val slow = (p.rate - 0.15f).coerceAtLeast(0.6f)
+        fun en(t: String, r: Float = p.rate, who: Teacher = teacher) { if (t.isNotBlank()) out += Prefetch(t, Lang.EN, r, who) }
+        fun ko(t: String) { if (t.isNotBlank()) out += Prefetch(t, Lang.KO, 0.95f, Teachers.HANA) }
+        ko("따라 해 보세요."); ko("다시 따라 해 보세요."); ko("예문으로 들어 볼게요.")
+        for ((i, w) in l.words.withIndex()) {
+            ko("${i + 1}번째 단어."); en(w.en, slow); ko(w.ko); en(w.en)
+            if (w.ex.isNotBlank()) { en(w.ex, slow); ko(w.exKo); ko(w.exWhy); en(w.ex) }
+        }
+        for (w in l.words) { ko(w.ko); en(w.en) }
+        ko("오늘의 문법. ${l.grammar.title}"); ko(l.grammar.explainKo)
+        for (e in l.grammar.examples) { en(e.en); ko(e.ko); ko(e.why) }
+        for (x in l.expressions) { en(x.en, 1f); ko(x.ko); ko(x.why); en(x.en) }
+        val role = Teachers.forRole(l.scene.role + " " + l.scene.title, teacher)
+        ko("상황 회화. ${l.scene.setupKo}")
+        for (q in l.scene.questions) { en(q.q, who = role); ko(q.qKo); en(q.model, who = role) }
+        voice.prefetch(out)
+    }
+
     private suspend fun lessonFor(focus: String?, index: Int = p.cur): Lesson {
         val plan = Curriculum.day(index)
         val cacheable = focus == null && index == p.cur
@@ -817,7 +844,7 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
         if (plan == Plan.Today) p.doneLesson = p.cur
         val (first, opener) = coroutineScope {
             val o = async { aiOpener(index, minutes) }
-            lessonFor(null, index) to o.await()
+            lessonFor(null, index).also { prefetchLesson(it, Teachers.byId(Curriculum.day(index).week.teacher)) } to o.await()
         }
         opener?.let { say(it, Lang.KO, ko = it) }
 
@@ -867,7 +894,7 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
             if (sessionLeft() - wrapMs < 8 * 60_000L || graded < 3 || ++chained >= 4) break
             ko("시간이 남았네요. 다음 수업으로 이어갈게요!")
             p.doneByDay.remove(p.today()); p.doneLesson = p.cur; index = p.cur
-            lesson = lessonFor(null, index)
+            lesson = lessonFor(null, index).also { prefetchLesson(it, Teachers.byId(Curriculum.day(index).week.teacher)) }
         }
         wrapUp(plan, a0, c0, lesson)
     }
@@ -884,7 +911,7 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
         useTeacher(if (topic != null) Teachers.forRole(topic, if (plan is Plan.Free) Teachers.JAKE else Teachers.EMMA) else Teachers.byId(Curriculum.day(p.cur).week.teacher))
         // 자유 회화는 주제만 있으면 되므로 수업을 새로 만들지 않는다 (기다림 없음)
         val lesson = if (plan is Plan.Free) com.driveenglish.ai.data.Personal.apply(Content.fallback(p.level), p)
-            else lessonFor(if (plan is Plan.Course) plan.topic else null, p.cur)
+            else lessonFor(if (plan is Plan.Course) plan.topic else null, p.cur).also { prefetchLesson(it) }
         _state.update { it.copy(lessonTitle = topic ?: lesson.title) }
         if (plan is Plan.Course) ko("오늘의 주제는 ${plan.topic} 입니다.")
         for (i in segs) {
