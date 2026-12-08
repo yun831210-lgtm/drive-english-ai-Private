@@ -73,6 +73,10 @@ class Progress(private val kv: KeyValue) {
     var cur = 0                        // 1년 커리큘럼에서 지금 들을 수업 번호 (0..259)
     var lessonCur = -1
     var doneLesson = -1                // 오늘 끝낸 구간(doneByDay)이 어느 수업 것인지
+    // 이어 하기: doneLesson 수업에서 끝낸 구간들(날짜와 상관없이), 하다가 멈춘 구간과 그 안의 위치
+    val segDone = mutableSetOf<Int>()
+    var resumeSeg = -1
+    var resumeItem = 0
     var lessonJson = ""
     val skillSum = mutableMapOf<String, DoubleArray>()   // 날짜 → 5개 실력 합계
     val skillCnt = mutableMapOf<String, IntArray>()
@@ -112,6 +116,8 @@ class Progress(private val kv: KeyValue) {
             cur = o.optInt("cur", Curriculum.firstOfLevel(level)).coerceIn(0, Curriculum.TOTAL - 1)
             lessonCur = o.optInt("lessonCur", -1)
             doneLesson = o.optInt("doneLesson", -1)
+            o.optJSONArray("segDone")?.let { a -> segDone.clear(); for (i in 0 until a.length()) segDone += a.optInt(i) }
+            resumeSeg = o.optInt("resumeSeg", -1); resumeItem = o.optInt("resumeItem", 0)
             level = Curriculum.levelOf(cur)
             o.optJSONObject("sec")?.let { s -> s.keys().forEach { secByDay[it] = s.optInt(it) } }
             o.optJSONObject("words")?.let { s -> s.keys().forEach { words[it] = s.optString(it) } }
@@ -160,7 +166,7 @@ class Progress(private val kv: KeyValue) {
         o.put("lastMinutes", lastMinutes).put("xp", xp).put("memory", memory).put("story", story)
         o.put("sttEngine", sttEngine).put("carMic", carMic).put("gapMs", gapMs).put("settingsVer", 4)
         o.put("koreanHelp", koreanHelp.name).put("pauseOnCall", pauseOnCall).put("autoStart", autoStart)
-        o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson)
+        o.put("voiceEngine", voiceEngine).put("cur", cur).put("lessonCur", lessonCur).put("doneLesson", doneLesson).put("segDone", JSONArray(segDone.toList())).put("resumeSeg", resumeSeg).put("resumeItem", resumeItem)
         o.put("sec", JSONObject(secByDay as Map<*, *>))
         o.put("words", JSONObject(words as Map<*, *>))
         o.put("grammar", JSONArray(grammar))
@@ -187,7 +193,9 @@ class Progress(private val kv: KeyValue) {
     fun today(): String = LocalDate.now().toString()
     fun todayMinutes() = (secByDay[today()] ?: 0) / 60
     fun doneToday(): Set<Int> = doneByDay[today()] ?: emptySet()
-    fun markDone(seg: Int) { doneByDay.getOrPut(today()) { mutableSetOf() } += seg }
+    fun markDone(seg: Int) { doneByDay.getOrPut(today()) { mutableSetOf() } += seg; segDone += seg; if (resumeSeg == seg) { resumeSeg = -1; resumeItem = 0 } }
+    /** 새 수업을 처음부터: 이어 하기 기록을 지운다. */
+    fun resetResume() { segDone.clear(); resumeSeg = -1; resumeItem = 0 }
     fun addSecond() { val t = today(); secByDay[t] = (secByDay[t] ?: 0) + 1 }
     fun totalMinutes() = secByDay.values.sum() / 60
     fun accuracy(): Int? = if (asked >= 1) ((correct / asked) * 100).toInt().coerceIn(0, 100) else null

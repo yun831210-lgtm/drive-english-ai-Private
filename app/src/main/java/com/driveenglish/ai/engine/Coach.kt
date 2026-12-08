@@ -136,6 +136,15 @@ class Coach(
     private var job: Job? = null
     private var ticker: Job? = null
     private var segEnd = 0L
+    /** 이어 하기: 이번 구간에서 건너뛸 앞부분 개수, 위치를 기록할지. */
+    private var startItem = 0
+    private var trackResume = false
+    /** 구간 안에서 i 번째 항목을 시작할 때: 이어 하기면 앞부분은 건너뛰고(false), 아니면 위치를 저장하고 true. */
+    private fun at(i: Int): Boolean {
+        if (i < startItem) return false
+        if (trackResume) { p.resumeItem = i; p.save() }
+        return true
+    }
     private var lastEn = ""
     private var lastKo = ""
     /** 지금 영어로 말하는 선생님. 한국어 설명은 늘 하나 쌤. */
@@ -546,7 +555,7 @@ Return JSON:
      */
     private suspend fun segWords(l: Lesson) {
         val slow = (p.rate - 0.15f).coerceAtLeast(0.6f)
-        val due = p.dueReviews(3)
+        val due = if (startItem > 0) emptyList() else p.dueReviews(3)
         if (due.isNotEmpty()) {
             ko("먼저 지난번에 어려웠던 표현을 복습해요.")
             for (r in due) {
@@ -561,8 +570,9 @@ Return JSON:
             }
         }
         if (l.words.isEmpty()) return
-        ko("오늘의 단어 ${l.words.size}개를 먼저 익혀 볼게요. 단어를 천천히 들려드릴게요. 삐 소리가 나면 따라 말해 보세요.")
+        if (startItem == 0) ko("오늘의 단어 ${l.words.size}개를 먼저 익혀 볼게요. 단어를 천천히 들려드릴게요. 삐 소리가 나면 따라 말해 보세요.")
         for ((i, w) in l.words.withIndex()) {
+            if (!at(i)) continue
             if (sessionOver()) break
             ko("${i + 1}번째 단어.")
             say(w.en, Lang.EN, slow, en = w.en, ko = w.ko)
@@ -609,8 +619,9 @@ Return JSON:
     }
 
     private suspend fun segExpressions(l: Lesson) {
-        ko("실전 표현입니다. 뜻과 왜 그렇게 말하는지 설명하고, 따라 말해 볼게요.")
-        for (x in l.expressions) {
+        if (startItem == 0) ko("실전 표현입니다. 뜻과 왜 그렇게 말하는지 설명하고, 따라 말해 볼게요.")
+        for ((i, x) in l.expressions.withIndex()) {
+            if (!at(i)) continue
             if (timeUp()) break
             say(x.en, Lang.EN, 1f, en = x.en, ko = x.ko)
             ko(x.ko)
@@ -625,7 +636,8 @@ Return JSON:
         say("상황 회화. ${sc.setupKo}", Lang.KO, en = sc.title, ko = sc.setupKo)
         if (teacher != before) ko("이번 상대는 ${teacher.name}. ${teacher.roleKo} 예요.")
         if (sc.missionKo.isNotBlank()) say("미션. ${sc.missionKo}", Lang.KO, ko = "미션: ${sc.missionKo}")
-        for (q in sc.questions) {
+        for ((qi, q) in sc.questions.withIndex()) {
+            if (!at(qi)) continue
             if (timeUp()) break
             quiz("Answer the role-play line naturally. You play: ${sc.role}", q.q, q.qKo, q.model, q.hintKo, koreanPrompt = false)
         }
@@ -813,6 +825,7 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
         val passAcc = if (structured >= 3) ((((if (aF >= 0) cF else p.correct) - cL) / structured) * 100).toInt().coerceIn(0, 100) else acc
         p.day++
         p.doneLesson = -1
+        p.resetResume()
         if (asked < 3) return "채점된 대답이 적어서 이 수업은 한 번 더 할게요."
         val before = p.cur
         val msg = p.advance(passAcc).orEmpty()
@@ -825,6 +838,7 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
     private suspend fun run(plan: Plan) {
         val curriculum = plan == Plan.Today || plan is Plan.Lesson
         xpStart = p.xp; combo = 0; sessionEnd = Long.MAX_VALUE
+        startItem = 0; trackResume = false
         val hello = com.driveenglish.ai.data.Personal.split(p.nameKo).first.ifBlank { p.nameKo }
         ko(if (hello.isNotBlank()) "${hello}님, 드라이브 잉글리시 시작합니다. 안전 운전하세요." else "드라이브 잉글리시 시작합니다. 안전 운전하세요.")
         val a0 = p.asked; val c0 = p.correct
@@ -840,8 +854,10 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
 
         // 2) 수업 준비 + AI 인사 (동시에)
         var index = if (plan is Plan.Lesson) plan.index else p.cur
-        if (plan == Plan.Today && (p.doneToday().containsAll((0..4).toList()) || p.doneLesson != p.cur)) p.doneByDay.remove(p.today())
+        if (plan == Plan.Today && (p.segDone.containsAll((0..4).toList()) || p.doneLesson != p.cur)) { p.doneByDay.remove(p.today()); p.resetResume() }
         if (plan == Plan.Today) p.doneLesson = p.cur
+        // 지난번에 하다가 멈췄으면 그 자리부터 (같은 수업이면 날짜가 바뀌어도)
+        val resuming = plan == Plan.Today && (p.segDone.isNotEmpty() || p.resumeSeg >= 0)
         val (first, opener) = coroutineScope {
             val o = async { aiOpener(index, minutes) }
             lessonFor(null, index).also { prefetchLesson(it, Teachers.byId(Curriculum.day(index).week.teacher)) } to o.await()
@@ -849,23 +865,31 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
         opener?.let { say(it, Lang.KO, ko = it) }
 
         // 3) 워밍업 퀴즈 (10분 이상, 복습할 게 있을 때)
-        if (minutes >= 10 && (p.words.size >= 3 || p.review.isNotEmpty())) warmUp()
+        if (resuming) {
+            val seg = (0..4).firstOrNull { it !in p.segDone } ?: 0
+            val where = Content.SEGMENTS[seg].name + if (p.resumeSeg == seg && p.resumeItem > 0) " ${p.resumeItem + 1}번째" else ""
+            ko("지난번에 멈춘 곳부터 이어서 할게요. ${where}부터예요.")
+        } else if (minutes >= 10 && (p.words.size >= 3 || p.review.isNotEmpty())) warmUp()
 
         // 4) 수업. 시간이 남으면 다음 수업으로 이어서
         var lesson = first
         var storyDone = false
         var chained = 0
+        var resumedIntro = resuming
         lessons@ while (true) {
             val dp = Curriculum.day(index)
             useTeacher(Teachers.byId(dp.week.teacher))
             _state.update { it.copy(lessonTitle = "${dp.week.n}주 ${dp.day}일 · ${dp.week.title}") }
-            ko("${dp.week.n}주차 ${dp.day}일째, ${dp.title}. 이번 주 주제는 ${dp.week.title} 이에요. 오늘의 수업은 ${lesson.title} 입니다.")
-            if (dp.day == 1 && !dp.week.test) ko("이번 주 목표. ${dp.week.goal}.")
-            ko("선생님은 ${teacher.name}. ${teacher.roleKo} 예요.")
+            if (resumedIntro) { resumedIntro = false; ko("오늘의 수업은 ${lesson.title} 입니다.") }
+            else {
+                ko("${dp.week.n}주차 ${dp.day}일째, ${dp.title}. 이번 주 주제는 ${dp.week.title} 이에요. 오늘의 수업은 ${lesson.title} 입니다.")
+                if (dp.day == 1 && !dp.week.test) ko("이번 주 목표. ${dp.week.goal}.")
+                ko("선생님은 ${teacher.name}. ${teacher.roleKo} 예요.")
+            }
             val aL = p.asked; val cL = p.correct
             var aF = -1.0; var cF = 0.0
             for (i in 0..4) {
-                if (plan == Plan.Today && i in p.doneToday()) continue
+                if (plan == Plan.Today && i in p.segDone) continue
                 val left = sessionLeft() - wrapMs
                 if (left < 90_000L) break@lessons
                 val seg = Content.SEGMENTS[i]
@@ -874,6 +898,10 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
                 val clipped = std > left
                 segEnd = System.currentTimeMillis() + minOf(std, left)
                 _state.update { it.copy(segIndex = i, segName = seg.name, fix = "", heard = "") }
+                // 이어 하기: 이 구간을 하다가 멈췄었으면 그 위치부터
+                startItem = if (plan == Plan.Today && p.resumeSeg == i) p.resumeItem else 0
+                trackResume = plan == Plan.Today
+                if (trackResume) { if (p.resumeSeg != i) { p.resumeSeg = i; p.resumeItem = 0 }; p.save() }
                 when (i) {
                     0 -> segWords(lesson)
                     1 -> segGrammar(lesson)
@@ -886,14 +914,15 @@ Return JSON {"ko":"3 short spoken Korean sentences in 해요체: one specific pr
                 if (plan == Plan.Today && finished) { p.markDone(i); p.save() }
                 if (i == 3 && !storyDone && minutes >= 30 && sessionLeft() - wrapMs > 7 * 60_000L) { storyDone = true; segStory(dp.week.title) }
             }
-            if (plan != Plan.Today || !p.doneToday().containsAll((0..4).toList())) break
+            trackResume = false
+            if (plan != Plan.Today || !p.segDone.containsAll((0..4).toList())) break
             val graded = p.asked - aL
             val done = finishLesson(aL, cL, aF, cF)
             say(done, Lang.KO, ko = done)
             // 시간이 넉넉하면 다음 수업으로. 대답이 거의 채점되지 않았으면(마이크 문제 등) 같은 수업을 반복하지 않고 끝낸다.
             if (sessionLeft() - wrapMs < 8 * 60_000L || graded < 3 || ++chained >= 4) break
             ko("시간이 남았네요. 다음 수업으로 이어갈게요!")
-            p.doneByDay.remove(p.today()); p.doneLesson = p.cur; index = p.cur
+            p.doneByDay.remove(p.today()); p.resetResume(); p.doneLesson = p.cur; index = p.cur
             lesson = lessonFor(null, index).also { prefetchLesson(it, Teachers.byId(Curriculum.day(index).week.teacher)) }
         }
         wrapUp(plan, a0, c0, lesson)
